@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Interactive trip planner map for a 7-day February trip to Thailand for a group of 8. Pick a route, see each day's stops on a clean map, open Filters to show adventure, nature, kosher food, hotels, spa or party places and safety zones, and estimate costs with a calculator. Styled like a clean Apple-style travel app and budget planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>window.TRIP_CONFIG=window.TRIP_CONFIG||{}</script>
+<script>window.TRIP_CONFIG=window.TRIP_CONFIG||{};try{const t=localStorage.getItem("wc-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="{{CONFIG}}" onerror="this.remove()"></script>
 <script>window.TRIP_SLUG={{SLUG}}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -28,6 +28,62 @@ button{cursor:pointer}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<style>
+/* ---- depth + motion (borrowed from unblockd's elevated look, tuned for a travel app) ---- */
+:root{--ease:cubic-bezier(.22,1,.36,1);--hl:inset 0 1px 0 light-dark(#fff0,#ffffff12);
+ --sh1:0 1px 2px light-dark(#0000000d,#00000080),0 0 0 .5px light-dark(#0000000a,#ffffff0a);
+ --sh2:0 6px 18px light-dark(#00000014,#000000a0),0 1px 3px light-dark(#0000000f,#00000080);
+ --sh3:0 16px 44px light-dark(#00000029,#000000c0),0 2px 6px light-dark(#0000000f,#00000080)}
+.group,.day,.card2,.card,.stylepick,.types,.sw,.gl{box-shadow:var(--hl),var(--sh1)}
+.sheet,.dayadd,.toast,.leaflet-popup-content-wrapper{box-shadow:var(--hl),var(--sh3)!important}
+.day,.card2{transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+@media (hover:hover){.card2:hover{box-shadow:var(--hl),var(--sh2);transform:translateY(-2px)}.day:not(.on):hover{box-shadow:var(--hl),var(--sh2)}}
+.day.on{box-shadow:0 0 0 2px var(--dc),var(--sh2)}
+.btn,.pill,.star,.x,.vb,.exchips button,.dg button,.ppadd .dg button,.lang,.themebtn,.addday button,.only{transition:transform 80ms ease-out,background-color .2s,color .2s,box-shadow .2s}
+.btn:active:not(:disabled),.pill:active,.star:active,.x:active,.vb:active,.exchips button:active,.dg button:active,.lang:active,.themebtn:active,.addday button:active{transform:scale(.95)}
+.card2:active{transform:scale(.985)}
+/* segmented controls: one raised pill that slides */
+.seg,.cur{position:relative;isolation:isolate}
+.seg .ind,.cur .ind{position:absolute;top:2px;bottom:2px;left:0;border-radius:7px;background:light-dark(#fff,#4A4A4E);box-shadow:var(--hl),var(--sh1);transition:transform .35s var(--ease),width .35s var(--ease);z-index:-1}
+.seg button,.cur button{background:none!important;box-shadow:none!important;transition:color .2s}
+.seg button[aria-pressed=true],.cur button[aria-pressed=true]{font-weight:600}
+.tabs.seg{background:light-dark(#E8E8ED,#1C1C1E)}
+/* tab panels slide in from the side you moved toward */
+@keyframes inR{from{opacity:0;transform:translateX(28px)}}@keyframes inL{from{opacity:0;transform:translateX(-28px)}}
+.slide-r{animation:inR .38s var(--ease)}.slide-l{animation:inL .38s var(--ease)}
+[dir=rtl] .slide-r{animation-name:inL}[dir=rtl] .slide-l{animation-name:inR}
+/* explore cards arrive once, staggered */
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.stagger .card2{animation:up .45s var(--ease) both;animation-delay:calc(var(--i,0)*28ms)}
+/* days open smoothly */
+.dwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
+.dwrap>div{overflow:hidden;min-height:0}
+.day.on .dwrap{grid-template-rows:1fr}
+.chev{transition:transform .35s var(--ease)}
+/* something just added: one soft ring */
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 60%,transparent)}40%{box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.stop.flash{animation:flash 1.3s var(--ease)}
+/* pins drop in when the route or day changes */
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+.pin.drop{animation:drop .45s var(--ease) both;animation-delay:var(--pd,0ms)}
+/* live: a ripple, not a blink */
+.livepill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:light-dark(#248A3D,#30D158);background:light-dark(#E8F7EC,#0F2A17);border-radius:980px;padding:3px 10px}
+.livepill[hidden]{display:none}
+.livepill i,.gstat b{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;font-size:0}
+.livepill i::after,.gstat b::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:ripple 2s ease-out infinite}
+@keyframes ripple{from{transform:scale(1);opacity:.6}to{transform:scale(3.2);opacity:0}}
+/* theme toggle + the colour spill */
+.themebtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink)}
+.themebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;grid-area:1/1;transition:transform .5s var(--ease),opacity .3s}
+.themebtn .moon{fill:currentColor;stroke:none}
+:root:not([data-theme=dark]) .themebtn .moon,:root[data-theme=dark] .themebtn .sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .themebtn .sun{opacity:0;transform:rotate(-90deg) scale(.5)}:root:not([data-theme]) .themebtn .moon{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:9999}
+.leaflet-fade-anim .leaflet-popup{transition:opacity .2s var(--ease)}
+@media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -44,7 +100,7 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
 </style>
 <header>
  <a class="brand" href="{{HOME}}">WanderCrew</a><h1>Thailand</h1><span>February 2027 · 8 friends · 7 days</span>
- <nav aria-label="Sections"><a href="#costs">Costs</a><a href="#safety">Safety</a><a href="#food">Food</a><a href="#february">Season</a></nav><button class="lang" id="lang" type="button" lang="he">עברית</button>
+ <nav aria-label="Sections"><a href="#costs">Costs</a><a href="#safety">Safety</a><a href="#food">Food</a><a href="#february">Season</a></nav><span class="livepill" id="livepill" hidden><i></i>Live</span><button class="lang" id="lang" type="button" lang="he">עברית</button><button class="themebtn" id="theme" type="button" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
 </header>
 
 <style>
