@@ -82,6 +82,16 @@ button{cursor:pointer}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:9999}
 .leaflet-fade-anim .leaflet-popup{transition:opacity .2s var(--ease)}
+/* popovers grow from where they open; map popups pop up from their pin */
+.sheet{transform-origin:top left}.dayadd{transform-origin:top center}.toast{will-change:transform,opacity}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.94)}}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip-container{animation:pop .24s var(--ease);transform-origin:50% 100%}
+.stylepick>summary svg,details.more summary svg{transition:transform .34s var(--ease)}
+.stylepick[open]>summary svg{transform:rotate(90deg)}
+/* the trip-style choices pick up the sliding-tick feel */
+.routes .ck{transition:opacity .2s,transform .3s var(--ease)}
+.routes [aria-checked=false] .ck{opacity:0;transform:scale(.4)}
+@media (prefers-reduced-motion:reduce){.leaflet-popup-content-wrapper,.leaflet-popup-tip-container{animation:none}}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
 </head>
