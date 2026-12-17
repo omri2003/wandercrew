@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WanderCrew</title>
+<meta name="description" content="Plan trips with your crew: a shared map, day-by-day timeline, places to explore, votes and costs.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F5F7,#000);--card:light-dark(#FFF,#1C1C1E);--ink:light-dark(#1D1D1F,#F5F5F7);--mute:light-dark(#6E6E73,#98989D);--blue:light-dark(#0071E3,#2997FF);--line:light-dark(#E5E5EA,#38383A)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:clamp(48px,10vw,120px) 20px 64px}
+.brand{color:var(--blue);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px}
+.lead{color:var(--mute);font-size:21px;max-width:34ch;margin:0 0 48px}
+h2{font-size:15px;color:var(--mute);font-weight:500;margin:0 0 10px}
+.trips{display:grid;gap:12px}
+.trip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:20px 22px;text-decoration:none;color:inherit;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.trip:hover{transform:translateY(-2px)}
+.trip:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px}
+.trip b{display:block;font-size:22px;letter-spacing:-.02em}
+.trip span span{color:var(--mute);font-size:15px}
+.trip svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.2}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:48px}
+.how div{background:var(--card);border-radius:16px;padding:18px}
+.how b{display:block;margin-bottom:4px}
+.how p{margin:0;color:var(--mute);font-size:15px}
+footer{margin-top:48px;color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <p class="brand">WanderCrew</p>
+ <h1>Plan the trip together.</h1>
+ <p class="lead">One map for the whole crew: see everything you can do, build the days, vote, and know what it costs.</p>
+ <h2>Trips</h2>
+ <div class="trips" id="trips"></div>
+ <div class="how">
+  <div><b>Explore</b><p>Every place on a map and as cards. Add any of them to a day.</p></div>
+  <div><b>Plan the days</b><p>Drag stops, set how long you stay, see travel time between them.</p></div>
+  <div><b>Decide together</b><p>Like places, vote on the trip style, load a friend’s plan.</p></div>
+ </div>
+ <footer>Open the trip link your friend sent you to see your group’s votes.</footer>
+</main>
+<script>
+{
+ const TRIPS=[{slug:'thailand-2027',name:'Thailand',meta:'February 2027 · 8 friends · 7 days'}];
+ const q=location.search;
+ document.getElementById('trips').innerHTML=TRIPS.map(t=>`<a class="trip" href="trips/${t.slug}/${q}"><span><b>${t.name}</b><span>${t.meta}</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>`).join('');
+}
+</script>
+</body>
+</html>
