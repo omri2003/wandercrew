@@ -462,12 +462,14 @@ const OQ=['["tourism"~"^(attraction|museum|viewpoint|gallery|zoo|aquarium|theme_
  '["leisure"="park"]["wikipedia"]','["leisure"="park"]["wikidata"]','["boundary"="national_park"]','["leisure"="sports_centre"]["sport"]','["sport"~"^(scuba_diving|climbing|surfing)$"]','["shop"~"^(scuba_diving|massage)$"]',
  '["aerialway"="zip_line"]','["attraction"~"zip|rope"]','["amenity"="spa"]','["healthcare"~"massage"]','["diet:kosher"~"^(yes|only)$"]','["cuisine"~"jewish|kosher|vegan|vegetarian"]','["amenity"="place_of_worship"]["religion"="jewish"]',
  '["diet:vegan"~"^(yes|only)$"]','["diet:vegetarian"="only"]','["tourism"~"^(hotel|resort|guest_house|hostel)$"]','["amenity"="nightclub"]','["amenity"="bar"]["website"]','["amenity"="bar"]["opening_hours"]'];
-const oQuery=b=>`[out:json][timeout:25];(${OQ.map(q=>`nwr${q}["name"](${b.map(x=>x.toFixed(5))});`).join('')});out center 400;`;
+const oQuery=b=>{const bb=b.map(x=>x.toFixed(5)).join(','),set=qs=>`(${qs.map(q=>`nwr${q}["name"](${bb});`).join('')});`,isH=q=>q.includes('hotel|resort');
+ /* hotels get their own cap so they can't crowd out sights, food and activities */
+ return `[out:json][timeout:60];${set(OQ.filter(q=>!isH(q)))}out center 340;${set(OQ.filter(isH))}out center 60;`};
 async function overpass(b){
  /* main server first, retried when it says it's busy; mirrors only count if they return real JSON (some return an HTML error page with status 200) */
  let busy=false,err;const wait=ms=>new Promise(r=>setTimeout(r,ms));
  for(const[u,tries]of[[OVP[0],3],[OVP[1],1],[OVP[2],1]])for(let i=0;i<tries;i++){
-  try{const r=await fetch(u,{method:'POST',body:new URLSearchParams({data:oQuery(b)}),signal:AbortSignal.timeout(45000)});
+  try{const r=await fetch(u,{method:'POST',body:new URLSearchParams({data:oQuery(b)}),signal:AbortSignal.timeout(70000)});
    if([429,502,503,504].includes(r.status)){busy=true;throw new Error('busy '+r.status)}
    if(!r.ok)throw new Error('HTTP '+r.status);
    let o;try{o=JSON.parse(await r.text())}catch(_){throw new Error('not JSON')}
