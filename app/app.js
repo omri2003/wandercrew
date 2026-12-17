@@ -121,14 +121,18 @@ async function wiki(t){if(PH[t]!==undefined)return PH[t];
   const clean=u=>u.split('?')[0],file=decodeURIComponent(clean(j.originalimage?.source||src).split('/').pop()||'').replace(/^\d+px-/,'');
   let credit='Wikipedia';
   try{const m=await (await fetch(`https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(file)}&prop=imageinfo&iiprop=extmetadata&format=json&origin=*`)).json(),x=Object.values(m.query.pages)[0].imageinfo[0].extmetadata;
-   credit=[(x.Artist?.value||'').replace(/<[^>]+>/g,'').trim(),x.LicenseShortName?.value].filter(Boolean).join(', ')}catch(e){}
+   const txt=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();credit=[txt(x.Artist?.value),txt(x.LicenseShortName?.value)].filter(Boolean).join(', ')}catch(e){}
   PH[t]={src:clean(src).replace(/\/\d+px-/,'/500px-'),fb:clean(src),credit,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)}}catch(e){PH[t]=null}
  savePH();return PH[t]}
 let photoOff=false;
 async function photoFor(id){if(photoOff)return null;for(const t of titles(id)){const p=await wiki(t);if(p)return p}return null}
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=await photoFor(e.target.dataset.ph);if(!p)return;
  const img=new Image();img.alt='';img.loading='lazy';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent='© '+p.credit};img.onerror=()=>{if(p.fb&&img.src!==p.fb)img.src=p.fb};img.src=p.src}),{rootMargin:'200px'});
-const watchPhotos=root=>root.querySelectorAll('[data-ph]').forEach(el=>io.observe(el));
+// photos already known are written straight into the HTML, so re-renders keep them
+const known=id=>{for(const t of titles(id)){if(PH[t]===undefined)return undefined;if(PH[t])return PH[t]}return null};
+const imgHTML=id=>{const p=known(id);return p?`<img src="${esc(p.src)}" alt="" loading="lazy" onerror="if(this.src!=='${esc(p.fb||'')}'&&'${esc(p.fb||'')}')this.src='${esc(p.fb||'')}'">`:''};
+const credHTML=id=>{const p=known(id);return p?'© '+esc(p.credit):''};
+const watchPhotos=root=>root.querySelectorAll('[data-ph]').forEach(el=>{if(known(el.dataset.ph)===undefined&&!photoOff)io.observe(el)});
 
 /* ---------- map ---------- */
 const map=L.map('map',{zoomSnap:.25,attributionControl:false,minZoom:5,maxZoom:14,zoomControl:false});
@@ -230,7 +234,7 @@ function dayHTML(r,d,i){const n=i+1,on=st.d===n,main=d.items.map((it,k)=>({it,k}
  ${trk.length?`<div class="trklbl">${T('Optional / split tracks')}</div><ol class="tl" data-tl="${i}" data-trk="1">${trk.map(x=>stopHTML(x.it,i,x.k,tk(x.it.tr))).join('')}</ol>`:''}
  <div class="addday"><button type="button" data-explorefor="${i}">+ ${T('Add a place')}</button></div></div>`:''}</li>`}
 function stopHTML(it,day,k,sub,isTime){const p=P[it.id],h=dur(it);
- return `<li class="stop${it.tr?' trk':''}" data-day="${day}" data-k="${k}" style="--c:${C[p.cat].c}"><span class="grip" aria-hidden="true" title="${T('Drag to reorder')}">⠿</span><span class="thumb" data-ph="${it.id}">${svg(p.cat)}</span>
+ return `<li class="stop${it.tr?' trk':''}" data-day="${day}" data-k="${k}" style="--c:${C[p.cat].c}"><span class="grip" aria-hidden="true" title="${T('Drag to reorder')}">⠿</span><span class="thumb" data-ph="${it.id}">${svg(p.cat)}${imgHTML(it.id)}</span>
  <span class="sinfo"><button type="button" class="go" data-go="${it.id}">${nmh(p.n)}</button><small>${isTime?`<span dir="ltr">${esc(sub)}</span>`:esc(sub)}${likers(it.id).length?' · ★'+likers(it.id).length:''}</small>
  <span class="sact"><select class="dur" data-dur="${day}:${k}" aria-label="${T('How long at {p}',{p:esc(p.n)})}">${[...new Set([...DURS,h])].sort((a,b)=>a-b).map(x=>`<option value="${x}"${x===h?' selected':''}>${x<1?x*60+T('m'):x+T('h')}</option>`).join('')}</select><select class="mv" data-mv="${day}:${k}" aria-label="${T('Move {p}',{p:esc(p.n)})}"><option value="">${T('Day')}…</option>${plan().days.map((_,j)=>j===day?'':`<option value="${j}">${T('Day {n}',{n:j+1})}</option>`).join('')}</select></span></span><button class="x" type="button" data-rm="${day}:${k}" aria-label="${T('Remove {p}',{p:esc(p.n)})}">✕</button></li>`}
 function sortable(){if(!window.Sortable)return;document.querySelectorAll('#days .tl').forEach(el=>Sortable.create(el,{group:'day'+el.dataset.tl,handle:'.grip',draggable:'.stop',animation:150,ghostClass:'sortable-ghost',
@@ -272,7 +276,7 @@ function explore(){
  const ids=Object.keys(P).filter(id=>(!st.ex.size||st.ex.has(P[id].cat))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n).toLowerCase().includes(q)))
   .sort((a,b)=>likers(b).length-likers(a).length||(!!rl[b])-(!!rl[a])||(P[b].pr||0)-(P[a].pr||0));
  $('#grid').innerHTML=ids.length?ids.map(id=>{const p=P[id],c=C[p.cat],r=rl[id],lk=likers(id);
-  return `<article class="card2" style="--c:${c.c}"><button class="ph" type="button" data-go="${id}" data-ph="${id}" aria-label="${T('Show {p} on the map',{p:esc(p.n)})}">${svg(p.cat)}${r?`<span class="inday">${T('Day {n}',{n:[...new Set(r.map(x=>x.day))].join(', ')})}</span>`:''}<span class="cr"></span></button>
+  return `<article class="card2" style="--c:${c.c}"><button class="ph" type="button" data-go="${id}" data-ph="${id}" aria-label="${T('Show {p} on the map',{p:esc(p.n)})}">${svg(p.cat)}${r?`<span class="inday">${T('Day {n}',{n:[...new Set(r.map(x=>x.day))].join(', ')})}</span>`:''}<span class="cr">${credHTML(id)}</span>${imgHTML(id)}</button>
   <div class="body"><span class="cat">${esc(c.l)}</span><h4>${nmh(p.n)}</h4><span class="meta">${p.pt?esc(p.pt.replace(/ \((est|הערכה)\.?\)/,''))+' · ':''}${fmtD(Math.round(dur({id})*60))}${S[p.z]?` · <span class="l${S[p.z].lv}">●</span> ${esc(S[p.z].n.split(' (')[0])}`:''}</span>${lk.length?`<span class="likes">★ ${esc(lk.slice(0,4).join(', '))}${lk.length>4?' +'+(lk.length-4):''}</span>`:''}
   <div class="row"><button class="btn" type="button" data-pickday="${id}">+ ${st.addDay!=null?T('Day {n}',{n:st.addDay+1}):T('Add to day')}</button><button class="star liketxt" type="button" data-pick="${id}" aria-pressed="${picks.has(id)}" aria-label="${T('Like {p}',{p:esc(p.n)})}">${picks.has(id)?'★':'☆'}</button></div></div></article>`}).join(''):`<p class="note">${T('Nothing matches')}</p>`;
  watchPhotos($('#grid'));
