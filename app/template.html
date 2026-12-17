@@ -258,6 +258,40 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
 .linkbtn{all:unset;cursor:pointer;color:var(--blue);font-size:13px;font-weight:500;padding:4px 0}.linkbtn[hidden]{display:none}
 .labelrow{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 8px}
 .labelrow .label{margin:0}
+
+/* ---- my week: templates, day cost, empty days, OpenStreetMap ---- */
+.styles[hidden]{display:none}
+.tplhd{font-size:13px;color:var(--mute);font-weight:500;margin:4px 16px 8px}
+#routes{padding-bottom:4px}
+#bld{padding:14px 16px}#bld .seg{margin-bottom:12px}
+.sumcard>p:last-child{margin-bottom:0}.labelrow>span{display:flex;gap:14px}
+.toast{width:max-content;max-width:calc(100vw - 24px)}.toast button{flex:none;white-space:nowrap}
+.based{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.styles [aria-pressed=true]{box-shadow:0 0 0 2px var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+.dr{display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0}
+.dcost{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:plaintext}.dcost:empty{display:none}
+.dbk{line-height:1.4}.dbk:empty{display:none}
+.empty{margin:2px 4px 10px;font-size:14px;color:var(--mute)}
+.dtools{display:flex;gap:16px;margin:8px 4px 0}
+.dtin{position:absolute;z-index:3;height:34px;border:2px solid var(--blue);border-radius:9px;background:var(--card);padding:0 8px;font-weight:600;font-size:16px;color:var(--ink);box-shadow:var(--sh2)}
+.addbig{width:100%;margin-top:10px;min-height:44px;border:1px dashed var(--line);background:none;border-radius:12px;color:var(--blue);font-size:15px;font-weight:500;transition:transform 80ms ease-out,background-color .2s}
+.addbig:active{transform:scale(.98)}
+.dayadd.tpl{width:280px;max-height:min(440px,72vh);overflow:auto}.dayadd .exchips{margin:0 2px 6px}
+.dayadd .tday{display:block;width:100%;text-align:start;border:0;background:none;border-radius:8px;padding:8px 10px;font-size:14px;min-height:38px;line-height:1.3}
+.dayadd .tday:hover,.dayadd .tday:focus-visible{background:var(--card2)}
+.osmtag{font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:5px;background:var(--card2);color:var(--mute);vertical-align:1px}
+.osmcr{line-height:1.5}.osmcr a{color:var(--blue);text-decoration:none}
+.osmattr{position:absolute;z-index:450;bottom:8px;inset-inline-start:8px;font-size:11px;background:var(--glass);border-radius:6px;padding:2px 7px}.osmattr a{color:var(--mute);text-decoration:none}
+#osmbar{margin-bottom:10px}#osmbar .seg{margin-bottom:6px}
+.osmrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:0 2px}.osmrow .note{flex:1 1 auto}.osmrow .linkbtn:disabled{opacity:.4;cursor:default}
+.pill:disabled{opacity:.6;cursor:default}
+@keyframes spin{to{transform:rotate(360deg)}}.pill.busy svg{animation:spin 1s linear infinite}
+.dl{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.dl h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:500}
+.dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px;padding:3px 0}
+.dl>div>span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.dl .rest{color:var(--mute)}.dl .sumrow{font-weight:600;border-top:1px solid var(--line);margin-top:4px;padding-top:7px}
+@media(min-width:861px){.total{max-height:calc(100vh - 88px);overflow-y:auto}}
 </style>
 <div class="app">
  <aside class="panel" aria-label="Trip planner">
@@ -268,11 +302,15 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
   </div>
   <div id="tab-plan" role="tabpanel">
    <details class="stylepick" id="stylepick"><summary><span class="label" style="margin:0">Trip style</span><b id="curstyle"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></summary>
-    <div class="styles" id="routes" role="radiogroup" aria-label="Trip style"></div>
+    <div class="styles" id="routes" role="radiogroup" aria-label="Trip style" hidden></div>
+    <div class="tplhd">Start from a template</div>
+    <div class="styles" id="tpls"></div>
+    <div class="group sumcard" id="bld" hidden></div>
     <div class="group sumcard" id="summary"></div>
    </details>
    <div class="labelrow"><div class="label">Day by day</div><span><button class="linkbtn" id="alld" type="button" hidden>Show whole week</button> <button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button></span></div>
    <ol class="days" id="days"></ol>
+   <button class="addbig" id="adddaybtn" type="button" hidden>+ Add a day</button>
    <p class="stay" id="stay"></p>
    <div class="label">Notes for the group</div>
    <textarea id="notes" class="notes" aria-label="Notes" placeholder="Notes for the group"></textarea>
@@ -280,6 +318,10 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
   </div>
   <div id="tab-explore" role="tabpanel" hidden>
    <label class="srch ex"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="exq" type="search" placeholder="Search places" aria-label="Search places"></label>
+   <div id="osmbar" hidden>
+    <div class="seg seg3" id="exsrc" role="group" aria-label="Source"><button type="button" data-src="all" aria-pressed="true">All</button><button type="button" data-src="cur" aria-pressed="false">Curated</button><button type="button" data-src="osm" aria-pressed="false">OpenStreetMap</button></div>
+    <div class="osmrow"><span class="note" id="osmstat"></span><button class="linkbtn" type="button" id="osmref">Refresh places</button><button class="linkbtn" type="button" id="osmclr">Clear</button></div>
+   </div>
    <div class="exchips" id="exchips"></div>
    <p class="note" id="exhint"></p>
    <div class="grid" id="grid"></div>
@@ -402,7 +444,7 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 .vote{margin-top:12px;display:flex;align-items:center;gap:10px}.vote .btn{height:34px}.vote .btn[aria-pressed=true]{background:light-dark(#E8F2FF,#0A2A4A);color:var(--blue)}
 .likes{font-size:13px;color:var(--mute)}
 .leaflet-tooltip.sz{background:var(--card);color:var(--ink);border:0;border-radius:8px;box-shadow:var(--sh);font-size:12px;font-weight:500}
-@media(max-width:860px){.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:38vh;min-height:240px;order:-1;position:sticky;top:0;z-index:700}
+@media(max-width:860px){.top{flex-wrap:wrap}.srch{flex:1 1 100%}.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:38vh;min-height:240px;order:-1;position:sticky;top:0;z-index:700}
  .panel{overflow:visible;padding:14px 12px 0}
  .day,.labelrow,.stop{scroll-margin-top:calc(38vh + 12px);scroll-margin-bottom:84px}
  .tabs{order:99;position:sticky;top:auto;bottom:10px;margin:14px 0 10px;box-shadow:var(--sh3);z-index:20}.tabs button{height:44px;font-size:15px}
@@ -416,7 +458,9 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
   <div class="top">
    <label class="srch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="search" placeholder="Search places" aria-label="Search places"></label>
    <button class="pill" id="fb" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters<span class="ct" id="fct" hidden></span></button>
+   <button class="pill" id="findb" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.2 5-8.2a5 5 0 00-10 0c0 4 5 8.2 5 8.2z"/><circle cx="8" cy="6.3" r="1.8"/></svg><span>Find places here</span></button>
   </div>
+  <div class="osmattr" id="osmattr" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-label="Map filters"></div>
   <div class="dayadd" id="dayadd" hidden role="dialog" aria-label="Add to a day"></div>
   <div class="toast" id="toast" hidden role="status"></div>
@@ -508,6 +552,7 @@ tr:last-child td{border-bottom:0}
    <div class="big" id="t_pp">–</div>
    <div class="per" id="t_grp">–</div>
    <div class="bk" id="t_bk"></div>
+   <div class="dl" id="t_days"></div>
    <p class="rates">Mid-Dec 2026 rates: $1 = <input id="r_thb" type="number" step=".01" value="34.0" aria-label="Baht per dollar"> THB, <input id="r_ils" type="number" step=".01" value="3.32" aria-label="Shekels per dollar"> ILS. Banks add 3–5%.</p>
   </div>
  </div>
