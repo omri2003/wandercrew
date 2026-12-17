@@ -222,5 +222,13 @@
 "Trip planner": "מתכנן טיול",
 "{h}h": "{h} ש׳",
 "Switch to dark mode": "מעבר למצב כהה",
-"Switch to light mode": "מעבר למצב בהיר"
+"Switch to light mode": "מעבר למצב בהיר",
+"{t} travel": "{t} נסיעה",
+"Move to…": "העברה ל…",
+"Adding to Day {n}": "מוסיפים ליום {n}",
+"Change": "שינוי",
+"Tap + on a place, then pick a day.": "לחצו + ליד מקום ואז בחרו יום.",
+"per person · costs": "לאדם · עלויות",
+"Fewer people": "פחות אנשים",
+"More people": "עוד אנשים"
 }

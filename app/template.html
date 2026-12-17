@@ -86,11 +86,8 @@ button{cursor:pointer}
 .sheet{transform-origin:top left}.dayadd{transform-origin:top center}.toast{will-change:transform,opacity}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.94)}}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip-container{animation:pop .24s var(--ease);transform-origin:50% 100%}
-.stylepick>summary svg,details.more summary svg{transition:transform .34s var(--ease)}
-.stylepick[open]>summary svg{transform:rotate(90deg)}
-/* the trip-style choices pick up the sliding-tick feel */
-.routes .ck{transition:opacity .2s,transform .3s var(--ease)}
-.routes [aria-checked=false] .ck{opacity:0;transform:scale(.4)}
+details.more summary svg{transition:transform .34s var(--ease)}
+
 @media (prefers-reduced-motion:reduce){.leaflet-popup-content-wrapper,.leaflet-popup-tip-container{animation:none}}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
@@ -106,33 +103,43 @@ header nav{margin-inline-start:auto;display:flex;gap:2px}
 header nav a{color:var(--ink);text-decoration:none;font-size:13px;padding:8px 10px;border-radius:8px;opacity:.8}
 header nav a:hover{opacity:1;background:var(--card2)}
 header .lang{border:1px solid var(--line);background:var(--card);border-radius:980px;height:30px;padding:0 12px;font-size:13px;font-weight:500}
-@media(max-width:600px){header span{display:none}header nav a{padding:8px 5px}header{gap:8px}}
+header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{margin-inline-start:0}
+@media(max-width:1000px){header .sub{display:none}}
+@media(max-width:700px){header{position:relative;height:auto;flex-wrap:wrap;padding-block:8px 2px;gap:4px 10px;-webkit-backdrop-filter:none;backdrop-filter:none}header .sub{display:none}header .lang{margin-inline-start:auto}header .livepill:not([hidden])~.lang{margin-inline-start:0}header nav{order:9;width:100%;margin:0;justify-content:space-between}header nav a{padding:10px 8px;font-size:14px}}
 </style>
 <header>
- <a class="brand" href="{{HOME}}">WanderCrew</a><h1>Thailand</h1><span>February 2027 · 8 friends · 7 days</span>
+ <a class="brand" href="{{HOME}}">WanderCrew</a><h1>Thailand</h1><span class="sub">February 2027 · 8 friends · 7 days</span>
  <nav aria-label="Sections"><a href="#costs">Costs</a><a href="#safety">Safety</a><a href="#food">Food</a><a href="#february">Season</a></nav><span class="livepill" id="livepill" hidden><i></i>Live</span><button class="lang" id="lang" type="button" lang="he">עברית</button><button class="themebtn" id="theme" type="button" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
 </header>
 
 <style>
-.app{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);height:calc(100vh - 52px);min-height:620px}
-.panel{overflow-y:auto;padding:20px 16px 40px;background:var(--bg)}
+.app{display:grid;grid-template-columns:clamp(380px,32vw,460px) minmax(0,1fr);height:calc(100vh - 52px);min-height:620px}
+.panel{overflow-y:auto;padding:20px 16px 0;background:var(--bg);display:flex;flex-direction:column}.panel>*{flex:none}
 .label{font-size:13px;color:var(--mute);font-weight:500;margin:22px 4px 8px}
 .label:first-child{margin-top:0}
 .group{background:var(--card);border-radius:14px;overflow:hidden}
-.routes button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr 22px;gap:2px 10px;align-items:center;width:100%;padding:12px 16px;position:relative}
-.routes button+button::before,.days li+li::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
-.routes b{font-weight:600;font-size:16px}
-.routes small{grid-column:1;color:var(--mute);font-size:13px}
-.routes svg{grid-row:1/3;grid-column:2;width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:2.4;opacity:0}
-.routes [aria-pressed=true] svg{opacity:1}
-.routes button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:-3px}
+.stylepick{background:var(--card);border-radius:14px;box-shadow:var(--hl),var(--sh1)}
+.stylepick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:52px}
+.stylepick>summary::-webkit-details-marker{display:none}
+.stylepick>summary b{margin-inline-start:auto;font-weight:600}
+.stylepick>summary svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--mute);stroke-width:2.2;transition:transform .34s var(--ease)}
+.stylepick[open]>summary svg{transform:rotate(90deg)}[dir=rtl] .stylepick>summary svg{scale:-1 1}
+.stylepick .styles{padding:2px 12px 12px}.stylepick .sumcard{margin:0 12px 12px;background:var(--card2);box-shadow:none}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.styles button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:50px;padding:8px 12px;border-radius:12px;background:var(--card2);transition:transform 80ms ease-out,box-shadow .25s var(--ease),background-color .25s}
+.styles button:last-child{grid-column:1/-1;min-height:46px}
+.styles b{font-weight:600;font-size:14px;line-height:1.25}
+.styles small{color:var(--mute);font-size:12px;line-height:1.25}
+.styles [aria-checked=true]{box-shadow:0 0 0 2px var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+.styles button:active{transform:scale(.97)}
+.styles button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px}
 .tagpick{color:var(--blue);font-weight:500}
 .sumcard{padding:14px 16px}
-.sumcard p{margin:0 0 12px;font-size:15px}
-.fit{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.sumcard>p{margin:0 0 12px;font-size:14px;line-height:1.45}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px 10px;font-size:12px;color:var(--mute)}.fit div{display:grid;gap:4px}
 .fit i{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .fit i::after{content:"";display:block;height:100%;width:var(--w);background:var(--blue);border-radius:2px}
-.zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.zb{max-width:100%}
 .zb{font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;background:var(--card2)}
 .zb::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-inline-end:6px;vertical-align:1px}
 .l1{color:light-dark(#248A3D,#30D158)}.l2{color:light-dark(#A05A00,#FFB340)}.l3{color:light-dark(#C93400,#FF8A3D)}.l4{color:light-dark(#D70015,#FF6961)}
@@ -150,7 +157,7 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
 .sabbath{font-size:11px;font-weight:600;color:var(--blue);margin-inline-start:6px;vertical-align:2px}
 .stops{display:none;padding:0 12px 12px 56px}
 .on .stops{display:block}
-.track{font-size:12px;color:var(--mute);margin:8px 0 2px;font-weight:500}
+.track{font-size:13px;color:var(--mute);margin:8px 0 2px;font-weight:500}
 .st{display:flex;align-items:center;gap:10px;min-height:40px}
 .st i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .go{all:unset;cursor:pointer;flex:1;font-size:15px;padding:6px 0}
@@ -168,21 +175,14 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
 .vb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
 .vb[aria-pressed=true] svg{background:var(--c)}
 .btn.wide{width:100%;height:40px}
-.mv{border:0;background:var(--card2);border-radius:8px;height:30px;font-size:13px;padding:0 6px;max-width:92px}
+.mv{border:0;background:var(--card2);border-radius:8px;height:30px;font-size:13px;padding:0 6px;min-width:96px}
 .addrow{display:flex;gap:8px;padding:10px;align-items:center}
 .addrow select{flex:1;height:36px;border:0;border-radius:8px;background:var(--card2);padding:0 8px;font-size:15px}
 .addrow select+select{flex:0 0 86px}
 #adder .linkbtn{margin:8px 4px 0}
 .tabs{margin-bottom:16px;position:sticky;top:-20px;z-index:5;box-shadow:0 0 0 8px var(--bg)}
 .tabs button{height:34px;font-size:14px}
-.stylepick{background:var(--card);border-radius:14px;margin-bottom:4px}
-.stylepick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px}
-.stylepick>summary::-webkit-details-marker{display:none}
-.stylepick>summary b{margin-inline-start:auto;font-weight:600}
-.stylepick>summary svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:2.2;transition:transform .25s}
-.stylepick[open]>summary svg{transform:rotate(90deg)}
-.stylepick .routes{border-top:1px solid var(--line);border-radius:0 0 14px 14px}
-.hint{margin:-2px 4px 10px}
+#exhint{margin:0 2px 12px;min-height:20px}#exhint .linkbtn{margin-inline-start:6px}
 .days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .day{background:var(--card);border-radius:14px;overflow:hidden}
 .day.on{box-shadow:0 0 0 2px var(--dc)}
@@ -190,7 +190,7 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
 .dhd:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:-3px}
 .dnum{width:30px;height:30px;border-radius:50%;background:var(--dc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
 .dhd b{display:block;font-weight:600;font-size:16px}
-.dhd small{color:var(--mute);font-size:13px}
+.dhd small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .dhd .span{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mute);text-align:end}
 .dhd .late{color:light-dark(#C93400,#FF8A3D)}
 .dbody{padding:0 10px 12px}
@@ -206,35 +206,35 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sinfo{min-width:0}
 .sinfo .go{font-size:15px;font-weight:500;display:block;padding:0;line-height:1.3}
-.sinfo small{display:block;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
-.sact{display:flex;align-items:center;gap:6px;margin-top:4px}.sact select{max-width:110px}.stop .x{align-self:start}
-.dur{border:0;background:var(--card);border-radius:8px;height:30px;font-size:13px;padding:0 4px}
+.sinfo small{display:block;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.sact{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}.sact select{max-width:130px}.stop .x{align-self:start}
+.dur{border:0;background:var(--card);border-radius:8px;height:30px;font-size:13px;padding:0 4px 0 8px;min-width:76px}
 .x{border:0;background:none;width:34px;height:34px;border-radius:50%;color:var(--mute);font-size:16px}
 .x:hover{background:var(--card);color:light-dark(#D70015,#FF6961)}
-.leg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);padding:5px 0 5px 34px}
+.leg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);padding:6px 0 6px 34px}[dir=rtl] .leg{padding:6px 34px 6px 0}
 .leg::before{content:"";width:2px;height:18px;background:var(--line);margin-inline-end:6px}
 .leg a{color:var(--blue);text-decoration:none}
 .leg.boat{color:light-dark(#0A6FB8,#64B5F6)}.leg.plane{color:light-dark(#8E44AD,#C39BD3)}
-.trklbl{font-size:12px;color:var(--mute);font-weight:500;margin:10px 4px 4px}
+.trklbl{font-size:13px;color:var(--mute);font-weight:500;margin:10px 4px 4px}
 .addday{display:flex;gap:8px;margin-top:8px}
 .addday button{flex:1;height:36px;border:1px dashed var(--line);background:none;border-radius:10px;color:var(--blue);font-size:14px;font-weight:500}
 .sortable-ghost{opacity:.35}.sortable-chosen .stop,.stop.sortable-chosen{box-shadow:0 6px 20px #0003}
 .notes{width:100%;min-height:76px;font-size:16px;border:0;border-radius:12px;padding:10px 12px;background:var(--card);resize:vertical}
-.exchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 12px;padding-bottom:2px}
-.exchips button{flex:none;height:32px;border:1px solid var(--line);background:var(--card);border-radius:980px;padding:0 12px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
-.exchips button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.exchips{display:flex;flex-wrap:wrap;gap:6px 5px;margin:0 0 10px}
+.exchips button{height:32px;border:1px solid var(--line);background:var(--card);border-radius:980px;padding:0 10px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.exchips button i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--c)}
 .exchips [aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .card2{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card2 .ph{aspect-ratio:4/3;position:relative;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));display:grid;place-items:center;cursor:pointer;border:0;padding:0;width:100%}
 .card2 .ph svg{width:34px;height:34px;fill:#fff;opacity:.85}
 .card2 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card2 .cr{position:absolute;bottom:0;left:0;right:0;font-size:9px;color:#fff;background:linear-gradient(transparent,#0008);padding:8px 6px 3px;text-align:start;opacity:.85}
+.card2 .cr{position:absolute;bottom:0;left:0;right:0;font-size:10px;color:#fff;background:linear-gradient(transparent,#0008);padding:8px 6px 3px;text-align:start;opacity:.85}
 .card2 .inday{position:absolute;top:8px;left:8px;background:#fff;color:#000;border-radius:8px;font-size:11px;font-weight:600;padding:2px 7px}
 .card2 .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card2 .cat{font-size:11px;font-weight:600;color:var(--c)}
+.card2 .cat{font-size:12px;font-weight:600;color:var(--c)}
 .card2 h4{margin:0;font-size:15px;line-height:1.25;font-weight:600;unicode-bidi:plaintext}
-.card2 .meta{font-size:12px;color:var(--mute)}
+.card2 .meta{font-size:13px;color:var(--mute)}
 .card2 .row{display:flex;gap:6px;margin-top:auto;padding-top:6px;align-items:center}
 .card2 .row .btn{flex:1;height:32px;font-size:13px;padding:0 8px}
 .card2 .star{width:32px;height:32px}
@@ -255,7 +255,7 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
 .pp .btn.alt{width:100%;margin-top:4px}
 .fplan{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px}.fplan span{flex:1}
 .stay{font-size:14px;color:var(--mute);margin:12px 4px 0}
-.linkbtn{all:unset;cursor:pointer;color:var(--blue);font-size:13px;font-weight:500;padding:4px 0}
+.linkbtn{all:unset;cursor:pointer;color:var(--blue);font-size:13px;font-weight:500;padding:4px 0}.linkbtn[hidden]{display:none}
 .labelrow{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 8px}
 .labelrow .label{margin:0}
 </style>
@@ -268,27 +268,39 @@ header .lang{border:1px solid var(--line);background:var(--card);border-radius:9
   </div>
   <div id="tab-plan" role="tabpanel">
    <details class="stylepick" id="stylepick"><summary><span class="label" style="margin:0">Trip style</span><b id="curstyle"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></summary>
-    <div class="group routes" id="routes" role="radiogroup" aria-label="Trip style"></div>
+    <div class="styles" id="routes" role="radiogroup" aria-label="Trip style"></div>
+    <div class="group sumcard" id="summary"></div>
    </details>
-   <div class="label" id="abt">About this route</div>
-   <div class="group sumcard" id="summary"></div>
    <div class="labelrow"><div class="label">Day by day</div><span><button class="linkbtn" id="alld" type="button" hidden>Show whole week</button> <button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button></span></div>
-   <p class="note hint">Drag ⠿ to reorder, change how long you stay, or tap ✕ to remove. Add places from Explore.</p>
    <ol class="days" id="days"></ol>
    <p class="stay" id="stay"></p>
    <div class="label">Notes for the group</div>
    <textarea id="notes" class="notes" aria-label="Notes" placeholder="Notes for the group"></textarea>
-   <div class="btns"><button class="btn" id="copy" type="button">Copy itinerary</button></div>
+   <div class="btns" style="margin-bottom:20px"><button class="btn" id="copy" type="button">Copy itinerary</button></div>
   </div>
   <div id="tab-explore" role="tabpanel" hidden>
-   <p class="note" id="exhint">Everything you can do. Tap + to add a place to a day.</p>
+   <label class="srch ex"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="exq" type="search" placeholder="Search places" aria-label="Search places"></label>
    <div class="exchips" id="exchips"></div>
+   <p class="note" id="exhint"></p>
    <div class="grid" id="grid"></div>
   </div>
   <div id="tab-friends" role="tabpanel" hidden><div id="friends"></div></div>
+  <div class="coststrip" id="strip">
+   <a class="cs-pp" href="#costs"><b id="s_pp">–</b><small>per person · costs</small></a>
+   <div class="step" dir="ltr" role="group" aria-label="People"><button type="button" data-pp="-1" aria-label="Fewer people">−</button><input id="s_ppl" type="number" inputmode="numeric" min="1" max="40" value="8" aria-label="People"><button type="button" data-pp="1" aria-label="More people">+</button></div>
+  </div>
  </aside>
 
 <style>
+.coststrip{position:sticky;bottom:0;margin:auto -16px 0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+.cs-pp{color:var(--ink);text-decoration:none;display:flex;flex-direction:column;line-height:1.15;min-width:0;border-radius:8px}
+.cs-pp b{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cs-pp small{font-size:12px;color:var(--mute)}.cs-pp small::after{content:" ›"}[dir=rtl] .cs-pp small::after{content:" ‹"}
+.step{display:inline-flex;align-items:center;flex:none;background:var(--card2);border-radius:980px;height:38px}
+.step button{border:0;background:none;width:38px;height:38px;font-size:20px;border-radius:50%;line-height:1;transition:transform 80ms ease-out,background-color .2s}
+.step button:active{transform:scale(.9)}
+.step input{width:2.4em;text-align:center;border:0;background:none;font-weight:600;font-size:16px;padding:0;-moz-appearance:textfield;appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .mapwrap{position:relative;background:var(--sea);overflow:hidden}
 #map{position:absolute;inset:0;background:var(--sea);font-family:inherit}
 .leaflet-container{background:var(--sea);font-family:inherit}
@@ -369,11 +381,12 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 .leaflet-control-zoom a{background:var(--glass)!important;color:var(--ink)!important;border-color:var(--line)!important;width:36px!important;height:36px!important;line-height:36px!important}
 .mapwrap #map{direction:ltr}.pp{direction:inherit}
 [dir=rtl] .leaflet-bottom.leaflet-right{right:auto;left:0}[dir=rtl] .leaflet-bottom.leaflet-right .leaflet-control{margin-right:0;margin-left:10px}
-.go,.gp>span,.drawer li span,.acts td,.routes b,.dh b,.pp h3,.addrow option{unicode-bidi:plaintext}
-[dir=rtl] .srch svg{left:auto;right:11px}[dir=rtl] .srch input{padding:0 34px 0 12px}
+.go,.gp>span,.drawer li span,.acts td,.styles b,.dh b,.pp h3,.addrow option{unicode-bidi:plaintext}
+[data-tab=explore] .top .srch{display:none}
+.srch.ex{display:block;flex:none;margin-bottom:10px}.srch.ex input{background:var(--card);box-shadow:var(--hl),var(--sh1);-webkit-backdrop-filter:none;backdrop-filter:none}[dir=rtl] .srch svg{left:auto;right:11px}[dir=rtl] .srch input{padding:0 34px 0 12px}
 [dir=rtl] .sheet{left:auto;right:12px;transform-origin:top right}[dir=rtl] .myplan,[dir=rtl] .drawer{left:auto;right:12px}
 [dir=rtl] .chev,[dir=rtl] details.more summary svg{transform:scaleX(-1)}[dir=rtl] .on .chev{transform:rotate(90deg)}
-[dir=rtl] .ty+.ty::before{left:0;right:46px}[dir=rtl] .routes button+button::before,[dir=rtl] .days li+li::before{left:0;right:16px}[dir=rtl] .drawer li+li::before{left:0;right:30px}
+[dir=rtl] .ty+.ty::before{left:0;right:46px}[dir=rtl] .drawer li+li::before{left:0;right:30px}
 .drawer .seg{margin:10px 0}
 .gname{display:flex;gap:8px;margin:10px 0}.gname input{flex:1;height:40px;border:0;border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
 .gstat{font-size:13px;color:var(--mute);margin:2px 0 8px}.gstat b{color:light-dark(#248A3D,#30D158)}
@@ -389,7 +402,13 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 .vote{margin-top:12px;display:flex;align-items:center;gap:10px}.vote .btn{height:34px}.vote .btn[aria-pressed=true]{background:light-dark(#E8F2FF,#0A2A4A);color:var(--blue)}
 .likes{font-size:13px;color:var(--mute)}
 .leaflet-tooltip.sz{background:var(--card);color:var(--ink);border:0;border-radius:8px;box-shadow:var(--sh);font-size:12px;font-weight:500}
-@media(max-width:860px){.labelrow{scroll-margin-top:calc(52vh + 64px)}.app{grid-template-columns:1fr;height:auto}.mapwrap{height:52vh;order:-1;position:sticky;top:52px;z-index:700}.panel{padding-top:16px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:38vh;min-height:240px;order:-1;position:sticky;top:0;z-index:700}
+ .panel{overflow:visible;padding:14px 12px 0}
+ .day,.labelrow,.stop{scroll-margin-top:calc(38vh + 12px);scroll-margin-bottom:84px}
+ .tabs{order:99;position:sticky;top:auto;bottom:10px;margin:14px 0 10px;box-shadow:var(--sh3);z-index:20}.tabs button{height:44px;font-size:15px}
+ .coststrip{order:98;position:static;margin:14px 0 0;padding:10px 14px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--hl),var(--sh1)}
+ .sheet{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:72vh;transform-origin:bottom center}
+ .toast{bottom:84px}}
 @media(pointer:coarse){.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}.pin.extra::before{content:"";position:absolute;inset:-12px}}
 </style>
  <section class="mapwrap" aria-label="Map">
@@ -406,13 +425,15 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 
 <style>
 main{max-width:1080px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
-main>section{padding:72px 0 8px}
+main>section{padding:72px 0 8px;scroll-margin-top:12px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .lead{color:var(--mute);font-size:19px;line-height:1.45;max-width:62ch;margin:12px 0 28px}
 .card{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px)}
 .calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 label.f{display:grid;grid-template-rows:1fr auto;align-items:end;gap:6px;font-size:13px;color:var(--mute);font-weight:500}
 label.f input,label.f select{font-size:16px;color:var(--ink);background:var(--card2);border:0;border-radius:10px;padding:0 12px;height:44px;width:100%}
+.fields.main{grid-template-columns:repeat(3,minmax(0,1fr))}.fields.main .fw{grid-column:1/-1}
 details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 details.more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:500;color:var(--blue)}
 details.more summary::-webkit-details-marker{display:none}
@@ -447,11 +468,11 @@ tr:last-child td{border-bottom:0}
  <p class="lead">Everything on the ground except flights, with a buffer. Change the basics here; the rest sits under More settings.</p>
  <div class="calc">
   <div class="card">
-   <div class="fields">
+   <div class="fields main">
     <label class="f">People<input id="c_ppl" type="number" min="1" value="8"></label>
     <label class="f">Nights<input id="c_nts" type="number" min="1" value="6"></label>
-    <label class="f">Stay<select id="c_tier"><option value="35">Budget guesthouse</option><option value="80" selected>Comfortable hotel</option><option value="300">Pool villa</option><option value="425">Luxury resort</option><option value="">Custom</option></select></label>
     <label class="f">Kosher eaters<input id="c_kos" type="number" min="0" value="4"></label>
+    <label class="f fw">Stay<select id="c_tier"><option value="35">Budget guesthouse</option><option value="80" selected>Comfortable hotel</option><option value="300">Pool villa</option><option value="425">Luxury resort</option><option value="">Custom</option></select></label>
    </div>
    <details class="more"><summary>More settings – rooms, food, transport, fees<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></summary>
     <div class="fields">
