@@ -457,13 +457,24 @@ const saveOS=()=>{try{localStorage.setItem(K+'osm',JSON.stringify(OS))}catch(e){
 function regOsm(id,p){P[id]=p;EN0.P[id]={n:p.n,d:p.d};if(p.w)W[id]=p.w}
 const dropOsm=id=>{delete OS.places[id];delete P[id];delete EN0.P[id];delete W[id]};
 Object.entries(OS.places).forEach(([id,p])=>OSMID.test(id)&&regOsm(id,p));
-const OVP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 const OQ=['["tourism"~"^(attraction|museum|viewpoint|gallery|zoo|aquarium|theme_park)$"]','["historic"]','["natural"~"^(beach|waterfall|peak|cave_entrance)$"]','["leisure"~"^(nature_reserve|water_park|spa)$"]',
  '["leisure"="park"]["wikipedia"]','["leisure"="park"]["wikidata"]','["boundary"="national_park"]','["leisure"="sports_centre"]["sport"]','["sport"~"^(scuba_diving|climbing|surfing)$"]','["shop"~"^(scuba_diving|massage)$"]',
  '["aerialway"="zip_line"]','["attraction"~"zip|rope"]','["amenity"="spa"]','["healthcare"~"massage"]','["diet:kosher"~"^(yes|only)$"]','["cuisine"~"jewish|kosher|vegan|vegetarian"]','["amenity"="place_of_worship"]["religion"="jewish"]',
  '["diet:vegan"~"^(yes|only)$"]','["diet:vegetarian"="only"]','["tourism"~"^(hotel|resort|guest_house|hostel)$"]','["amenity"="nightclub"]','["amenity"="bar"]["website"]','["amenity"="bar"]["opening_hours"]'];
 const oQuery=b=>`[out:json][timeout:25];(${OQ.map(q=>`nwr${q}["name"](${b.map(x=>x.toFixed(5))});`).join('')});out center 400;`;
-async function overpass(b){let err;for(const u of OVP){try{const r=await fetch(u,{method:'POST',body:new URLSearchParams({data:oQuery(b)}),signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('HTTP '+r.status);return(await r.json()).elements||[]}catch(e){err=e}}throw err}
+async function overpass(b){
+ /* main server first, retried when it says it's busy; mirrors only count if they return real JSON (some return an HTML error page with status 200) */
+ let busy=false,err;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ for(const[u,tries]of[[OVP[0],3],[OVP[1],1],[OVP[2],1]])for(let i=0;i<tries;i++){
+  try{const r=await fetch(u,{method:'POST',body:new URLSearchParams({data:oQuery(b)}),signal:AbortSignal.timeout(45000)});
+   if([429,502,503,504].includes(r.status)){busy=true;throw new Error('busy '+r.status)}
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   let o;try{o=JSON.parse(await r.text())}catch(_){throw new Error('not JSON')}
+   if(o.remark&&/runtime error|timed out|out of memory/i.test(o.remark)&&!(o.elements||[]).length)throw new Error(o.remark);
+   return o.elements||[]}
+  catch(e){err=e;const b=e.name==='TimeoutError'||/^busy/.test(e.message);if(b)busy=true;if(!b)break;if(i<tries-1)await wait(i?9000:3000)}}
+ const x=new Error(String(err?.message||err));x.busy=busy;throw x}
 function osmCat(t){const cu=(t.cuisine||'').toLowerCase(),nm=(t.name||'').toLowerCase(),has=(k,re)=>re.test(t[k]||'');
  if(has('diet:kosher',/^(yes|only)$/)||/jewish|kosher/.test(cu)||t.amenity==='place_of_worship'&&t.religion==='jewish')return'kosher';
  if(has('diet:vegan',/^(yes|only)$/)||t['diet:vegetarian']==='only'||/vegan|vegetarian/.test(cu))return'veg';
@@ -500,11 +511,11 @@ const bbKey=b=>b.map(x=>x.toFixed(2)).join();
 async function osmFind(){if(osmBusy||map.getZoom()<11)return;osmBusy=true;findBtn();const g=map.getBounds(),bb=[g.getSouth(),g.getWest(),g.getNorth(),g.getEast()];
  try{const found=osmParse(await overpass(bb));Object.entries(found).forEach(([id,p])=>{OS.places[id]=p;regOsm(id,p)});
   OS.areas=OS.areas.filter(a=>bbKey(a.bbox)!==bbKey(bb));OS.areas.push({bbox:bb,at:Date.now()});saveOS();st.all=true;if(st.src==='cur')st.src='all';osmBusy=false;osmChanged();toast(T('Found {n} places around here',{n:Object.keys(found).length}))}
- catch(e){osmBusy=false;osmChanged();toast(T("Couldn't reach OpenStreetMap. Try again."))}}
+ catch(e){osmBusy=false;osmChanged();toast(T(e.busy?"OpenStreetMap's servers are busy right now. Try again in a few minutes.":"Couldn't reach OpenStreetMap. Try again."))}}
 // refresh re-runs every saved area one after another; nothing is replaced unless all of them answered
 async function osmRefresh(){if(osmBusy||!OS.areas.length)return;osmBusy=true;findBtn();const fresh={};
  try{for(const[i,a]of OS.areas.entries()){osmBar(T('Refreshing {i} of {n}…',{i:i+1,n:OS.areas.length}));Object.assign(fresh,osmParse(await overpass(a.bbox)))}}
- catch(e){osmBusy=false;osmChanged();toast(T("Couldn't reach OpenStreetMap. Try again."));return}
+ catch(e){osmBusy=false;osmChanged();toast(T(e.busy?"OpenStreetMap's servers are busy right now. Try again in a few minutes.":"Couldn't reach OpenStreetMap. Try again."));return}
  const keep=usedIds();Object.keys(OS.places).forEach(id=>{if(!fresh[id]&&!keep.has(id))dropOsm(id)});
  Object.entries(fresh).forEach(([id,p])=>{OS.places[id]=p;regOsm(id,p)});const now=Date.now();OS.areas.forEach(a=>a.at=now);saveOS();osmBusy=false;osmChanged();toast(T('Updated {n} places',{n:Object.keys(fresh).length}))}
 function osmClear(){const keep=usedIds();let n=0;Object.keys(OS.places).forEach(id=>{if(!keep.has(id)){dropOsm(id);n++}});OS.areas=[];saveOS();if(st.src==='osm')st.src='all';osmChanged();toast(T('Cleared {n} places',{n}))}
