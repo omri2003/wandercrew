@@ -89,6 +89,11 @@ button{cursor:pointer}
 details.more summary svg{transition:transform .34s var(--ease)}
 
 @media (prefers-reduced-motion:reduce){.leaflet-popup-content-wrapper,.leaflet-popup-tip-container{animation:none}}
+/* cluster bubble: count in the middle, a ring split by category colours */
+.clu{width:100%;height:100%;border-radius:50%;background:var(--ring);padding:3px;box-sizing:border-box;box-shadow:0 2px 8px #0000004a;cursor:pointer;transition:transform .15s var(--ease)}
+.clu span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);color:var(--ink);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.clu:hover{transform:scale(1.08)}
+.clu.drop{animation:drop .45s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
 </head>

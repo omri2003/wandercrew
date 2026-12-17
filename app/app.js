@@ -196,7 +196,7 @@ const emptyWeek=()=>st.r==='mine'&&!plan().days.some(d=>d.items.length),srcOK=id
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
 const osmCredit=p=>p.src!=='osm'?'':`<p class="meta osmcr"><span class="osmtag">OSM</span> <a href="${esc(p.url)}" target="_blank" rel="noopener">${T('View on OpenStreetMap')}</a>${safeUrl(p.web)?` · <a href="${safeUrl(p.web)}" target="_blank" rel="noopener">${T('Website')}</a>`:''}<br>© OpenStreetMap contributors</p>`;
 function draw(){
- lay.clearLayers();line.clearLayers();const rt=route(),rl=roles(),q=st.q.toLowerCase(),pts=[],cell={},wide=st.all||emptyWeek();shown=0;let nosm=0;
+ lay.clearLayers();line.clearLayers();for(const k in mk)delete mk[k];const rt=route(),rl=roles(),q=st.q.toLowerCase(),pts=[],wide=st.all||emptyWeek();shown=0;let nosm=0;const items=[];
  for(const[id,p]of Object.entries(P)){
   const r=rl[id];if(!st.cats.has(p.cat)||!srcOK(id))continue;
   if(!r&&!wide&&!rt.stay.includes(id))continue;
@@ -207,11 +207,33 @@ function draw(){
   if(picks.has(id))cls+=' picked';
   const fd=r?.[0]?.day,col=fd?dc(fd-1):C[p.cat].c;
   const dd=r?[...new Set(r.map(x=>x.day))]:[],num=r&&!st.d?dd.slice(0,2).join(',')+(dd.length>2?'+':''):(inDay?st.d:'');
-  const sz=cls.startsWith('stop')?32:cls.startsWith('extra')?18:26,pt=map.project(p.ll,map.getZoom()),ck=Math.round(pt.x/28)+','+Math.round(pt.y/28),ci=cell[ck]=(cell[ck]||0)+1,off=ci>1?[Math.cos(ci*2.4)*15*Math.sqrt(ci-1),Math.sin(ci*2.4)*15*Math.sqrt(ci-1)]:[0,0];
-  const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,r),{maxWidth:300});
-  m.addTo(lay);mk[id]=m;shown++;if(p.src==='osm')nosm++;
+  items.push({id,p,r,cls,col,num,inDay});
   if(!st.d||inDay)pts.push(p.ll);
  }
+ /* Clustering, like Google Maps / Airbnb: places in your week (and the one you just searched) always get their own pin;
+    everything else that falls in the same ~60px square at this zoom becomes one bubble with a count. Tap it to zoom in. */
+ const z=map.getZoom(),G=60,solo=x=>x.r||x.id===st.focus||z>=15,buckets={},cell={};
+ const pin=(x,off=[0,0])=>{const{id,p,r,cls,col,num,inDay}=x,sz=cls.startsWith('stop')?32:cls.startsWith('extra')?18:26;
+  const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,r),{maxWidth:300});
+  m.addTo(lay);mk[id]=m;shown++;if(p.src==='osm')nosm++};
+ for(const x of items){const pt=map.project(x.p.ll,z);
+  if(solo(x)){/* planned stops that share a spot fan out a little, never more than ~40px */
+   const ck=Math.round(pt.x/24)+','+Math.round(pt.y/24),ci=cell[ck]=(cell[ck]||0)+1,k=Math.min(ci-1,6);pin(x,k?[Math.cos(k*2.4)*14*Math.sqrt(k),Math.sin(k*2.4)*14*Math.sqrt(k)]:[0,0])}
+  else(buckets[Math.floor(pt.x/G)+','+Math.floor(pt.y/G)]??=[]).push(x)}
+ /* neighbouring squares can still touch: merge any two groups whose centres are closer than ~48px, until none are */
+ const grp=Object.values(buckets).map(g=>{const ps=g.map(x=>map.project(x.p.ll,z));return{g,x:ps.reduce((a,q)=>a+q.x,0)/ps.length,y:ps.reduce((a,q)=>a+q.y,0)/ps.length}});
+ for(let hit=true;hit;){hit=false;for(let i=0;i<grp.length&&!hit;i++)for(let k=i+1;k<grp.length;k++){const A=grp[i],B=grp[k];
+  if(Math.hypot(A.x-B.x,A.y-B.y)<48&&A.g.length+B.g.length>=4){const n=A.g.length+B.g.length;A.x=(A.x*A.g.length+B.x*B.g.length)/n;A.y=(A.y*A.g.length+B.y*B.g.length)/n;A.g=A.g.concat(B.g);grp.splice(k,1);hit=true;break}}}
+ for(const{g}of grp){
+  if(g.length<4){g.forEach(x=>pin(x));continue}
+  const ll=L.latLngBounds(g.map(x=>x.p.ll)),n={};g.forEach(x=>n[x.p.cat]=(n[x.p.cat]||0)+1);
+  let a=0;const ring=Object.entries(n).sort((p,q)=>q[1]-p[1]).map(([c,k])=>{const s=a;a+=k/g.length*360;return`${C[c].c} ${s}deg ${a}deg`}).join(','),
+   sz=Math.round(Math.min(56,30+Math.sqrt(g.length)*3)),tip=Object.entries(n).map(([c,k])=>`${k} ${T(C[c].l)}`).join(' · ');
+  const m=L.marker(ll.getCenter(),{icon:L.divIcon({className:'',html:`<div class="clu${dropNext?' drop':''}" style="--ring:conic-gradient(${ring})"><span>${g.length}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),title:tip,keyboard:true,zIndexOffset:-100});
+  m.on('click',()=>{const b=ll.pad(.15);if(map.getBoundsZoom(b)<=z+.2)map.setView(ll.getCenter(),Math.min(z+2,15),{animate:!calm});else calm?map.fitBounds(b):map.flyToBounds(b,{duration:.6,maxZoom:15})});
+  m.addTo(lay);shown+=g.length;g.forEach(x=>{if(x.p.src==='osm')nosm++})}
+ for(const x of items)if(!st.d||x.inDay)pts.push(x.p.ll);
+
  // one coloured line per day, through that day's main stops in order
  rt.days.forEach((d,i)=>{if(st.d&&st.d!==i+1)return;const s=d.tg.map(id=>P[id].ll);if(s.length>1)L.polyline(s,{color:dc(i),weight:3,opacity:.85,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(line)});
  filterBadge();dropNext=false;$('#osmattr').hidden=!nosm;
@@ -340,7 +362,7 @@ $('.panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#notes').addEventListener('input',e=>{notes=e.target.value;save()});
 async function copyPlan(b){const r=route(),p=plan(),txt=`${T('Thailand trip')} – ${r.name}\n\n`+p.days.map((d,i)=>{let t=toMin(d.start);const main=d.items.filter(x=>!x.tr);return `${T('Day {n}',{n:i+1})}: ${r.days[i].t}\n`+main.map((it,j)=>{if(j)t+=leg(main[j-1].id,it.id).min;const s=`  ${hm(t)} ${P[it.id].n}`;t+=Math.round(dur(it)*60);return s}).join('\n')}).join('\n\n')+(notes?`\n\n${T('Notes')}: ${notes}`:'');
  try{await navigator.clipboard.writeText(txt);b.textContent=T('Copied')}catch(_){const t=$('#notes');t.value=txt;t.select();b.textContent=T('Selected – press Ctrl+C')}setTimeout(()=>b.textContent=T('Copy itinerary'),1800)}
-function goTo(id){let m=mk[id];if(!m){st.all=true;st.src='all';st.cats=new Set(ALL);draw();osmBar();m=mk[id]}if(m){const z=Math.max(map.getZoom(),11);calm?map.setView(m.getLatLng(),z):map.flyTo(m.getLatLng(),z,{duration:.7});setTimeout(()=>m.openPopup(),calm?50:750)}if(matchMedia('(max-width:860px)').matches)$('.mapwrap').scrollIntoView({behavior:'smooth'})}
+function goTo(id){st.focus=id;draw();let m=mk[id];if(!m){st.all=true;st.src='all';st.cats=new Set(ALL);draw();osmBar();m=mk[id]}if(m){const z=Math.max(map.getZoom(),11);calm?map.setView(m.getLatLng(),z):map.flyTo(m.getLatLng(),z,{duration:.7});setTimeout(()=>m.openPopup(),calm?50:750)}if(matchMedia('(max-width:860px)').matches)$('.mapwrap').scrollIntoView({behavior:'smooth'})}
 function like(id){picks.has(id)?picks.delete(id):picks.add(id);save();gPut('place',id,picks.has(id)?'1':null);mk[id]?.getElement()?.firstChild?.classList.toggle('picked',picks.has(id));document.querySelectorAll(`.panel [data-pick="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',picks.has(id));if(b.classList.contains('liketxt'))b.textContent=picks.has(id)?'★':'☆'})}
 
 /* ---------- explore tab ---------- */
@@ -531,5 +553,5 @@ function render(){requestAnimationFrame(pills);overlay();i18nStatic();themeLabel
 $('#lang').onclick=()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('wc-lang',lang)}catch(e){}render()};
 render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();requestAnimationFrame(pills);
 window.addEventListener('resize',()=>map.invalidateSize());
-map.on('zoomend',()=>draw());
+let drawT;map.on('zoomend',()=>{clearTimeout(drawT);drawT=setTimeout(draw,90)});
 }
