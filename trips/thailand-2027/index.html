@@ -865,7 +865,8 @@ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)
 // photos already known are written straight into the HTML, so re-renders keep them
 const known=id=>{for(const t of titles(id)){if(PH[t]===undefined)return undefined;if(PH[t])return PH[t]}return null};
 const imgHTML=id=>{const p=known(id);return p?`<img src="${esc(p.src)}" alt="" loading="lazy" onerror="if(this.src!=='${esc(p.fb||'')}'&&'${esc(p.fb||'')}')this.src='${esc(p.fb||'')}'">`:''};
-const credHTML=id=>{const p=known(id);return p?'© '+esc(p.credit):''};
+const unent=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
+const credHTML=id=>{const p=known(id);return p?'© '+esc(unent(p.credit)):''};
 const watchPhotos=root=>root.querySelectorAll('[data-ph]').forEach(el=>{if(known(el.dataset.ph)===undefined&&!photoOff)io.observe(el)});
 
 /* ---------- map ---------- */
