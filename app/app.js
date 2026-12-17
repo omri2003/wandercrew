@@ -112,22 +112,22 @@ const likers=id=>gRows().filter(r=>r.kind==='place'&&r.item===id).map(r=>r.membe
 function routeVotes(){const m={};gRows().filter(r=>r.kind==='route').forEach(r=>(m[r.value]??=[]).push(r.member));return m}
 
 /* ---------- photos: Wikipedia lead image + Commons credit, cached ---------- */
-const PH={};try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph')||'{}'))}catch(e){}
-const savePH=()=>{try{localStorage.setItem(K+'ph',JSON.stringify(PH))}catch(e){}};
+const PH={};try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph2')||'{}'))}catch(e){}
+const savePH=()=>{try{localStorage.setItem(K+'ph2',JSON.stringify(PH))}catch(e){}};
 const titles=id=>[W[id],W._zone[P[id].z]].filter(Boolean);
 async function wiki(t){if(PH[t]!==undefined)return PH[t];
  let r;try{r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t))}catch(e){photoOff=true;return null}
  try{if(!r.ok)throw 0;const j=await r.json(),src=j.thumbnail?.source;if(!src)throw 0;
-  const file=decodeURIComponent((j.originalimage?.source||src).split('/').filter(x=>/\.(jpe?g|png|webp)$/i.test(x)).pop()||'').replace(/^\d+px-/,'');
+  const clean=u=>u.split('?')[0],file=decodeURIComponent(clean(j.originalimage?.source||src).split('/').pop()||'').replace(/^\d+px-/,'');
   let credit='Wikipedia';
   try{const m=await (await fetch(`https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(file)}&prop=imageinfo&iiprop=extmetadata&format=json&origin=*`)).json(),x=Object.values(m.query.pages)[0].imageinfo[0].extmetadata;
    credit=[(x.Artist?.value||'').replace(/<[^>]+>/g,'').trim(),x.LicenseShortName?.value].filter(Boolean).join(', ')}catch(e){}
-  PH[t]={src:src.replace(/\/\d+px-/,'/480px-'),credit,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)}}catch(e){PH[t]=null}
+  PH[t]={src:clean(src).replace(/\/\d+px-/,'/500px-'),fb:clean(src),credit,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)}}catch(e){PH[t]=null}
  savePH();return PH[t]}
 let photoOff=false;
 async function photoFor(id){if(photoOff)return null;for(const t of titles(id)){const p=await wiki(t);if(p)return p}return null}
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=await photoFor(e.target.dataset.ph);if(!p)return;
- const img=new Image();img.alt='';img.loading='lazy';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent='© '+p.credit};img.onerror=()=>{photoOff=true};img.src=p.src}),{rootMargin:'200px'});
+ const img=new Image();img.alt='';img.loading='lazy';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent='© '+p.credit};img.onerror=()=>{if(p.fb&&img.src!==p.fb)img.src=p.fb};img.src=p.src}),{rootMargin:'200px'});
 const watchPhotos=root=>root.querySelectorAll('[data-ph]').forEach(el=>io.observe(el));
 
 /* ---------- map ---------- */
