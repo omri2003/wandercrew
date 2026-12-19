@@ -1411,6 +1411,8 @@ function osmParse(els){const known=knownList(),out={};
    chunks so the page never freezes; a missing or broken file is simply ignored. Row: [id, name, name he|null, cat, lat, lon, desc, wikipedia|null, site|null, wikidata|null, photo|null] (last two optional) */
 let PF=null;
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):setTimeout(f,0);
+/* files made before "Sea & diving" existed filed dive shops under Adventure */
+const SEA_RE=/div(e|ing)|scuba|snorkel|reef|surf|kayak|canoe|freediv/i;
 async function loadPlaces(){
  let o;try{const r=await fetch('places.json');if(!r.ok)return;o=await r.json()}catch(e){return}
  if(!o||o.v!==1||!Array.isArray(o.p))return;
@@ -1423,7 +1425,7 @@ async function loadPlaces(){
     if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(wd&&!e.wd)e.wd=wd;if(ph&&!e.ph)e.ph=ph;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
    const nm=String(r[1]),a=nrm(nm),tk=toks(nm);
    if(known.some(x=>Math.abs(x.ll[0]-lat)<.012&&Math.abs(x.ll[1]-lon)<.012&&sameAs(x,a,tk,ll))){n--;continue}
-   const p={n:nm,cat:r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
+   const p={n:nm,cat:r[3]==='adv'&&SEA_RE.test(nm+' '+d)?'sea':r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
    if(hn)p.hn=hn;if(web)p.web=web;if(wd)p.wd=wd;if(ph)p.ph=ph;if(wp)p.w=wp[1].replace(/ /g,'_');
    regOsm(id,p);if(lang==='he'&&hn)p.n=hn}
   if(i<rows.length)idle(chunk);else{PF={n,at:o.at,attr:o.attr};osmChanged()}};
