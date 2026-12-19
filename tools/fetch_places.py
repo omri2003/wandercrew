@@ -10,11 +10,16 @@ Attractions (sights, nature, adventure) come from the whole country.
 Food, stays, spas and nightlife come only from the trip areas, so the file stays small.
 Only the Python standard library is used.
 """
-import json, math, re, sys, time, urllib.parse, urllib.request
+import json, math, re, socket, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-HOSTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+HOSTS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+         "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+
+# GitHub's runners have no IPv6; without this, hosts that publish an IPv6 address can fail with "Network is unreachable".
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda host, *a, **k: [r for r in _gai(host, *a, **k) if r[0] == socket.AF_INET] or _gai(host, *a, **k)
 UA = "WanderCrew places updater (github.com/omri2003/wandercrew)"
 
 # Country-wide: things worth travelling for. Filters keep out noise (every shrine, every hill).
