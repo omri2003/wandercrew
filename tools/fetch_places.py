@@ -39,12 +39,18 @@ COUNTRY = {
         '["leisure"="nature_reserve"]',
         '["leisure"="park"]["wikidata"]',
     ],
-    "adv": [
-        '["sport"~"scuba_diving|climbing|surfing|canoe|kitesurfing|wakeboarding|muay_thai|boxing|karting|paintball|shooting"]',
+    "sea": [
+        '["sport"~"scuba_diving|snorkeling|free_diving|surfing|kitesurfing|windsurfing|canoe|kayak"]',
         '["shop"="scuba_diving"]',
+        '["natural"="reef"]',
+        '["leisure"="marina"]["tourism"]',
+        '["tourism"="attraction"]["name"~"[Ss]norkel|[Dd]iv(e|ing)|[Rr]eef|[Kk]ayak|[Ii]sland [Hh]opping|[Bb]oat [Tt]our"]',
+    ],
+    "adv": [
+        '["sport"~"climbing|muay_thai|boxing|karting|paintball|shooting|wakeboarding"]',
         '["leisure"~"^(water_park|high_ropes_course)$"]',
         '["attraction"~"zip|summer_toboggan|roller_coaster"]',
-        '["tourism"="attraction"]["name"~"[Zz]ip|[Rr]afting|ATV|[Bb]ungee|[Kk]art|[Cc]oaster|[Cc]limb|[Dd]iv(e|ing)"]',
+        '["tourism"="attraction"]["name"~"[Zz]ip|[Rr]afting|ATV|[Bb]ungee|[Kk]art|[Cc]oaster|[Cc]limb"]',
     ],
 }
 # Only around the trip areas.
@@ -61,7 +67,7 @@ NICE = {"attraction": "attraction", "museum": "museum", "viewpoint": "viewpoint"
         "cave_entrance": "cave", "hot_spring": "hot spring", "peak": "peak", "national_park": "national park",
         "nature_reserve": "nature reserve", "water_park": "water park", "hotel": "hotel", "resort": "resort",
         "guest_house": "guest house", "hostel": "hostel", "nightclub": "nightclub", "bar": "bar", "massage": "massage",
-        "spa": "spa", "marketplace": "market", "place_of_worship": "temple", "scuba_diving": "dive shop"}
+        "spa": "spa", "marketplace": "market", "place_of_worship": "temple", "scuba_diving": "dive shop", "reef": "reef", "marina": "marina"}
 
 
 def post(query, tries=4):
