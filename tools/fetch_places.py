@@ -152,6 +152,22 @@ def local_cat(t):
     return None
 
 
+def merge_parts(rows):
+    """OSM often maps one hotel or attraction as several building parts with the same name.
+    Keep one row per (name, category) within 300 m: the one with the most information."""
+    key = lambda r: (re.sub(r"[^\w]+", " ", r[1].lower()).strip(), r[3])
+    rich = lambda r: sum(1 for x in r[6:] if x) + (r[0][0] == "n")
+    kept = {}
+    for r in sorted(rows, key=rich, reverse=True):
+        near = kept.setdefault(key(r), [])
+        if any(abs(r[4] - q[4]) < 0.0027 and abs(r[5] - q[5]) < 0.0027 for q in near):
+            continue
+        near.append(r)
+    out = [r for v in kept.values() for r in v]
+    print(f"Merged {len(rows) - len(out)} duplicate building parts")
+    return out
+
+
 def run(trip):
     cfg = json.loads((trip / "places.config.json").read_text())
     rows, seen, skipped = [], set(), []
@@ -202,6 +218,7 @@ def run(trip):
             print(f"{cat:7} {f[:60]:60} +{got}")
             time.sleep(5)
 
+    rows = merge_parts(rows)
     if len(rows) < 200:  # something went wrong; keep the old file rather than publish a near-empty one
         raise SystemExit(f"Only {len(rows)} places came back; not writing.")
     rows.sort(key=lambda r: (r[3], r[1].lower()))

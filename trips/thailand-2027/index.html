@@ -1416,14 +1416,15 @@ const SEA_RE=/div(e|ing)|scuba|snorkel|reef|surf|kayak|canoe|freediv/i;
 async function loadPlaces(){
  let o;try{const r=await fetch('places.json');if(!r.ok)return;o=await r.json()}catch(e){return}
  if(!o||o.v!==1||!Array.isArray(o.p))return;
- const rows=o.p,known=knownList(),KIND={n:'node',w:'way',r:'relation'};let i=0,n=0;
+ const rows=o.p,known=knownList(),dup={},KIND={n:'node',w:'way',r:'relation'};let i=0,n=0;
  const chunk=()=>{const end=Math.min(i+1500,rows.length);
   for(;i<end;i++){const r=rows[i];if(!Array.isArray(r)||!/^[nwr]\d+$/.test(r[0])||!C[r[3]]||!r[1])continue;
    const id='osm_'+r[0],lat=+r[4],lon=+r[5],ll=[lat,lon],d=String(r[6]||''),hn=r[2]?String(r[2]):'',wp=/^en:(.+)/.exec(r[7]||''),web=r[8]?'https://'+String(r[8]).replace(/^https?:\/\//,''):'',wd=/^Q\d+$/.test(r[9])?r[9]:'',ph=/^(File:|https:\/\/upload\.wikimedia\.org\/)/.test(r[10]||'')?r[10]:'';
    if(!isFinite(lat)||!isFinite(lon))continue;n++;
    const e=P[id];if(e){/* already here from "Find places here" or a saved plan: just fill in what it lacks */
     if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(wd&&!e.wd)e.wd=wd;if(ph&&!e.ph)e.ph=ph;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
-   const nm=String(r[1]),a=nrm(nm),tk=toks(nm);
+   const nm=String(r[1]),a=nrm(nm),tk=toks(nm),dk=a+'|'+r[3],dl=dup[dk]??=[];
+   if(dl.some(q=>Math.abs(q[0]-lat)<.0027&&Math.abs(q[1]-lon)<.0027)){n--;continue}dl.push(ll);
    if(known.some(x=>Math.abs(x.ll[0]-lat)<.012&&Math.abs(x.ll[1]-lon)<.012&&sameAs(x,a,tk,ll))){n--;continue}
    const p={n:nm,cat:r[3]==='adv'&&SEA_RE.test(nm+' '+d)?'sea':r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
    if(hn)p.hn=hn;if(web)p.web=web;if(wd)p.wd=wd;if(ph)p.ph=ph;if(wp)p.w=wp[1].replace(/ /g,'_');
