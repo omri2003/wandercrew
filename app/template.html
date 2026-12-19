@@ -96,6 +96,7 @@ details.more summary svg{transition:transform .34s var(--ease)}
 .clu.drop{animation:drop .45s var(--ease) both}
 .leaflet-container a.leaflet-popup-close-button{z-index:3;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);font:16px/24px system-ui;text-align:center;box-shadow:0 1px 3px #0003}
 [dir=rtl] .leaflet-container a.leaflet-popup-close-button{right:auto;left:8px}
+.clu.plan{padding:4px}.clu.plan span{background:var(--ink);color:var(--card)}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
 </head>
@@ -112,11 +113,15 @@ header nav a:hover{opacity:1;background:var(--card2)}
 header .lang{border:1px solid var(--line);background:var(--card);border-radius:980px;height:30px;padding:0 12px;font-size:13px;font-weight:500}
 header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{margin-inline-start:0}
 @media(max-width:1000px){header .sub{display:none}}
-@media(max-width:700px){header{position:relative;height:auto;flex-wrap:wrap;padding-block:8px 2px;gap:4px 10px;-webkit-backdrop-filter:none;backdrop-filter:none}header .sub{display:none}header .lang{margin-inline-start:auto}header .livepill:not([hidden])~.lang{margin-inline-start:0}header nav{order:9;width:100%;margin:0;justify-content:space-between}header nav a{padding:10px 8px;font-size:14px}}
+.morebtn,.themebtn .tl,.osmattr .sh,#srchb,#exopt,#aboutbtn{display:none}
+.hmenu,.hmenu[hidden]{display:contents}
 </style>
 <header>
  <a class="brand" href="{{HOME}}">WanderCrew</a><h1>Thailand</h1><span class="sub">February 2027 · 8 friends · 7 days</span>
- <nav aria-label="Sections"><a href="#costs">Costs</a><a href="#safety">Safety</a><a href="#food">Food</a><a href="#february">Season</a></nav><span class="livepill" id="livepill" hidden><i></i>Live</span><button class="lang" id="lang" type="button" lang="he">עברית</button><button class="themebtn" id="theme" type="button" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+ <button class="morebtn" id="morebtn" type="button" aria-label="More" aria-expanded="false" aria-controls="hmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+ <div class="hmenu" id="hmenu" hidden>
+ <nav aria-label="Sections"><a href="#costs">Costs</a><a href="#safety">Safety</a><a href="#food">Food</a><a href="#february">Season</a></nav><span class="livepill" id="livepill" hidden><i></i>Live</span><button class="lang" id="lang" type="button" lang="he">עברית</button><button class="themebtn" id="theme" type="button" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span class="tl"></span></button>
+ </div>
 </header>
 
 <style>
@@ -312,6 +317,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
     <div class="styles" id="routes" role="radiogroup" aria-label="Trip style" hidden></div>
     <div class="tplhd">Start from a template</div>
     <div class="styles" id="tpls"></div>
+    <button class="linkbtn" id="aboutbtn" type="button" aria-expanded="false" aria-controls="summary">About this style</button>
     <div class="group sumcard" id="bld" hidden></div>
     <div class="group sumcard" id="summary"></div>
    </details>
@@ -324,7 +330,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
    <div class="btns" style="margin-bottom:20px"><button class="btn" id="copy" type="button">Copy itinerary</button></div>
   </div>
   <div id="tab-explore" role="tabpanel" hidden>
-   <label class="srch ex"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="exq" type="search" placeholder="Search places" aria-label="Search places"></label>
+   <div class="exsrch"><label class="srch ex"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="exq" type="search" placeholder="Search places" aria-label="Search places"></label><button class="pill ico" id="exopt" type="button" aria-label="Options" aria-expanded="false" aria-controls="osmbar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg><i class="dot" hidden></i></button></div>
    <div id="osmbar" hidden>
     <div class="seg seg3" id="exsrc" role="group" aria-label="Source"><button type="button" data-src="all" aria-pressed="true">All</button><button type="button" data-src="cur" aria-pressed="false">Curated</button><button type="button" data-src="osm" aria-pressed="false">OpenStreetMap</button></div>
     <label class="sw sm" id="exviewrow" hidden>Only what's on the map now<input type="checkbox" id="exview" checked></label>
@@ -461,23 +467,24 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 .vote{margin-top:12px;display:flex;align-items:center;gap:10px}.vote .btn{height:34px}.vote .btn[aria-pressed=true]{background:light-dark(#E8F2FF,#0A2A4A);color:var(--blue)}
 .likes{font-size:13px;color:var(--mute)}
 .leaflet-tooltip.sz{background:var(--card);color:var(--ink);border:0;border-radius:8px;box-shadow:var(--sh);font-size:12px;font-weight:500}
-@media(max-width:860px){.mapwrap.pop{height:82vh}.top{flex-wrap:wrap}.srch{flex:1 1 100%}.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:38vh;min-height:240px;order:-1;position:sticky;top:0;z-index:700}
- .panel{overflow:visible;padding:14px 12px 0}
- .day,.labelrow,.stop{scroll-margin-top:calc(38vh + 12px);scroll-margin-bottom:84px}
- .tabs{order:99;position:sticky;top:auto;bottom:10px;margin:14px 0 10px;box-shadow:var(--sh3);z-index:20}.tabs button{height:44px;font-size:15px}
+@media(max-width:860px){.mapwrap.pop{height:82vh}.top{flex-wrap:wrap}.srch{flex:1 1 100%}.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:clamp(240px,36vh,340px);order:-1;position:sticky;top:0;z-index:700}
+ .panel{overflow:visible;padding:16px 16px 0}
+ .day,.labelrow,.stop,.srch.ex{scroll-margin-top:calc(clamp(240px,36vh,340px) + 12px);scroll-margin-bottom:88px}
+ .tabs{order:99;position:sticky;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));margin:16px 0 10px;box-shadow:var(--sh3);z-index:20}.tabs button{height:44px;font-size:15px}
  .coststrip{order:98;position:static;margin:14px 0 0;padding:10px 14px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--hl),var(--sh1)}
  .sheet{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:72vh;transform-origin:bottom center}
- .toast{bottom:84px}}
+ .toast{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media(pointer:coarse){.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}.pin.extra::before{content:"";position:absolute;inset:-12px}}
 </style>
  <section class="mapwrap" aria-label="Map">
   <div id="map"></div>
   <div class="top">
    <label class="srch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="search" placeholder="Search places" aria-label="Search places"></label>
+   <button class="pill ico" id="srchb" type="button" aria-label="Search places"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg></button>
    <button class="pill" id="fb" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters<span class="ct" id="fct" hidden></span></button>
    <button class="pill" id="findb" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.2 5-8.2a5 5 0 00-10 0c0 4 5 8.2 5 8.2z"/><circle cx="8" cy="6.3" r="1.8"/></svg><span>Find places here</span></button>
   </div>
-  <div class="osmattr" id="osmattr" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  <div class="osmattr" id="osmattr" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><span class="full">© OpenStreetMap contributors</span><span class="sh" dir="ltr">© OSM</span></a></div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-label="Map filters"></div>
   <div class="dayadd" id="dayadd" hidden role="dialog" aria-label="Add to a day"></div>
   <div class="toast" id="toast" hidden role="status"></div>
@@ -616,6 +623,79 @@ tr:last-child td{border-bottom:0}
 </section>
 </main>
 
+<style>
+/* ---- phones: one slim header row, a quiet map, one chip row, 44px targets (desktop is untouched) ---- */
+@media(max-width:860px){
+@keyframes opt{from{opacity:0;transform:translateY(-6px)}}
+header{position:relative;z-index:900;height:56px;gap:8px;padding:0 16px;-webkit-backdrop-filter:none;backdrop-filter:none}
+header h1{font-size:18px}header .sub{display:none}
+.morebtn{display:grid;place-items:center;position:relative;width:44px;height:44px;margin-inline:auto -10px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink)}
+.morebtn svg{width:22px;height:22px;fill:currentColor}.morebtn:active{background:var(--card2)}
+header:has(#livepill:not([hidden])) .morebtn::after{content:"";position:absolute;top:9px;inset-inline-end:9px;width:9px;height:9px;border-radius:50%;background:#30D158;border:2px solid var(--bg)}
+.hmenu{display:flex;flex-direction:column;position:absolute;z-index:950;top:calc(100% - 6px);inset-inline-end:12px;width:min(264px,calc(100vw - 24px));padding:6px;background:var(--card);border-radius:16px;box-shadow:var(--hl),var(--sh3);transform-origin:top right}
+[dir=rtl] .hmenu{transform-origin:top left}.hmenu[hidden]{display:none}
+header nav{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);flex-direction:column;gap:0}
+header nav a,header .lang,header .themebtn{display:flex;align-items:center;min-height:48px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:16px;font-weight:400;opacity:1;text-align:start;width:100%;margin:0;color:var(--ink)}
+header .lang{height:auto;font-weight:400}
+header .themebtn{display:grid;grid-template-columns:24px 1fr;gap:12px;justify-items:start;place-items:center start;height:auto;border-radius:10px}
+header .themebtn svg{width:20px;height:20px;justify-self:center}header .themebtn .tl{display:block;grid-area:1/2;font-size:16px;color:inherit}
+header nav a:active,header .lang:active,header .themebtn:active{background:var(--card2);transform:none}
+header .livepill{margin:2px 12px 8px;align-self:flex-start}header .livepill:not([hidden])+.lang{margin:0}
+/* map: one slim row, no zoom buttons on touch, tiny attribution */
+.top{top:8px;left:12px;right:12px;gap:8px;flex-wrap:nowrap}.top .srch{display:none}
+#srchb{display:inline-flex;width:44px;padding:0;justify-content:center}[data-tab=explore] #srchb{display:none}
+.top .pill{height:44px;border-radius:22px;padding:0 14px;font-size:15px}#findb{padding:0 12px;font-size:14px}.top .pill svg{width:18px;height:18px}
+.osmattr{font-size:12px;bottom:6px;inset-inline-start:6px;padding:1px 6px}.osmattr .full{display:none}.osmattr .sh{display:inline}
+.clu{padding:2px}.clu span{font-size:12px}
+.pin.stop{width:26px;height:26px}.pin.stop svg{width:14px;height:14px}.pin b{font-size:12px;top:-8px;right:-8px}
+.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;line-height:36px;font-size:20px;top:4px;right:4px}
+.leaflet-container a.leaflet-popup-close-button::before{content:"";position:absolute;inset:-4px}
+[dir=rtl] .leaflet-container a.leaflet-popup-close-button{right:auto;left:4px}
+.leaflet-popup-content{font-size:15px}.pp .meta{font-size:14px}.pph .cr{font-size:12px}.pph{aspect-ratio:2/1}
+.ppadd .dg{grid-template-columns:repeat(4,1fr);gap:6px}.ppadd .dg button{height:44px}
+/* rhythm: 16px sides, 12px gaps, 44px targets */
+.label,.labelrow .label{font-size:14px}.labelrow{margin:24px 4px 8px}.note,.dhd small,.dmeta,.sinfo small,.leg,.tplhd,.meta{font-size:14px}
+.days,.grid{gap:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.dhd{padding:14px 16px;min-height:60px}.dbody{padding:0 12px 14px}.sabbath,.osmtag,.card2 .inday{font-size:12px}
+.stop{grid-template-columns:24px 56px minmax(0,1fr) 44px;gap:8px;padding:8px 4px 8px 0}.grip{font-size:20px}
+.sact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:6px}.sact select{max-width:none}
+.dur,.mv,.dmeta input,.addday button{height:44px}.dur{min-width:76px;padding-inline:6px 0;font-size:14px}.mv{min-width:0;padding-inline:6px 0;font-size:14px}.x,.star{width:44px;height:44px}
+.addday button,.addbig{font-size:15px}.addday{margin-top:10px}.linkbtn{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.btn{height:44px;font-size:15px}.btn.wide{height:48px}.vb{height:44px;font-size:15px}.seg button{min-height:44px;font-size:14px}
+.step,.step button{height:44px}.step button{width:44px}.dayadd .dg button{height:44px}
+.card2 .body{padding:12px}.card2 h4{font-size:16px}.card2 .cr{font-size:12px}.card2{position:relative}.card2 .row .btn{height:44px;font-size:15px;white-space:nowrap}.card2 .star{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;background:#0000005c;font-size:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.card2 .star:not([aria-pressed=true]){color:#fff}
+.who span{width:24px;height:24px;font-size:12px}
+.toast{max-width:calc(100vw - 32px)}
+header .brand,.cs-pp{display:flex;align-items:center;min-height:44px}.cs-pp{flex-direction:column;justify-content:center}.step input{height:44px;width:44px}.gname input{height:44px}
+.sinfo .go{display:block;min-height:44px;padding:12.5px 0}
+.dmeta a,.leg a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}.leg{min-height:44px}
+#exchips small{font-size:12px}
+/* Plan: pick a template from a one-line row; the long description waits behind "About this style" */
+.stylepick>summary{min-height:56px}
+.stylepick .styles{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;padding:2px 16px 8px}
+.stylepick .styles[hidden]{display:none}.stylepick .styles::-webkit-scrollbar{display:none}
+.stylepick .styles button{flex:none;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 16px;white-space:nowrap;scroll-snap-align:start}
+.stylepick .styles button:last-child{min-height:44px}.styles b{font-size:15px}.styles small{font-size:13px}.styles button:last-child small{display:none}
+.tplhd{margin:0 16px 8px}
+#aboutbtn{display:inline-flex;gap:8px;margin:0 16px 4px}
+#aboutbtn::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px;transition:transform .3s var(--ease)}
+#aboutbtn[aria-expanded=true]::after{transform:rotate(225deg);margin-top:3px}
+.stylepick:not(.about) #summary{display:none}.stylepick.about #summary{animation:opt .25s var(--ease)}
+/* Explore: search + options, one scrolling chip row, then cards */
+.exsrch{display:flex;gap:8px;align-items:center;margin-bottom:12px}.exsrch .srch.ex{flex:1;margin:0}.srch.ex input{height:48px;border-radius:14px}
+#exopt{display:inline-flex;position:relative;flex:none;width:48px;height:48px;padding:0;justify-content:center;border-radius:14px;background:var(--card);box-shadow:var(--hl),var(--sh1)}
+#exopt[hidden]{display:none}#exopt .dot{position:absolute;top:9px;inset-inline-end:9px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}#exopt .dot[hidden]{display:none}
+#osmbar:not(.open){display:none}#osmbar.open:not([hidden]){display:block;background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--hl),var(--sh1);animation:opt .25s var(--ease)}
+#osmbar .sw{background:var(--card2)}
+#exhint:has(.tip){display:none}
+#exchips,.stylepick .styles{--e:right;-webkit-mask-image:linear-gradient(to var(--e),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to var(--e),#000 calc(100% - 28px),transparent)}
+[dir=rtl] #exchips,[dir=rtl] .stylepick .styles{--e:left}
+#exchips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;margin:0 -16px 8px;padding:2px 36px 2px 16px}
+[dir=rtl] #exchips{padding:2px 16px 2px 36px}#exchips::-webkit-scrollbar{display:none}
+#exchips button{flex:none;position:relative;height:40px;padding:0 14px;font-size:14px;scroll-snap-align:start}#exchips button::after{content:"";position:absolute;inset:-2px 0}
+.stylepick .styles{padding-inline-end:36px}
+}
+@media(max-width:860px) and (pointer:coarse){.leaflet-control-zoom{display:none}}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>

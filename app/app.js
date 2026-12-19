@@ -11,7 +11,7 @@ function overlay(){const he=lang==='he'?HE:null;
  for(const[k,s]of Object.entries(S)){const h=he?.safety?.[k];s.n=h?.n||EN0.S[k].n;s.r=h?.r||EN0.S[k].r}
  for(const[k,c]of Object.entries(C))c.l=he?.cats?.[k]||EN0.C[k].l}
 const tk=k=>lang==='he'&&HE.tracks?.[k]||k;
-const SKIP='#routes,#tpls,#bld,#summary,#days,#t_days,#osmstat,#osmpers,#exmore,#findb,#stay,#sheet,#map,#levels,#c_acts,#t_bk,#cur,#t_pp,#t_grp,#hpp,#c_rn,#fct,#lang,#grid,#exchips,#friends,#curstyle,#s_pp,#exhint,#dayadd,#toast,#abt,[data-th],script,style';
+const SKIP='#routes,#tpls,#bld,#summary,#days,#t_days,#osmstat,#osmpers,#exmore,#findb,#stay,#sheet,#map,#levels,#c_acts,#t_bk,#cur,#t_pp,#t_grp,#hpp,#c_rn,#fct,#lang,#grid,#exchips,#friends,#curstyle,#s_pp,#exhint,#dayadd,#toast,#abt,.tl,[data-th],script,style';
 const oT=new Map(),oA=new Map(),oH={};
 function i18nStatic(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)||!n.nodeValue.trim()?2:1});let n;
@@ -229,6 +229,16 @@ const osmCredit=p=>p.src!=='osm'?'':`<p class="meta osmcr"><span class="osmtag">
    in the same ~60px square at this zoom becomes one bubble with a count (tap it to zoom in). Only places near the view are looked at,
    the number of markers is capped (~300, coarser bubbles past that) and markers that didn't change are kept, so 15,000 places stay fast. */
 const MAXMK=300;let mcache=new Map(),drawn=null;
+/* phones: smaller bubbles, and no two bubbles may overlap (their circles are merged until none touch) */
+const PHQ=matchMedia('(max-width:860px)'),cluSz=n=>Math.round(PHQ.matches?Math.min(40,26+Math.sqrt(n)):Math.min(56,30+Math.sqrt(n)*3));
+function noOverlap(grp){
+ const bub=[],out=[],box=g=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of g){if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.y<y0)y0=p.y;if(p.y>y1)y1=p.y}return{g,cx:(x0+x1)/2,cy:(y0+y1)/2,r:cluSz(g.length)/2}};
+ for(const a of grp)a.g.length<4?out.push(a):bub.push(box(a.g));
+ /* ponytail: O(n^2) per pass; n is at most the ~300 marker cap. Use a spatial hash if the cap is ever raised. */
+ for(let hit=true;hit;){hit=false;
+  for(let i=0;i<bub.length;i++)for(let j=i+1;j<bub.length;j++){const A=bub[i],B=bub[j];
+   if(Math.hypot(A.cx-B.cx,A.cy-B.cy)<A.r+B.r+3){for(const p of B.g)A.g.push(p);bub[i]=box(A.g);bub.splice(j--,1);hit=true}}}
+ return out.concat(bub)}
 function clusterPts(list,G){const bk=new Map();
  for(const x of list){const k=Math.floor(x.x/G)+','+Math.floor(x.y/G),a=bk.get(k);a?a.push(x):bk.set(k,[x])}
  let grp=[];for(const g of bk.values()){let sx=0,sy=0;for(const x of g){sx+=x.x;sy+=x.y}grp.push({g,x:sx/g.length,y:sy/g.length})}
@@ -255,22 +265,37 @@ function draw(){
  if(top){/* closest zoom: no bubbles, just the best ~300 in view (those with a Wikipedia page first) */
   if(cand.length>MAXMK-solo.length)cand=cand.filter(x=>W[x.id]).concat(cand.filter(x=>!W[x.id])).slice(0,Math.max(40,MAXMK-solo.length));
   grp=cand.map(x=>({g:[x]}))}
- else{let G=40;for(let t=0;t<9;t++,G*=1.4){grp=clusterPts(cand,G);if(solo.length+grp.reduce((a,c)=>a+(c.g.length<4?c.g.length:1),0)<=MAXMK)break}}
+ else{let G=40;for(let t=0;t<9;t++,G*=1.4){grp=clusterPts(cand,G);if(solo.length+grp.reduce((a,c)=>a+(c.g.length<4?c.g.length:1),0)<=MAXMK)break}if(PHQ.matches)grp=noOverlap(grp)}
  const next=new Map(),cell={},mkey=(k,make)=>{let m=mcache.get(k);if(!m)m=make();next.set(k,m);return m};
  const pin=(x,off=[0,0])=>{const{id,p,r}=x,inDay=st.d&&r?.some(y=>y.day===st.d);
   let cls=r?(r.every(y=>y.tr)?'track':'stop'):'extra';if(dropNext)cls+=' drop';if(st.d&&!inDay)cls+=' dim';if(picks.has(id))cls+=' picked';
   const fd=r?.[0]?.day,col=fd?dc(fd-1):C[p.cat].c,dd=r?[...new Set(r.map(y=>y.day))]:[],num=r&&!st.d?dd.slice(0,2).join(',')+(dd.length>2?'+':''):(inDay?st.d:''),
-   sz=cls.startsWith('stop')?32:cls.startsWith('extra')?18:26;
-  mk[id]=mkey(`p|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}));
+   sz=cls.startsWith('stop')?(PHQ.matches?26:32):cls.startsWith('extra')?18:26;
+  mk[id]=mkey(`p|${PHQ.matches}|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}));
   shown++;if(p.src==='osm')nosm=true};
- for(const x of solo){/* planned stops that share a spot fan out a little, never more than ~40px */
+ /* planned stops that would pile up (3+ within ~30px) merge into one bubble ringed with their day colours;
+    stops of the day you picked, and the place you searched, always stay separate. Tap the bubble to zoom in. */
+ {const keep=[],gp=[];for(const x of solo){if(x.id===st.focus||(st.d&&x.r?.some(q=>q.day===st.d))){keep.push(x);continue}
+   const g=gp.find(l=>l.some(y=>Math.hypot(x.pt.x-y.pt.x,x.pt.y-y.pt.y)<30));g?g.push(x):gp.push([x])}
+  for(const l of gp){if(l.length<3||z>=14){keep.push(...l);continue}
+   const days=[...new Set(l.flatMap(x=>x.r.map(q=>q.day)))].sort((m,n)=>m-n);let deg=0;
+   const ring=days.map(d=>{const s=deg;deg+=360/days.length;return`${dc(d-1)} ${s}deg ${deg}deg`}).join(','),ll=L.latLngBounds(l.map(x=>x.p.ll)),cc=ll.getCenter(),sz=PHQ.matches?34:40;
+   mkey(`pc|${PHQ.matches}|${lang}|${ring}|${l.length}|${cc.lat.toFixed(4)},${cc.lng.toFixed(4)}`,()=>L.marker(cc,{icon:L.divIcon({className:'',html:`<div class="clu plan" style="--ring:conic-gradient(${ring})"><span>${l.length}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),title:T('{n} planned stops',{n:l.length}),keyboard:true,zIndexOffset:600})
+    .on('click',()=>calm?map.fitBounds(ll.pad(.3)):map.flyToBounds(ll.pad(.3),{duration:.6,maxZoom:15})));
+   shown+=l.length;if(l.some(x=>x.p.src==='osm'))nosm=true}
+  solo.length=0;solo.push(...keep)}
+ if(PHQ.matches){/* phones: stops that share a spot sit on a ring of at most 28px, so each stays tappable */
+  const sg=[];for(const x of solo){const g=sg.find(l=>l.some(y=>Math.hypot(x.pt.x-y.pt.x,x.pt.y-y.pt.y)<16));g?g.push(x):sg.push([x])}/* ponytail: O(n^2) over planned stops only (tens) */
+  for(const l of sg){const n=l.length,rad=n>1?Math.min(28,Math.max(15,14/Math.sin(Math.PI/n))):0,cx=l.reduce((a,x)=>a+x.pt.x,0)/n,cy=l.reduce((a,x)=>a+x.pt.y,0)/n;
+   l.forEach((x,i)=>{const a=i*2*Math.PI/n-Math.PI/2,dx=cx-x.pt.x+Math.cos(a)*rad,dy=cy-x.pt.y+Math.sin(a)*rad,k=Math.min(1,27.9/(Math.hypot(dx,dy)||1));pin(x,n>1?[+(dx*k).toFixed(1),+(dy*k).toFixed(1)]:[0,0])})}}
+ else for(const x of solo){/* planned stops that share a spot fan out a little, never more than ~40px */
   const ck=Math.round(x.pt.x/24)+','+Math.round(x.pt.y/24),ci=cell[ck]=(cell[ck]||0)+1,k=Math.min(ci-1,6);pin(x,k?[Math.cos(k*2.4)*14*Math.sqrt(k),Math.sin(k*2.4)*14*Math.sqrt(k)]:[0,0])}
- for(const{g}of grp){
+ for(const gr of grp){const g=gr.g;
   if(g.length<4){g.forEach(x=>pin(x));continue}
   const ll=L.latLngBounds(g.map(x=>x.p.ll)),n={};g.forEach(x=>n[x.p.cat]=(n[x.p.cat]||0)+1);
   let a=0;const ring=Object.entries(n).sort((p,q)=>q[1]-p[1]).map(([c,k])=>{const s=a;a+=k/g.length*360;return`${C[c].c} ${s}deg ${a}deg`}).join(','),
-   sz=Math.round(Math.min(56,30+Math.sqrt(g.length)*3)),tip=Object.entries(n).map(([c,k])=>`${k} ${T(C[c].l)}`).join(' · '),cc=ll.getCenter();
-  mkey(`c|${lang}|${dropNext}|${ring}|${g.length}|${cc.lat.toFixed(4)},${cc.lng.toFixed(4)}`,()=>{const m=L.marker(cc,{icon:L.divIcon({className:'',html:`<div class="clu${dropNext?' drop':''}" style="--ring:conic-gradient(${ring})"><span>${g.length}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),title:tip,keyboard:true,zIndexOffset:-100});
+   sz=cluSz(g.length),tip=Object.entries(n).map(([c,k])=>`${k} ${T(C[c].l)}`).join(' · '),cc=gr.cx!=null?map.unproject([gr.cx,gr.cy],z):ll.getCenter();
+  mkey(`c|${PHQ.matches}|${lang}|${dropNext}|${ring}|${g.length}|${cc.lat.toFixed(4)},${cc.lng.toFixed(4)}`,()=>{const m=L.marker(cc,{icon:L.divIcon({className:'',html:`<div class="clu${dropNext?' drop':''}" style="--ring:conic-gradient(${ring})"><span>${g.length}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),title:tip,keyboard:true,zIndexOffset:-100});
    m.on('click',()=>{const zz=map.getZoom(),b=ll.pad(.15);if(map.getBoundsZoom(b)<=zz+.2)map.setView(cc,Math.min(zz+2,map.getMaxZoom()),{animate:!calm});else calm?map.fitBounds(b):map.flyToBounds(b,{duration:.6,maxZoom:map.getMaxZoom()})});return m});
   shown+=g.length;if(g.some(x=>x.p.src==='osm'))nosm=true}
  for(const[k,m]of mcache)if(!next.has(k))lay.removeLayer(m);
@@ -313,7 +338,14 @@ $('#sheet').addEventListener('change',e=>{if(e.target.id==='swsafe'){st.safe=e.t
 $('#exq').addEventListener('input',e=>{$('#q').value=e.target.value;$('#q').dispatchEvent(new Event('input'))});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;if($('#exq').value!==st.q)$('#exq').value=st.q;if(st.q&&!st.all)st.all=true;if(!st.q)st.all=false;draw();if(!$('#sheet').hidden)sheet();if(st.tab==='explore')explore()});
 document.addEventListener('click',e=>{if(!e.target.isConnected)return;if(isOpen($('#sheet'))&&!e.target.closest('#sheet,#fb'))openSheet(false);if(isOpen($('#dayadd'))&&!e.target.closest('#dayadd,[data-pickday],[data-tplfor]'))reveal($('#dayadd'),false)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(isOpen($('#dayadd'))){reveal($('#dayadd'),false);return}if(isOpen($('#sheet'))){openSheet(false);$('#fb').focus()}});
+/* phones: the header's ⋯ menu, the Explore options, "About this style", and the search shortcut on the map */
+const HM=$('#hmenu'),hOpen=o=>{reveal(HM,o,'translateY(-8px) scale(.96)');$('#morebtn').setAttribute('aria-expanded',o);if(o)HM.querySelector('a')?.focus()};
+$('#morebtn').onclick=()=>hOpen(!isOpen(HM));
+document.addEventListener('click',e=>{if(isOpen(HM)&&(e.target.closest('#hmenu a,#lang')||!e.target.closest('#hmenu,#morebtn')))hOpen(false)});
+$('#exopt').onclick=()=>{const o=!$('#osmbar').classList.contains('open');$('#osmbar').classList.toggle('open',o);$('#exopt').setAttribute('aria-expanded',o)};
+$('#aboutbtn').onclick=e=>{const o=!$('#stylepick').classList.contains('about');$('#stylepick').classList.toggle('about',o);e.currentTarget.setAttribute('aria-expanded',o)};
+$('#srchb').onclick=()=>{setTab('explore');$('#exq').focus({preventScroll:true});$('#exq').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(isOpen(HM)){hOpen(false);$('#morebtn').focus();return}if(isOpen($('#dayadd'))){reveal($('#dayadd'),false);return}if(isOpen($('#sheet'))){openSheet(false);$('#fb').focus()}});
 
 /* ---------- sliding segmented pills ---------- */
 function pills(){document.querySelectorAll('.seg,.cur').forEach(g=>{const on=g.querySelector('button[aria-pressed=true]');let ind=g.querySelector(':scope>.ind');
@@ -414,7 +446,7 @@ function osmOrder(){const k=lang+osmG;if(k===ordK)return ordIds;ordK=k;
  const o=Object.keys(P).filter(id=>P[id].src==='osm'),w=o.filter(id=>W[id]),nw=o.filter(id=>!W[id]),by=(a,b)=>coll.compare(P[a].n,P[b].n);return ordIds=w.sort(by).concat(nw.sort(by))}
 let exN=60,exSig='',exLast='';
 function explore(enter,quiet){
- $('#exhint').innerHTML=st.addDay!=null?`<b>${T('Adding to Day {n}',{n:st.addDay+1})}</b><button class="linkbtn" type="button" data-addchg>${T('Change')}</button>`:T('Tap + on a place, then pick a day.');
+ $('#exhint').innerHTML=st.addDay!=null?`<b>${T('Adding to Day {n}',{n:st.addDay+1})}</b><button class="linkbtn" type="button" data-addchg>${T('Change')}</button>`:`<span class="tip">${T('Tap + on a place, then pick a day.')}</span>`;$('#exopt .dot').hidden=st.src==='all'&&st.view;
  const ex=st.cats.size<ALL.length?st.cats:new Set(),rl=roles(),q=st.q.toLowerCase(),cnt={};osmBar();
  /* "only what's on the map now" narrows everything except what you planned or liked; a search always looks everywhere */
  const vb=st.view&&PF&&!q&&map._loaded?map.getBounds():null,lc={};for(const r of gRows())if(r.kind==='place')lc[r.item]=(lc[r.item]||0)+1;
@@ -527,7 +559,7 @@ $('#cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 
 /* ---------- theme: the new colour spills out from the button ---------- */
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
-function themeLabel(){$('#theme').setAttribute('aria-label',isDark()?T('Switch to light mode'):T('Switch to dark mode'))}
+function themeLabel(){$('#theme').setAttribute('aria-label',isDark()?T('Switch to light mode'):T('Switch to dark mode'));$('#theme .tl').textContent=isDark()?T('Light mode'):T('Dark mode')}
 $('#theme').addEventListener('click',e=>{const next=isDark()?'light':'dark',apply=()=>{document.documentElement.dataset.theme=next;try{localStorage.setItem('wc-theme',next)}catch(_){}themeLabel()};
  if(!document.startViewTransition||calm){apply();return}
  const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
@@ -618,7 +650,7 @@ async function loadPlaces(){
 let osmBusy=false;
 function findBtn(){const b=$('#findb'),z=map.getZoom()>=11;b.disabled=osmBusy||!z;b.classList.toggle('busy',osmBusy);b.querySelector('span').textContent=osmBusy?T('Searching…'):z?T('Find places here'):T('Zoom in to a city')}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4)),f=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});return m<60?f.format(-m,'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')}
-function osmBar(msg){const el=$('#osmbar'),k=OS.areas.length,n=PF?PF.n:Object.values(P).filter(p=>p.src==='osm').length;el.hidden=!n&&!k;if(el.hidden)return;
+function osmBar(msg){const el=$('#osmbar'),k=OS.areas.length,n=PF?PF.n:Object.values(P).filter(p=>p.src==='osm').length;el.hidden=!n&&!k;$('#exopt').hidden=el.hidden;if(el.hidden)return;
  $('#exsrc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===st.src));
  const loc=lang==='he'?'he-IL':'en-GB',dt=PF&&new Date(PF.at);
  const pers=msg||(k?T('Updated {t}',{t:ago(Math.max(...OS.areas.map(a=>a.at)))})+' · '+T(k===1?'{n} area':'{n} areas',{n:k}):'');
