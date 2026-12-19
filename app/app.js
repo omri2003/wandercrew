@@ -6,12 +6,12 @@ let lang='en';try{lang=localStorage.getItem('wc-lang')||((navigator.language||''
 const T=(s,o)=>{let t=lang==='he'&&HE.ui[s]||s;if(o)for(const k in o)t=t.split('{'+k+'}').join(o[k]);return t};
 const EN0=JSON.parse(JSON.stringify({P,R,S,C}));
 function overlay(){const he=lang==='he'?HE:null;
- for(const[k,p]of Object.entries(P)){const o=EN0.P[k],h=he?.places?.[k];p.n=h?.n||o.n;p.d=h?.d||o.d;if(o.pt)p.pt=h?.pt||o.pt}
+ for(const[k,p]of Object.entries(P)){const o=EN0.P[k],h=he?.places?.[k];p.n=h?.n||(he&&p.hn)||o.n;p.d=h?.d||o.d;if(o.pt)p.pt=h?.pt||o.pt}
  R.forEach(r=>{const o=EN0.R.find(x=>x.id===r.id),h=he?.routes?.[r.id];r.name=h?.name||o.name;r.sub=h?.sub||o.sub;if(o.warn)r.warn=h?.warn||o.warn;r.days.forEach((d,i)=>{d.t=h?.days?.[i]?.t||o.days[i].t;d.x=h?.days?.[i]?.x||o.days[i].x})});
  for(const[k,s]of Object.entries(S)){const h=he?.safety?.[k];s.n=h?.n||EN0.S[k].n;s.r=h?.r||EN0.S[k].r}
  for(const[k,c]of Object.entries(C))c.l=he?.cats?.[k]||EN0.C[k].l}
 const tk=k=>lang==='he'&&HE.tracks?.[k]||k;
-const SKIP='#routes,#tpls,#bld,#summary,#days,#t_days,#osmstat,#findb,#stay,#sheet,#map,#levels,#c_acts,#t_bk,#cur,#t_pp,#t_grp,#hpp,#c_rn,#fct,#lang,#grid,#exchips,#friends,#curstyle,#s_pp,#exhint,#dayadd,#toast,#abt,[data-th],script,style';
+const SKIP='#routes,#tpls,#bld,#summary,#days,#t_days,#osmstat,#osmpers,#exmore,#findb,#stay,#sheet,#map,#levels,#c_acts,#t_bk,#cur,#t_pp,#t_grp,#hpp,#c_rn,#fct,#lang,#grid,#exchips,#friends,#curstyle,#s_pp,#exhint,#dayadd,#toast,#abt,[data-th],script,style';
 const oT=new Map(),oA=new Map(),oH={};
 function i18nStatic(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)||!n.nodeValue.trim()?2:1});let n;
@@ -27,7 +27,7 @@ const nmh=s=>esc(s).replace(/\(([^()]*[A-Za-z][^()]*)\)/g,'<bdi>($1)</bdi>');
 const CK='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',STAR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>',OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const DC=['#0071E3','#30B158','#FF9500','#AF52DE','#FF2D55','#00A6B4','#8E6E53'];
 const ALL=Object.keys(C);
-let st={r:'mine',d:null,cats:new Set(ALL),all:false,safe:false,q:'',cur:'USD',tab:'plan',src:'all',tpl:null,build:false};
+let st={r:'mine',d:null,cats:new Set(ALL),all:false,safe:false,q:'',cur:'USD',tab:'plan',src:'all',view:true,tpl:null,build:false};
 let picks=new Set(),notes='',acts={},myRoute=null,me='',plans={};
 let firstVisit=true;try{const s=JSON.parse(localStorage.getItem(K+'')||'{}');firstVisit=!s.r;picks=new Set(s.picks||[]);notes=s.notes||'';acts=s.acts||{};myRoute=s.vote||null;me=s.me||'';plans=s.plans||{};st.tpl=s.tpl||null;
  if(s.r==='mine'||R.some(x=>x.id===s.r))st.r=s.r;
@@ -119,7 +119,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('details>summary'
 function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${msg}</span>${undo?`<button type="button" id="undo">${T('Undo')}</button>`:''}`;reveal(t,true,'translateY(18px) scale(.96)','translateX(-50%)');clearTimeout(toastT);toastT=setTimeout(()=>reveal(t,false,'translateY(18px) scale(.96)','translateX(-50%)'),5000)}
 $('#toast').addEventListener('click',e=>{if(e.target.id==='undo'&&undoSnap){plans[undoSnap.r]=JSON.parse(undoSnap.p);if(undoSnap.r==='mine')st.tpl=undoSnap.t;undoSnap=null;changed();reveal($('#toast'),false,'translateY(18px) scale(.96)','translateX(-50%)')}});
 function changed(){save();pushPlan();refreshAll()}
-function addTo(id,day){snap();const p=plan();if(p.days[day].items.some(i=>i.id===id&&!i.tr)){toast(T('Already in Day {n}',{n:day+1}));return}const it={id};if(P[id].src==='osm')it.osm={n:P[id].n,cat:P[id].cat,ll:P[id].ll,z:P[id].z};p.days[day].items.push(it);st.d=day+1;st.flash=id;changed();setTimeout(()=>st.flash=null,1400);toast(T('Added {p} to Day {n}',{p:esc(P[id].n),n:day+1}),1)}
+function addTo(id,day){snap();const p=plan();if(p.days[day].items.some(i=>i.id===id&&!i.tr)){toast(T('Already in Day {n}',{n:day+1}));return}const it={id};if(P[id].src==='osm')it.osm={n:EN0.P[id].n,cat:P[id].cat,ll:P[id].ll,z:P[id].z};p.days[day].items.push(it);st.d=day+1;st.flash=id;changed();setTimeout(()=>st.flash=null,1400);toast(T('Added {p} to Day {n}',{p:esc(P[id].n),n:day+1}),1)}
 function removeAt(day,idx){snap();const p=plan(),it=p.days[day].items.splice(idx,1)[0];changed();toast(T('Removed {p}',{p:esc(P[it.id].n)}),1)}
 
 /* ---------- group (Supabase when configured, else this device only) ---------- */
@@ -195,44 +195,57 @@ const mk={};let shown=0;
 const emptyWeek=()=>st.r==='mine'&&!plan().days.some(d=>d.items.length),srcOK=id=>st.src==='all'||(st.src==='osm')===(P[id].src==='osm');
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
 const osmCredit=p=>p.src!=='osm'?'':`<p class="meta osmcr"><span class="osmtag">OSM</span> <a href="${esc(p.url)}" target="_blank" rel="noopener">${T('View on OpenStreetMap')}</a>${safeUrl(p.web)?` · <a href="${safeUrl(p.web)}" target="_blank" rel="noopener">${T('Website')}</a>`:''}<br>© OpenStreetMap contributors</p>`;
+/* Map drawing, like Google Maps / Airbnb: places in your week (and the one you just searched) always get their own pin; everything else
+   in the same ~60px square at this zoom becomes one bubble with a count (tap it to zoom in). Only places near the view are looked at,
+   the number of markers is capped (~300, coarser bubbles past that) and markers that didn't change are kept, so 15,000 places stay fast. */
+const MAXMK=300;let mcache=new Map(),drawn=null;
+function clusterPts(list,G){const bk=new Map();
+ for(const x of list){const k=Math.floor(x.x/G)+','+Math.floor(x.y/G),a=bk.get(k);a?a.push(x):bk.set(k,[x])}
+ let grp=[];for(const g of bk.values()){let sx=0,sy=0;for(const x of g){sx+=x.x;sy+=x.y}grp.push({g,x:sx/g.length,y:sy/g.length})}
+ /* neighbouring squares can still touch: merge groups whose centres are closer than ~0.8 squares, using a hash of cells so it stays linear */
+ const R=G*.8;for(let pass=0;pass<6;pass++){let hit=false;const H=new Map();
+  for(const A of grp){const cx=Math.floor(A.x/R),cy=Math.floor(A.y/R);let B=null;
+   for(let i=-1;i<2&&!B;i++)for(let j=-1;j<2&&!B;j++)for(const c of H.get((cx+i)+','+(cy+j))||[])if(!c.dead&&A.g.length+c.g.length>=4&&Math.hypot(A.x-c.x,A.y-c.y)<R){B=c;break}
+   if(B){const n=A.g.length+B.g.length;B.x=(B.x*B.g.length+A.x*A.g.length)/n;B.y=(B.y*B.g.length+A.y*A.g.length)/n;for(const x of A.g)B.g.push(x);A.dead=true;hit=true}
+   else{const k=cx+','+cy;(H.get(k)||H.set(k,[]).get(k)).push(A)}}
+  grp=grp.filter(a=>!a.dead);if(!hit)break}
+ return grp}
 function draw(){
- lay.clearLayers();line.clearLayers();for(const k in mk)delete mk[k];const rt=route(),rl=roles(),q=st.q.toLowerCase(),pts=[],wide=st.all||emptyWeek();shown=0;let nosm=0;const items=[];
- for(const[id,p]of Object.entries(P)){
-  const r=rl[id];if(!st.cats.has(p.cat)||!srcOK(id))continue;
-  if(!r&&!wide&&!rt.stay.includes(id))continue;
+ line.clearLayers();for(const k in mk)delete mk[k];const rt=route(),rl=roles(),q=st.q.toLowerCase(),pts=[],wide=st.all||emptyWeek(),stay=new Set(rt.stay),items=[];shown=0;let nosm=false;
+ for(const id in P){const p=P[id],r=rl[id];if(!st.cats.has(p.cat)||!srcOK(id))continue;
+  if(!r&&!wide&&!stay.has(id))continue;
   if(q&&!(p.n+' '+p.d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q))continue;
-  const inDay=st.d&&r?.some(x=>x.day===st.d);
-  let cls=r?(r.every(x=>x.tr)?'track':'stop'):'extra';if(dropNext)cls+=' drop';
-  if(st.d&&!inDay)cls+=' dim';
-  if(picks.has(id))cls+=' picked';
-  const fd=r?.[0]?.day,col=fd?dc(fd-1):C[p.cat].c;
-  const dd=r?[...new Set(r.map(x=>x.day))]:[],num=r&&!st.d?dd.slice(0,2).join(',')+(dd.length>2?'+':''):(inDay?st.d:'');
-  items.push({id,p,r,cls,col,num,inDay});
-  if(!st.d||inDay)pts.push(p.ll);
- }
- /* Clustering, like Google Maps / Airbnb: places in your week (and the one you just searched) always get their own pin;
-    everything else that falls in the same ~60px square at this zoom becomes one bubble with a count. Tap it to zoom in. */
- const z=map.getZoom(),G=60,solo=x=>x.r||x.id===st.focus||z>=15,buckets={},cell={};
- const pin=(x,off=[0,0])=>{const{id,p,r,cls,col,num,inDay}=x,sz=cls.startsWith('stop')?32:cls.startsWith('extra')?18:26;
-  const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,r),{maxWidth:300});
-  m.addTo(lay);mk[id]=m;shown++;if(p.src==='osm')nosm++};
- for(const x of items){const pt=map.project(x.p.ll,z);
-  if(solo(x)){/* planned stops that share a spot fan out a little, never more than ~40px */
-   const ck=Math.round(pt.x/24)+','+Math.round(pt.y/24),ci=cell[ck]=(cell[ck]||0)+1,k=Math.min(ci-1,6);pin(x,k?[Math.cos(k*2.4)*14*Math.sqrt(k),Math.sin(k*2.4)*14*Math.sqrt(k)]:[0,0])}
-  else(buckets[Math.floor(pt.x/G)+','+Math.floor(pt.y/G)]??=[]).push(x)}
- /* neighbouring squares can still touch: merge any two groups whose centres are closer than ~48px, until none are */
- const grp=Object.values(buckets).map(g=>{const ps=g.map(x=>map.project(x.p.ll,z));return{g,x:ps.reduce((a,q)=>a+q.x,0)/ps.length,y:ps.reduce((a,q)=>a+q.y,0)/ps.length}});
- for(let hit=true;hit;){hit=false;for(let i=0;i<grp.length&&!hit;i++)for(let k=i+1;k<grp.length;k++){const A=grp[i],B=grp[k];
-  if(Math.hypot(A.x-B.x,A.y-B.y)<48&&A.g.length+B.g.length>=4){const n=A.g.length+B.g.length;A.x=(A.x*A.g.length+B.x*B.g.length)/n;A.y=(A.y*A.g.length+B.y*B.g.length)/n;A.g=A.g.concat(B.g);grp.splice(k,1);hit=true;break}}}
+  items.push({id,p,r});if(!st.d||r?.some(x=>x.day===st.d))pts.push(p.ll)}
+ if(!map._loaded)return pts;/* first fit() sets the view; nothing to place yet */
+ const z=map.getZoom(),vb=map.getBounds().pad(.5),S0=vb.getSouth(),N0=vb.getNorth(),W0=vb.getWest(),E0=vb.getEast(),top=z>=map.getMaxZoom()-.01;drawn={z,b:vb};
+ const solo=[];let cand=[];
+ for(const x of items){if(x.r||x.id===st.focus){x.pt=map.project(x.p.ll,z);solo.push(x)}
+  else{const[a,o]=x.p.ll;if(a>=S0&&a<=N0&&o>=W0&&o<=E0){const t=map.project(x.p.ll,z);x.x=t.x;x.y=t.y;cand.push(x)}}}
+ let grp;
+ if(top){/* closest zoom: no bubbles, just the best ~300 in view (those with a Wikipedia page first) */
+  if(cand.length>MAXMK-solo.length)cand=cand.filter(x=>W[x.id]).concat(cand.filter(x=>!W[x.id])).slice(0,Math.max(40,MAXMK-solo.length));
+  grp=cand.map(x=>({g:[x]}))}
+ else{let G=84;for(let t=0;t<9;t++,G*=1.4){grp=clusterPts(cand,G);if(solo.length+grp.reduce((a,c)=>a+(c.g.length<4?c.g.length:1),0)<=MAXMK)break}}
+ const next=new Map(),cell={},mkey=(k,make)=>{let m=mcache.get(k);if(!m)m=make();next.set(k,m);return m};
+ const pin=(x,off=[0,0])=>{const{id,p,r}=x,inDay=st.d&&r?.some(y=>y.day===st.d);
+  let cls=r?(r.every(y=>y.tr)?'track':'stop'):'extra';if(dropNext)cls+=' drop';if(st.d&&!inDay)cls+=' dim';if(picks.has(id))cls+=' picked';
+  const fd=r?.[0]?.day,col=fd?dc(fd-1):C[p.cat].c,dd=r?[...new Set(r.map(y=>y.day))]:[],num=r&&!st.d?dd.slice(0,2).join(',')+(dd.length>2?'+':''):(inDay?st.d:''),
+   sz=cls.startsWith('stop')?32:cls.startsWith('extra')?18:26;
+  mk[id]=mkey(`p|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}));
+  shown++;if(p.src==='osm')nosm=true};
+ for(const x of solo){/* planned stops that share a spot fan out a little, never more than ~40px */
+  const ck=Math.round(x.pt.x/24)+','+Math.round(x.pt.y/24),ci=cell[ck]=(cell[ck]||0)+1,k=Math.min(ci-1,6);pin(x,k?[Math.cos(k*2.4)*14*Math.sqrt(k),Math.sin(k*2.4)*14*Math.sqrt(k)]:[0,0])}
  for(const{g}of grp){
   if(g.length<4){g.forEach(x=>pin(x));continue}
   const ll=L.latLngBounds(g.map(x=>x.p.ll)),n={};g.forEach(x=>n[x.p.cat]=(n[x.p.cat]||0)+1);
   let a=0;const ring=Object.entries(n).sort((p,q)=>q[1]-p[1]).map(([c,k])=>{const s=a;a+=k/g.length*360;return`${C[c].c} ${s}deg ${a}deg`}).join(','),
-   sz=Math.round(Math.min(56,30+Math.sqrt(g.length)*3)),tip=Object.entries(n).map(([c,k])=>`${k} ${T(C[c].l)}`).join(' · ');
-  const m=L.marker(ll.getCenter(),{icon:L.divIcon({className:'',html:`<div class="clu${dropNext?' drop':''}" style="--ring:conic-gradient(${ring})"><span>${g.length}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),title:tip,keyboard:true,zIndexOffset:-100});
-  m.on('click',()=>{const b=ll.pad(.15);if(map.getBoundsZoom(b)<=z+.2)map.setView(ll.getCenter(),Math.min(z+2,15),{animate:!calm});else calm?map.fitBounds(b):map.flyToBounds(b,{duration:.6,maxZoom:15})});
-  m.addTo(lay);shown+=g.length;g.forEach(x=>{if(x.p.src==='osm')nosm++})}
- for(const x of items)if(!st.d||x.inDay)pts.push(x.p.ll);
+   sz=Math.round(Math.min(56,30+Math.sqrt(g.length)*3)),tip=Object.entries(n).map(([c,k])=>`${k} ${T(C[c].l)}`).join(' · '),cc=ll.getCenter();
+  mkey(`c|${lang}|${dropNext}|${ring}|${g.length}|${cc.lat.toFixed(4)},${cc.lng.toFixed(4)}`,()=>{const m=L.marker(cc,{icon:L.divIcon({className:'',html:`<div class="clu${dropNext?' drop':''}" style="--ring:conic-gradient(${ring})"><span>${g.length}</span></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),title:tip,keyboard:true,zIndexOffset:-100});
+   m.on('click',()=>{const zz=map.getZoom(),b=ll.pad(.15);if(map.getBoundsZoom(b)<=zz+.2)map.setView(cc,Math.min(zz+2,map.getMaxZoom()),{animate:!calm});else calm?map.fitBounds(b):map.flyToBounds(b,{duration:.6,maxZoom:map.getMaxZoom()})});return m});
+  shown+=g.length;if(g.some(x=>x.p.src==='osm'))nosm=true}
+ for(const[k,m]of mcache)if(!next.has(k))lay.removeLayer(m);
+ for(const[k,m]of next)if(!mcache.has(k))m.addTo(lay);
+ mcache=next;
 
  // one coloured line per day, through that day's main stops in order
  rt.days.forEach((d,i)=>{if(st.d&&st.d!==i+1)return;const s=d.tg.map(id=>P[id].ll);if(s.length>1)L.polyline(s,{color:dc(i),weight:3,opacity:.85,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(line)});
@@ -247,7 +260,7 @@ map.getContainer().addEventListener('click',e=>{const a=e.target.closest('[data-
 function changedN(){return (st.cats.size<ALL.length?1:0)+(st.all?1:0)+(st.safe?1:0)}
 function filterBadge(){const n=changedN(),b=$('#fct');b.hidden=!n;b.textContent=n;const s=$('#shn');if(s)s.textContent=shown?T('{n} on the map',{n:shown}):T('Nothing matches')}
 function sheet(){
- const rl=roles(),rt=route(),n={};for(const[id,p]of Object.entries(P))if(srcOK(id)&&(st.all||emptyWeek()||rl[id]||rt.stay.includes(id)))n[p.cat]=(n[p.cat]||0)+1;
+ const rl=roles(),rt=route(),n={};{const all=st.all||emptyWeek();for(const id in P)if(srcOK(id)&&(all||rl[id]||rt.stay.includes(id)))n[P[id].cat]=(n[P[id].cat]||0)+1}
  $('#sheet').innerHTML=`<header><h3>${T('Filters')}</h3><span class="note" id="shn"></span></header>
  <div class="seg" role="group" aria-label="${T('Which places')}"><button type="button" data-scope="route" aria-pressed="${!st.all}">${T('This route')}</button><button type="button" data-scope="all" aria-pressed="${st.all}">${T('All places')}</button></div>
  <div class="types" role="group" aria-label="${T('Place types')}">${ALL.map(k=>`<div class="ty"><button type="button" data-cat="${k}" aria-pressed="${st.cats.has(k)}"${n[k]?'':' disabled'}><span class="ic" style="--c:${C[k].c}">${svg(k)}</span><span class="nm">${esc(C[k].l)}</span><span class="n">${n[k]||0}</span>${CK}</button><button class="only" type="button" data-only="${k}"${n[k]?'':' disabled'} aria-label="${T('Show only {t}',{t:esc(C[k].l)})}">${T('Only')}</button></div>`).join('')}</div>
@@ -366,12 +379,29 @@ function goTo(id){st.focus=id;draw();let m=mk[id];if(!m){st.all=true;st.src='all
 function like(id){picks.has(id)?picks.delete(id):picks.add(id);save();gPut('place',id,picks.has(id)?'1':null);mk[id]?.getElement()?.firstChild?.classList.toggle('picked',picks.has(id));document.querySelectorAll(`.panel [data-pick="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',picks.has(id));if(b.classList.contains('liketxt'))b.textContent=picks.has(id)?'★':'☆'})}
 
 /* ---------- explore tab ---------- */
-function explore(enter){
+let osmG=0,ordK='',ordIds=[];const coll=new Intl.Collator(undefined,{sensitivity:'base'});
+function osmOrder(){const k=lang+osmG;if(k===ordK)return ordIds;ordK=k;
+ const o=Object.keys(P).filter(id=>P[id].src==='osm'),w=o.filter(id=>W[id]),nw=o.filter(id=>!W[id]),by=(a,b)=>coll.compare(P[a].n,P[b].n);return ordIds=w.sort(by).concat(nw.sort(by))}
+let exN=60,exSig='',exLast='';
+function explore(enter,quiet){
  $('#exhint').innerHTML=st.addDay!=null?`<b>${T('Adding to Day {n}',{n:st.addDay+1})}</b><button class="linkbtn" type="button" data-addchg>${T('Change')}</button>`:T('Tap + on a place, then pick a day.');
- const ex=st.cats.size<ALL.length?st.cats:new Set(),rl=roles(),q=st.q.toLowerCase(),cnt={},vis=Object.keys(P).filter(srcOK);vis.forEach(id=>cnt[P[id].cat]=(cnt[P[id].cat]||0)+1);osmBar();
+ const ex=st.cats.size<ALL.length?st.cats:new Set(),rl=roles(),q=st.q.toLowerCase(),cnt={};osmBar();
+ /* "only what's on the map now" narrows everything except what you planned or liked; a search always looks everywhere */
+ const vb=st.view&&PF&&!q&&map._loaded?map.getBounds():null,lc={};for(const r of gRows())if(r.kind==='place')lc[r.item]=(lc[r.item]||0)+1;
+ const here=id=>{if(!vb||lc[id]||rl[id])return true;const[a,o]=P[id].ll;return a>=vb.getSouth()&&a<=vb.getNorth()&&o>=vb.getWest()&&o<=vb.getEast()},vis=[];
+ for(const id in P)if(srcOK(id)&&here(id)){vis.push(id);cnt[P[id].cat]=(cnt[P[id].cat]||0)+1}
+ $('#exviewrow').hidden=!PF;$('#exview').checked=st.view;
  $('#exchips').innerHTML=`<button type="button" data-exc="" aria-pressed="${!ex.size}">${T('All')} <small>${vis.length}</small></button>`+ALL.map(k=>`<button type="button" data-exc="${k}" aria-pressed="${ex.has(k)}" style="--c:${C[k].c}"><i></i>${esc(C[k].l)} <small>${cnt[k]||0}</small></button>`).join('');
- const ids=vis.filter(id=>(!ex.size||ex.has(P[id].cat))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n).toLowerCase().includes(q)))
-  .sort((a,b)=>likers(b).length-likers(a).length||(!!rl[b])-(!!rl[a])||(P[b].pr||0)-(P[a].pr||0));
+ /* order: planned/liked, then curated, then OpenStreetMap places (with a Wikipedia page first, then A-Z). Only the first exN become cards. */
+ const hit=id=>(!ex.size||ex.has(P[id].cat))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q)),mine=[],cur=[],osm=[];
+ for(const id of vis)if(hit(id))(lc[id]||rl[id]?mine:P[id].src==='osm'?osm:cur).push(id);
+ const rank=(a,b)=>(lc[b]||0)-(lc[a]||0)||(!!rl[b])-(!!rl[a])||(P[b].pr||0)-(P[a].pr||0);mine.sort(rank);cur.sort(rank);
+ let os=osm;if(osm.length){const ord=osmOrder(),at=new Set(osm);os=ord.filter(id=>at.has(id))}
+ if(q){const pre=id=>P[id].n.toLowerCase().startsWith(q);os=os.filter(pre).concat(os.filter(id=>!pre(id)))}
+ const all=mine.concat(cur,os),sig=[...ex]+'|'+q+'|'+st.src+'|'+!!vb+'|'+(vb?[vb.getSouth(),vb.getNorth(),vb.getWest(),vb.getEast()].map(x=>x.toFixed(1)):'');
+ if(sig!==exSig){exSig=sig;exN=60}
+ const ids=all.slice(0,exN),lsig=lang+exN+ids.join();if(quiet&&lsig===exLast)return;exLast=lsig;
+ $('#exmore').hidden=all.length<=exN&&all.length<=60;$('#exmore').innerHTML=all.length>60||all.length>exN?`<span class="note">${T('Showing {a} of {b}',{a:ids.length,b:all.length})}</span>${all.length>exN?`<button class="btn alt" type="button" data-exmore>${T('Show more')}</button>`:''}`:'';
  $('#grid').innerHTML=ids.length?ids.map(id=>{const p=P[id],c=C[p.cat],r=rl[id],lk=likers(id);
   return `<article class="card2" style="--c:${c.c}"><button class="ph" type="button" data-go="${id}" data-ph="${id}" aria-label="${T('Show {p} on the map',{p:esc(p.n)})}">${svg(p.cat)}${r?`<span class="inday">${T('Day {n}',{n:[...new Set(r.map(x=>x.day))].join(', ')})}</span>`:''}<span class="cr">${credHTML(id)}</span>${imgHTML(id)}</button>
   <div class="body"><span class="cat">${esc(c.l)}${p.src==='osm'?' <span class="osmtag" title="© OpenStreetMap contributors">OSM</span>':''}</span><h4>${nmh(p.n)}</h4><span class="meta">${p.pt?esc(p.pt.replace(/ \((est|הערכה)\.?\)/,''))+' · ':''}${fmtD(Math.round(dur({id})*60))}${S[p.z]?` · <span class="l${S[p.z].lv}">●</span> ${esc(S[p.z].n.split(' (')[0])}`:''}</span>${lk.length?`<span class="likes">★ ${esc(lk.slice(0,4).join(', '))}${lk.length>4?' +'+(lk.length-4):''}</span>`:''}
@@ -476,8 +506,8 @@ $('#theme').addEventListener('click',e=>{const next=isDark()?'light':'dark',appl
 /* ---------- OpenStreetMap places: "Find places here" asks Overpass about the map view and keeps the answer on this device ---------- */
 let OS={areas:[],places:{}};try{const o=JSON.parse(localStorage.getItem(K+'osm')||'null');if(o&&Array.isArray(o.areas)&&o.places)OS=o}catch(e){}
 const saveOS=()=>{try{localStorage.setItem(K+'osm',JSON.stringify(OS))}catch(e){}};
-function regOsm(id,p){P[id]=p;EN0.P[id]={n:p.n,d:p.d};if(p.w)W[id]=p.w}
-const dropOsm=id=>{delete OS.places[id];delete P[id];delete EN0.P[id];delete W[id]};
+function regOsm(id,p){osmG++;P[id]=p;EN0.P[id]={n:p.n,d:p.d};if(p.w)W[id]=p.w}
+const dropOsm=id=>{osmG++;delete OS.places[id];delete P[id];delete EN0.P[id];delete W[id]};
 Object.entries(OS.places).forEach(([id,p])=>OSMID.test(id)&&regOsm(id,p));
 const OVP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 const OQ=['["tourism"~"^(attraction|museum|viewpoint|gallery|zoo|aquarium|theme_park)$"]','["historic"]','["natural"~"^(beach|waterfall|peak|cave_entrance)$"]','["leisure"~"^(nature_reserve|water_park|spa)$"]',
@@ -511,10 +541,12 @@ function osmCat(t){const cu=(t.cuisine||'').toLowerCase(),nm=(t.name||'').toLowe
 const nrm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),toks=s=>nrm(s).split(' ').filter(w=>w.length>2);
 // same name nearby, or a similar name within 80 m
 const sameAs=(x,a,t,ll)=>{const d=hav(x.ll,ll);return d<1&&x.a===a||d<.08&&(x.a.includes(a)||a.includes(x.a)||t.some(w=>x.t.includes(w)))};
-function nearZone(ll){let best=1e9,z='';for(const p of Object.values(P)){if(p.src==='osm')continue;const d=hav(ll,p.ll);if(d<best){best=d;z=p.z}}return best<60?z:''}
+let CURL;const curated=()=>CURL??=Object.values(P).filter(p=>p.src!=='osm');
+function nearZone(ll){let best=1e9,z='';for(const p of curated()){if(Math.abs(p.ll[0]-ll[0])>.6)continue;const d=hav(ll,p.ll);if(d<best){best=d;z=p.z}}return best<60?z:''}
 function osmDesc(t){const dom=(t.website||t['contact:website']||'').replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],kind=[t.tourism,t.historic,t.natural,t.leisure,t.amenity,t.shop].find(x=>x&&x!=='yes')||'';
  const d=[(t.cuisine||'').replace(/[;_]/g,', ').replace(/_/g,' '),(t.opening_hours||'').slice(0,40),dom,t.stars?t.stars+'★':''].filter(Boolean).join(' · ');return d||kind.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())}
-function osmParse(els){const known=Object.keys(P).filter(id=>P[id].src!=='osm').map(id=>({a:nrm(EN0.P[id].n),t:toks(EN0.P[id].n),ll:P[id].ll})),out={};
+const knownList=()=>Object.keys(P).filter(id=>P[id].src!=='osm').map(id=>({a:nrm(EN0.P[id].n),t:toks(EN0.P[id].n),ll:P[id].ll}));
+function osmParse(els){const known=knownList(),out={};
  for(const e of els){const t=e.tags||{},ll=e.center?[e.center.lat,e.center.lon]:[e.lat,e.lon],n=String(t['name:en']||t.name||'').trim(),cat=n&&osmCat(t);
   if(!cat||!ll.every(Number.isFinite)||!/^(node|way|relation)$/.test(e.type))continue;
   const a=nrm(n),tk=toks(n);if(known.some(x=>sameAs(x,a,tk,ll)))continue;
@@ -522,13 +554,38 @@ function osmParse(els){const known=Object.keys(P).filter(id=>P[id].src!=='osm').
   if(t.website||t['contact:website'])p.web=t.website||t['contact:website'];if(wp)p.w=wp[1].replace(/ /g,'_');
   out[id]=p;known.push({a,t:tk,ll})}
  return out}
+/* places.json: everything OpenStreetMap knows, rebuilt weekly by a GitHub Action and shipped next to this page. Rows are registered in
+   chunks so the page never freezes; a missing or broken file is simply ignored. Row: [id, name, name he|null, cat, lat, lon, desc, wikipedia|null, site|null] */
+let PF=null;
+const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):setTimeout(f,0);
+async function loadPlaces(){
+ let o;try{const r=await fetch('places.json');if(!r.ok)return;o=await r.json()}catch(e){return}
+ if(!o||o.v!==1||!Array.isArray(o.p))return;
+ const rows=o.p,known=knownList(),KIND={n:'node',w:'way',r:'relation'};let i=0,n=0;
+ const chunk=()=>{const end=Math.min(i+1500,rows.length);
+  for(;i<end;i++){const r=rows[i];if(!Array.isArray(r)||!/^[nwr]\d+$/.test(r[0])||!C[r[3]]||!r[1])continue;
+   const id='osm_'+r[0],lat=+r[4],lon=+r[5],ll=[lat,lon],d=String(r[6]||''),hn=r[2]?String(r[2]):'',wp=/^en:(.+)/.exec(r[7]||''),web=r[8]?'https://'+String(r[8]).replace(/^https?:\/\//,''):'';
+   if(!isFinite(lat)||!isFinite(lon))continue;n++;
+   const e=P[id];if(e){/* already here from "Find places here" or a saved plan: just fill in what it lacks */
+    if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
+   const nm=String(r[1]),a=nrm(nm),tk=toks(nm);
+   if(known.some(x=>Math.abs(x.ll[0]-lat)<.012&&Math.abs(x.ll[1]-lon)<.012&&sameAs(x,a,tk,ll))){n--;continue}
+   const p={n:nm,cat:r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
+   if(hn)p.hn=hn;if(web)p.web=web;if(wp)p.w=wp[1].replace(/ /g,'_');
+   regOsm(id,p);if(lang==='he'&&hn)p.n=hn}
+  if(i<rows.length)idle(chunk);else{PF={n,at:o.at,attr:o.attr};osmChanged()}};
+ idle(chunk)}
 let osmBusy=false;
 function findBtn(){const b=$('#findb'),z=map.getZoom()>=11;b.disabled=osmBusy||!z;b.classList.toggle('busy',osmBusy);b.querySelector('span').textContent=osmBusy?T('Searching…'):z?T('Find places here'):T('Zoom in to a city')}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4)),f=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});return m<60?f.format(-m,'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')}
-function osmBar(msg){const el=$('#osmbar'),n=Object.values(P).filter(p=>p.src==='osm').length;el.hidden=!n&&!OS.areas.length;if(el.hidden)return;
+function osmBar(msg){const el=$('#osmbar'),k=OS.areas.length,n=PF?PF.n:Object.values(P).filter(p=>p.src==='osm').length;el.hidden=!n&&!k;if(el.hidden)return;
  $('#exsrc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===st.src));
- const k=OS.areas.length;$('#osmstat').textContent=msg||(k?T('Updated {t}',{t:ago(Math.max(...OS.areas.map(a=>a.at)))})+' · '+T(k===1?'{n} area':'{n} areas',{n:k}):T('{n} places',{n}));
- requestAnimationFrame(pills);$('#osmref').hidden=!k;$('#osmref').disabled=$('#osmclr').disabled=osmBusy}
+ const loc=lang==='he'?'he-IL':'en-GB',dt=PF&&new Date(PF.at);
+ const pers=msg||(k?T('Updated {t}',{t:ago(Math.max(...OS.areas.map(a=>a.at)))})+' · '+T(k===1?'{n} area':'{n} areas',{n:k}):'');
+ /* with the shared file: its status on top, your own searched areas below; without it: just your areas, as before */
+ $('#osmstat').textContent=dt&&!isNaN(dt)?T('{n} places from OpenStreetMap · updated {d}',{n:PF.n.toLocaleString(loc),d:dt.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})}):pers||T('{n} places',{n:n.toLocaleString(loc)});
+ $('#osmrow').hidden=!k&&!msg;$('#osmpers').textContent=dt&&!isNaN(dt)?pers:'';
+ requestAnimationFrame(pills);$('#osmref').hidden=$('#osmclr').hidden=!k;$('#osmref').disabled=$('#osmclr').disabled=osmBusy}
 function osmChanged(){draw();osmBar();if(st.tab==='explore')explore();if(isOpen($('#sheet')))sheet();findBtn()}
 const usedIds=()=>{const u=new Set(picks),add=p=>p?.days?.forEach(d=>d.items.forEach(it=>u.add(it.id)));Object.values(plans).forEach(add);if(G.live)G.rows.filter(r=>r.kind==='plan').forEach(r=>{try{add(JSON.parse(r.value))}catch(e){}});return u};
 const bbKey=b=>b.map(x=>x.toFixed(2)).join();
@@ -544,6 +601,9 @@ async function osmRefresh(){if(osmBusy||!OS.areas.length)return;osmBusy=true;fin
  Object.entries(fresh).forEach(([id,p])=>{OS.places[id]=p;regOsm(id,p)});const now=Date.now();OS.areas.forEach(a=>a.at=now);saveOS();osmBusy=false;osmChanged();toast(T('Updated {n} places',{n:Object.keys(fresh).length}))}
 function osmClear(){const keep=usedIds();let n=0;Object.keys(OS.places).forEach(id=>{if(!keep.has(id)){dropOsm(id);n++}});OS.areas=[];saveOS();if(st.src==='osm')st.src='all';osmChanged();toast(T('Cleared {n} places',{n}))}
 $('#findb').onclick=osmFind;$('#osmref').onclick=osmRefresh;$('#osmclr').onclick=osmClear;
+$('#exview').onchange=e=>{st.view=e.target.checked;explore()};
+$('#exmore').addEventListener('click',e=>{if(e.target.closest('[data-exmore]')){exN+=60;explore()}});
+let exT;map.on('moveend',()=>{if(st.tab==='explore'&&st.view&&PF&&!st.q){clearTimeout(exT);exT=setTimeout(()=>explore(false,true),250)}});
 $('#exsrc').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){st.src=b.dataset.src;osmChanged()}});
 map.on('zoomend',findBtn);
 
@@ -551,7 +611,9 @@ map.on('zoomend',findBtn);
 function refreshAll(){panel();draw();calc();if(st.tab==='explore')explore();if(st.tab==='friends')friends();if(!$('#sheet').hidden)sheet()}
 function render(){requestAnimationFrame(pills);overlay();i18nStatic();themeLabel();findBtn();labels();safety();levels();map.closePopup();refreshAll()}
 $('#lang').onclick=()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('wc-lang',lang)}catch(e){}render()};
-render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();requestAnimationFrame(pills);
+render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();requestAnimationFrame(pills);
 window.addEventListener('resize',()=>map.invalidateSize());
-let drawT;map.on('zoomend',()=>{clearTimeout(drawT);drawT=setTimeout(draw,90)});
+/* redraw after a zoom (debounced) or when a pan leaves the area that was drawn (padded half a screen each side, so fast scrolling rarely outruns it) */
+let drawT=0;map.on('move zoomend',()=>{if(drawn&&drawn.z===map.getZoom()&&drawn.b.contains(map.getBounds()))return;
+ if(!drawn||drawn.z!==map.getZoom()){clearTimeout(drawT);drawT=0}if(!drawT)drawT=setTimeout(()=>{drawT=0;draw()},drawn&&drawn.z===map.getZoom()?40:90)});
 }

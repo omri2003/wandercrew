@@ -35,7 +35,7 @@ jobs:
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git -c user.name="wandercrew-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Update places from OpenStreetMap"
-          git push
+          git pull --rebase -q && git push
       - name: Rebuild the site (pushes made by this job don't always trigger it)
         if: success()
         env:
