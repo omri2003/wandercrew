@@ -967,7 +967,7 @@ function routeVotes(){const m={};gRows().filter(r=>r.kind==='route').forEach(r=>
 /* ---------- photos: only a photo of the place itself, or none (then the category tile shows) ----------
    Sources, first hit wins: Wikipedia lead image -> Wikidata P18 -> the places.json photo column -> Commons photo within 100 m (sights/nature/adventure).
    Resolved lazily (cards in view, an opened popup), at most 4 requests at once, cached in localStorage (misses for 7 days). */
-const PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph4')||'{}'));['ph','ph2','ph3'].forEach(s=>localStorage.removeItem(K+s))}catch(e){}
+const PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph5')||'{}'));['ph','ph2','ph3','ph4'].forEach(s=>localStorage.removeItem(K+s))}catch(e){}
 const savePH=()=>{try{localStorage.setItem(K+'ph4',JSON.stringify(PH))}catch(e){}};
 const BADFILE=/logo|locator|location_map|map_of|flag|seal|coat_of_arms|emblem|icon|diagram|signature|\.svg/i,GOODMIME=/^image\/(jpeg|png|webp)$/;
 let photoOff=false,inflight=0;const waitq=[];
@@ -980,9 +980,11 @@ function asPhoto(pg,near){const i=pg?.imageinfo?.[0];if(!i||!GOODMIME.test(i.mim
  return{src:i.thumburl,credit:[txt(x.Artist?.value),txt(x.LicenseShortName?.value)].filter(Boolean).join(', ')||'Wikimedia Commons',page:i.descriptionurl,near:near||undefined}}
 async function fromFile(file){file=file.replace(/^File:/i,'').replace(/_/g,' ');if(BADFILE.test(file))return null;
  const m=await J(COM+'&titles='+encodeURIComponent('File:'+file));return asPhoto(Object.values(m.query?.pages||{})[0])}
+/* the Commons file name in an upload URL: thumbnails end in '/<w>px-<name>' or a generic '/<w>px-thumbnail.jpg', so take the folder name */
+const fileOf=u=>{const s=u.split('?')[0].split('/');return decodeURIComponent(u.includes('/thumb/')?s[s.length-2]:s[s.length-1])};
 const SRC=[
  async id=>{const t=W[id];if(!t)return;const j=await J('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)),u=j.originalimage?.source||j.thumbnail?.source;
-  return u&&fromFile(decodeURIComponent(u.split('?')[0].split('/').pop()).replace(/^\d+px-/,''))},
+  return u&&fromFile(fileOf(u))},
  async id=>{const q=P[id].wd;if(!q)return;const c=(await J(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${q}&property=P18&format=json&origin=*`)).claims?.P18||[];
   for(const x of c){const p=await fromFile(x.mainsnak?.datavalue?.value||'');if(p)return p}},
  async id=>{const u=P[id].ph;if(!u)return;
