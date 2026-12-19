@@ -1,0 +1,45 @@
+name: Update islands
+
+# Downloads small-island outlines (place=island and coastline rings) from OpenStreetMap into
+# trips/<slug>/islands.json, and prints which named islands are still missing from the map.
+# Runs every Wednesday, and on demand from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "41 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: islands
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download islands for every trip that has a places config
+        run: |
+          for cfg in trips/*/places.config.json; do
+            python3 tools/fetch_islands.py "$(dirname "$cfg")" || echo "Islands failed; keeping the old file"
+          done
+      - name: Commit if anything changed
+        run: |
+          git add -A trips/
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "wandercrew-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update islands from OpenStreetMap"
+          git pull --rebase -q && git push
+      - name: Rebuild the site (pushes made by this job don't always trigger it)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

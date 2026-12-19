@@ -28,7 +28,6 @@ jobs:
         run: |
           for cfg in trips/*/places.config.json; do
             python3 tools/fetch_places.py "$(dirname "$cfg")"
-            python3 tools/fetch_islands.py "$(dirname "$cfg")" || echo "Islands failed; keeping the old file"
           done
       - name: Commit if anything changed
         run: |
