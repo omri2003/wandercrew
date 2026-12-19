@@ -161,11 +161,6 @@ const S = {
 
 // Wikipedia article per place: the page loads its lead photo (with author + licence) at runtime.
 const W = {
- bigbuddha:'Phuket_Big_Buddha',promthep:'Laem_Phromthep',oldtown:'Phuket_City',phangnga:'Phang_Nga_Bay',seacanoe:'Phang_Nga_Bay',sametnangshe:'Ao_Phang_Nga_National_Park',
- railay:'Railay_Beach',railayview:'Railay_Beach',phranang:'Phra_Nang_Cave',tigercave:'Wat_Tham_Suea_(Krabi)',hong:'Ko_Hong',phiphi:'Ko_Phi_Phi_Le',phiphiview:'Ko_Phi_Phi_Don',phiphidive:'Scuba_diving',
- khaolak:'Mu_Ko_Similan_National_Park',racha:'Ko_Racha_Yai',angthong:'Mu_Ko_Ang_Thong_National_Park',nangyuan:'Ko_Nang_Yuan',kohtao:'Ko_Tao',samuibuddha:'Wat_Phra_Yai',haadrin:'Full_Moon_Party',
- doisuthep:'Wat_Phra_That_Doi_Suthep',inthanon:'Doi_Inthanon_National_Park',ent:'Elephant_Nature_Park',maetaeng:'Rafting',nightbazaar:'Chiang_Mai_Night_Bazaar',balloon:'Hot_air_balloon',
- khaosok:'Cheow_Lan_Lake',tigermt:'Muay_Thai',muaythai:'Muay_Thai',wake:'Wakeboarding',hanuman:'Zip_line',gibbon:'Zip_line',samuiatv:'All-terrain_vehicle',andamanda:'Water_park',
- crazyhorse:'Rock_climbing',cookcm:'Thai_cuisine',letsrelax:'Thai_massage',banyan:'Thai_massage',tamarind:'Thai_massage',fahlanna:'Thai_massage',bangla:'Patong',ark:'Chaweng',
- fisherman:'Bophut',tarnim:'Ko_Samui',namuang:'Ko_Samui',bottle:'Ko_Pha_Ngan',emerald:'Krabi_province',sticky:'Mae_Taeng_District',simon:'Patong',
-};
+ bigbuddha:'Phuket_Big_Buddha',promthep:'Laem_Phromthep',phangnga:'Phang_Nga_Bay',seacanoe:'Phang_Nga_Bay',sametnangshe:'Ao_Phang_Nga_National_Park',
+ railay:'Railay_Beach',railayview:'Railay_Beach',phranang:'Phra_Nang_Cave',tigercave:'Wat_Tham_Suea_(Krabi)',hong:'Ko_Hong',phiphi:'Ko_Phi_Phi_Le',phiphiview:'Ko_Phi_Phi_Don',khaolak:'Mu_Ko_Similan_National_Park',racha:'Ko_Racha_Yai',angthong:'Mu_Ko_Ang_Thong_National_Park',nangyuan:'Ko_Nang_Yuan',kohtao:'Ko_Tao',samuibuddha:'Wat_Phra_Yai',haadrin:'Full_Moon_Party',
+ doisuthep:'Wat_Phra_That_Doi_Suthep',inthanon:'Doi_Inthanon_National_Park',ent:'Elephant_Nature_Park',nightbazaar:'Chiang_Mai_Night_Bazaar',khaosok:'Cheow_Lan_Lake',};

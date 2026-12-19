@@ -145,8 +145,8 @@ function routeVotes(){const m={};gRows().filter(r=>r.kind==='route').forEach(r=>
 /* ---------- photos: only a photo of the place itself, or none (then the category tile shows) ----------
    Sources, first hit wins: Wikipedia lead image -> Wikidata P18 -> the places.json photo column -> Commons photo within 100 m (sights/nature/adventure).
    Resolved lazily (cards in view, an opened popup), at most 4 requests at once, cached in localStorage (misses for 7 days). */
-const PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph3')||'{}'));localStorage.removeItem(K+'ph2')}catch(e){}
-const savePH=()=>{try{localStorage.setItem(K+'ph3',JSON.stringify(PH))}catch(e){}};
+const PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph4')||'{}'));['ph','ph2','ph3'].forEach(s=>localStorage.removeItem(K+s))}catch(e){}
+const savePH=()=>{try{localStorage.setItem(K+'ph4',JSON.stringify(PH))}catch(e){}};
 const BADFILE=/logo|locator|location_map|map_of|flag|seal|coat_of_arms|emblem|icon|diagram|signature|\.svg/i,GOODMIME=/^image\/(jpeg|png|webp)$/;
 let photoOff=false,inflight=0;const waitq=[];
 async function J(u){while(inflight>=4)await new Promise(r=>waitq.push(r));inflight++;
@@ -183,7 +183,8 @@ const credText=p=>(p.near?T('Photo near here')+' · ':'')+'© '+p.credit;
 const imgHTML=id=>{const p=known(id);return p?`<img src="${esc(p.src)}" alt="" loading="lazy" onerror="(this.closest('.pph')||this).remove()">`:''};
 const credHTML=id=>{const p=known(id);return p?esc(credText(p)):''};
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=await photoFor(e.target.dataset.ph);if(!p)return;
- const img=new Image();img.alt='';img.loading='lazy';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent=credText(p)};img.src=p.src}),{rootMargin:'200px'});
+ const img=new Image();img.alt='';img.decoding='async';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent=credText(p)};img.src=p.src}),{rootMargin:'200px'});
+window.wcPhoto={photoFor,known,get off(){return photoOff}};
 const watchPhotos=root=>root.querySelectorAll('[data-ph]').forEach(el=>{if(known(el.dataset.ph)===undefined&&!photoOff)io.observe(el)});
 // popup photo: 16:9 link to the source page; shimmer while loading, gone when there is none
 const ppHTML=id=>{const p=known(id);return p===null?'':p?`<a class="pph" data-pp="${id}" href="${esc(p.page)}" target="_blank" rel="noopener">${imgHTML(id)}<span class="cr">${esc(credText(p))}</span></a>`:`<div class="pph sk" data-pp="${id}"></div>`};
