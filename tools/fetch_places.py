@@ -116,6 +116,19 @@ def domain(u):
     return u.removeprefix("www.")[:60] or None
 
 
+def photo_of(t):
+    """A photo volunteers attached to the place: a Commons file name, or a direct image URL."""
+    c = t.get("wikimedia_commons", "")
+    if c.startswith("File:"):
+        return c[:200]
+    i = t.get("image", "")
+    if i.startswith("File:"):
+        return i[:200]
+    if re.match(r"^https://(upload\.wikimedia\.org|commons\.wikimedia\.org/wiki/File:)", i):
+        return i[:300]
+    return None
+
+
 def local_cat(t):
     """Kosher and veg win over the venue type: a kosher bar is listed under kosher."""
     if re.match(r"^(yes|only)$", t.get("diet:kosher", "")) or re.search(r"jewish|kosher|israeli", t.get("cuisine", "")) \
@@ -161,7 +174,9 @@ def run(trip):
             seen.add(oid)
             wiki = t.get("wikipedia") if str(t.get("wikipedia", "")).startswith("en:") else None
             rows.append([oid, name, t.get("name:he"), cat, round(lat, 5), round(lon, 5), desc_of(t), wiki,
-                         domain(t.get("website") or t.get("contact:website"))])
+                         domain(t.get("website") or t.get("contact:website")),
+                         t.get("wikidata") if re.match(r"^Q\d+$", t.get("wikidata", "")) else None,
+                         photo_of(t)])
         return len(rows) - n0
 
     # One request per trip area for food, stays, spas and nightlife; the category comes from the tags.
@@ -184,7 +199,7 @@ def run(trip):
     if len(rows) < 200:  # something went wrong; keep the old file rather than publish a near-empty one
         raise SystemExit(f"Only {len(rows)} places came back; not writing.")
     rows.sort(key=lambda r: (r[3], r[1].lower()))
-    out = {"v": 1, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    out = {"v": 1, "cols": ["id", "name", "name_he", "cat", "lat", "lon", "desc", "wikipedia", "web", "wikidata", "photo"], "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "attr": "© OpenStreetMap contributors (ODbL)", "p": rows}
     (trip / "places.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     counts = {}
