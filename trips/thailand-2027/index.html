@@ -967,8 +967,8 @@ function routeVotes(){const m={};gRows().filter(r=>r.kind==='route').forEach(r=>
 /* ---------- photos: only a photo of the place itself, or none (then the category tile shows) ----------
    Sources, first hit wins: Wikipedia lead image -> Wikidata P18 -> the places.json photo column -> Commons photo within 100 m (sights/nature/adventure).
    Resolved lazily (cards in view, an opened popup), at most 4 requests at once, cached in localStorage (misses for 7 days). */
-const PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph5')||'{}'));['ph','ph2','ph3','ph4'].forEach(s=>localStorage.removeItem(K+s))}catch(e){}
-const savePH=()=>{try{localStorage.setItem(K+'ph4',JSON.stringify(PH))}catch(e){}};
+const PHK=K+'ph5',PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(PHK)||'{}'));['ph','ph2','ph3','ph4'].forEach(s=>localStorage.removeItem(K+s))}catch(e){}
+const savePH=()=>{try{localStorage.setItem(PHK,JSON.stringify(PH))}catch(e){}};
 const BADFILE=/logo|locator|location_map|map_of|flag|seal|coat_of_arms|emblem|icon|diagram|signature|\.svg/i,GOODMIME=/^image\/(jpeg|png|webp)$/;
 let photoOff=false,inflight=0;const waitq=[];
 async function J(u){while(inflight>=4)await new Promise(r=>waitq.push(r));inflight++;
@@ -1039,7 +1039,7 @@ const LV=['','Calm','Normal care','Extra care','Avoid'],LC=['','#30B158','#FF9F0
 function safety(){safe.clearLayers();for(const[k,s]of Object.entries(S))L.circle(s.ll,{radius:k==='south'?90000:30000,color:LC[s.lv],weight:1.5,fillColor:LC[s.lv],fillOpacity:.14}).bindTooltip(`${esc(s.n)}: ${lv(s.lv)}`,{className:'sz',direction:'top'}).bindPopup(`<div class="pp" dir="auto"><div class="cat l${s.lv}">${lv(s.lv)}</div><h3>${esc(s.n)}</h3><p>${esc(s.r)}</p></div>`).addTo(safe)}
 const dayChips=id=>`<div class="dg">${plan().days.map((_,j)=>`<button type="button" data-addto="${id}" data-day="${j}" style="--dc:${dc(j)}">${j+1}</button>`).join('')}</div>`;
 function popup(id,rl){const p=P[id],c=C[p.cat];const where=(rl||[]).map(x=>`${T('Day {n}',{n:x.day})}${x.tr?' · '+tk(x.tr):''}`).join(', '),lk=likers(id);
- return `<div class="pp" dir="${lang==='he'?'rtl':'ltr'}" style="--c:${c.c}">${ppHTML(id)}<div class="cat">${esc(c.l)}</div><h3>${nmh(p.n)}</h3>${where?`<div class="meta">${esc(where)}</div>`:''}<p>${esc(p.d)}</p>${p.pt?`<p><b>${esc(p.pt)}</b></p>`:''}${osmCredit(p)}<p class="meta">${T('About {h} there',{h:fmtD(Math.round(dur({id})*60))})}${S[p.z]?` · ${T('Area:')} <span class="l${S[p.z].lv}">${lv(S[p.z].lv)}</span>`:''}</p>${lk.length?`<p class="likes">★ ${esc(lk.join(', '))}</p>`:''}<div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><button class="btn alt" data-pick="${id}" type="button">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button></div>`}
+ return `<div class="pp" dir="${lang==='he'?'rtl':'ltr'}" style="--c:${c.c}">${ppHTML(id)}<div class="cat">${catsOf(p).map(k=>esc(C[k].l)).join(' · ')}</div><h3>${nmh(p.n)}</h3>${where?`<div class="meta">${esc(where)}</div>`:''}<p>${esc(p.d)}</p>${p.pt?`<p><b>${esc(p.pt)}</b></p>`:''}${osmCredit(p)}<p class="meta">${T('About {h} there',{h:fmtD(Math.round(dur({id})*60))})}${S[p.z]?` · ${T('Area:')} <span class="l${S[p.z].lv}">${lv(S[p.z].lv)}</span>`:''}</p>${lk.length?`<p class="likes">★ ${esc(lk.join(', '))}</p>`:''}<div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><button class="btn alt" data-pick="${id}" type="button">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button></div>`}
 const mk={};let shown=0;
 // popups open fully below the floating Search / Filters / Find bar
 const _adj=L.Popup.prototype._adjustPan,wrap=$('.mapwrap');L.Popup.prototype._adjustPan=function(){if(!wrap.classList.contains('pop')&&matchMedia('(max-width:860px)').matches){wrap.classList.add('pop');map.invalidateSize({animate:false})}const t=$('.mapwrap .top').getBoundingClientRect(),m=$('#map').getBoundingClientRect();this.options.autoPanPaddingTopLeft=[12,Math.max(12,t.bottom-m.top+10)];_adj.call(this)};
@@ -1064,7 +1064,7 @@ function clusterPts(list,G){const bk=new Map();
  return grp}
 function draw(){
  line.clearLayers();for(const k in mk)delete mk[k];const rt=route(),rl=roles(),q=st.q.toLowerCase(),pts=[],wide=st.all||emptyWeek(),stay=new Set(rt.stay),items=[];shown=0;let nosm=false;
- for(const id in P){const p=P[id],r=rl[id];if(!st.cats.has(p.cat)||!srcOK(id))continue;
+ for(const id in P){const p=P[id],r=rl[id];if(!catsOf(p).some(c=>st.cats.has(c))||!srcOK(id))continue;
   if(!r&&!wide&&!stay.has(id))continue;
   if(q&&!(p.n+' '+p.d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q))continue;
   items.push({id,p,r});if(!st.d||r?.some(x=>x.day===st.d))pts.push(p.ll)}
@@ -1112,7 +1112,7 @@ map.getContainer().addEventListener('click',e=>{const a=e.target.closest('[data-
 function changedN(){return (st.cats.size<ALL.length?1:0)+(st.all?1:0)+(st.safe?1:0)}
 function filterBadge(){const n=changedN(),b=$('#fct');b.hidden=!n;b.textContent=n;const s=$('#shn');if(s)s.textContent=shown?T('{n} on the map',{n:shown}):T('Nothing matches')}
 function sheet(){
- const rl=roles(),rt=route(),n={};{const all=st.all||emptyWeek();for(const id in P)if(srcOK(id)&&(all||rl[id]||rt.stay.includes(id)))n[P[id].cat]=(n[P[id].cat]||0)+1}
+ const rl=roles(),rt=route(),n={};{const all=st.all||emptyWeek();for(const id in P)if(srcOK(id)&&(all||rl[id]||rt.stay.includes(id)))for(const c of catsOf(P[id]))n[c]=(n[c]||0)+1}
  $('#sheet').innerHTML=`<header><h3>${T('Filters')}</h3><span class="note" id="shn"></span></header>
  <div class="seg" role="group" aria-label="${T('Which places')}"><button type="button" data-scope="route" aria-pressed="${!st.all}">${T('This route')}</button><button type="button" data-scope="all" aria-pressed="${st.all}">${T('All places')}</button></div>
  <div class="types" role="group" aria-label="${T('Place types')}">${ALL.map(k=>`<div class="ty"><button type="button" data-cat="${k}" aria-pressed="${st.cats.has(k)}"${n[k]?'':' disabled'}><span class="ic" style="--c:${C[k].c}">${svg(k)}</span><span class="nm">${esc(C[k].l)}</span><span class="n">${n[k]||0}</span>${CK}</button><button class="only" type="button" data-only="${k}"${n[k]?'':' disabled'} aria-label="${T('Show only {t}',{t:esc(C[k].l)})}">${T('Only')}</button></div>`).join('')}</div>
@@ -1241,11 +1241,11 @@ function explore(enter,quiet){
  /* "only what's on the map now" narrows everything except what you planned or liked; a search always looks everywhere */
  const vb=st.view&&PF&&!q&&map._loaded?map.getBounds():null,lc={};for(const r of gRows())if(r.kind==='place')lc[r.item]=(lc[r.item]||0)+1;
  const here=id=>{if(!vb||lc[id]||rl[id])return true;const[a,o]=P[id].ll;return a>=vb.getSouth()&&a<=vb.getNorth()&&o>=vb.getWest()&&o<=vb.getEast()},vis=[];
- for(const id in P)if(srcOK(id)&&here(id)){vis.push(id);cnt[P[id].cat]=(cnt[P[id].cat]||0)+1}
+ for(const id in P)if(srcOK(id)&&here(id)){vis.push(id);for(const c of catsOf(P[id]))cnt[c]=(cnt[c]||0)+1}
  $('#exviewrow').hidden=!PF;$('#exview').checked=st.view;
  $('#exchips').innerHTML=`<button type="button" data-exc="" aria-pressed="${!ex.size}">${T('All')} <small>${vis.length}</small></button>`+ALL.map(k=>`<button type="button" data-exc="${k}" aria-pressed="${ex.has(k)}" style="--c:${C[k].c}"><i></i>${esc(C[k].l)} <small>${cnt[k]||0}</small></button>`).join('');
  /* order: planned/liked, then curated, then OpenStreetMap places (with a Wikipedia page first, then A-Z). Only the first exN become cards. */
- const hit=id=>(!ex.size||ex.has(P[id].cat))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q)),mine=[],cur=[],osm=[];
+ const hit=id=>(!ex.size||catsOf(P[id]).some(c=>ex.has(c)))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q)),mine=[],cur=[],osm=[];
  for(const id of vis)if(hit(id))(lc[id]||rl[id]?mine:P[id].src==='osm'?osm:cur).push(id);
  const rank=(a,b)=>(lc[b]||0)-(lc[a]||0)||(!!rl[b])-(!!rl[a])||(P[b].pr||0)-(P[a].pr||0);mine.sort(rank);cur.sort(rank);
  let os=osm;if(osm.length){const ord=osmOrder(),at=new Set(osm);os=ord.filter(id=>at.has(id))}
@@ -1256,7 +1256,7 @@ function explore(enter,quiet){
  $('#exmore').hidden=all.length<=exN&&all.length<=60;$('#exmore').innerHTML=all.length>60||all.length>exN?`<span class="note">${T('Showing {a} of {b}',{a:ids.length,b:all.length})}</span>${all.length>exN?`<button class="btn alt" type="button" data-exmore>${T('Show more')}</button>`:''}`:'';
  $('#grid').innerHTML=ids.length?ids.map(id=>{const p=P[id],c=C[p.cat],r=rl[id],lk=likers(id);
   return `<article class="card2" style="--c:${c.c}"><button class="ph" type="button" data-go="${id}" data-ph="${id}" aria-label="${T('Show {p} on the map',{p:esc(p.n)})}">${svg(p.cat)}${r?`<span class="inday">${T('Day {n}',{n:[...new Set(r.map(x=>x.day))].join(', ')})}</span>`:''}<span class="cr">${credHTML(id)}</span>${imgHTML(id)}</button>
-  <div class="body"><span class="cat">${esc(c.l)}${p.src==='osm'?' <span class="osmtag" title="© OpenStreetMap contributors">OSM</span>':''}</span><h4>${nmh(p.n)}</h4><span class="meta">${p.pt?esc(p.pt.replace(/ \((est|הערכה)\.?\)/,''))+' · ':''}${fmtD(Math.round(dur({id})*60))}${S[p.z]?` · <span class="l${S[p.z].lv}">●</span> ${esc(S[p.z].n.split(' (')[0])}`:''}</span>${lk.length?`<span class="likes">★ ${esc(lk.slice(0,4).join(', '))}${lk.length>4?' +'+(lk.length-4):''}</span>`:''}
+  <div class="body"><span class="cat">${catsOf(p).map(k=>esc(C[k].l)).join(' · ')}${p.src==='osm'?' <span class="osmtag" title="© OpenStreetMap contributors">OSM</span>':''}</span><h4>${nmh(p.n)}</h4><span class="meta">${p.pt?esc(p.pt.replace(/ \((est|הערכה)\.?\)/,''))+' · ':''}${fmtD(Math.round(dur({id})*60))}${S[p.z]?` · <span class="l${S[p.z].lv}">●</span> ${esc(S[p.z].n.split(' (')[0])}`:''}</span>${lk.length?`<span class="likes">★ ${esc(lk.slice(0,4).join(', '))}${lk.length>4?' +'+(lk.length-4):''}</span>`:''}
   <div class="row"><button class="btn" type="button" data-pickday="${id}">+ ${st.addDay!=null?T('Day {n}',{n:st.addDay+1}):T('Add to day')}</button><button class="star liketxt" type="button" data-pick="${id}" aria-pressed="${picks.has(id)}" aria-label="${T('Like {p}',{p:esc(p.n)})}">${picks.has(id)?'★':'☆'}</button></div></div></article>`}).join(''):`<p class="note">${T('Nothing matches')}</p>`;
  watchPhotos($('#grid'));
  const g=$('#grid');g.classList.remove('stagger');if(enter&&!calm){g.querySelectorAll('.card2').forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)));void g.offsetWidth;g.classList.add('stagger')}
@@ -1412,11 +1412,15 @@ function osmParse(els){const known=knownList(),out={};
 let PF=null;
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):setTimeout(f,0);
 /* files made before "Sea & diving" existed filed dive shops under Adventure */
+/* one place can carry several tags, e.g. a tower that is a hotel and a sight */
+const catsOf=p=>p.also?[p.cat,...p.also]:[p.cat];
 const SEA_RE=/div(e|ing)|scuba|snorkel|reef|surf|kayak|canoe|freediv/i;
+async function loadIslands(){try{const r=await fetch('islands.json');if(!r.ok)return;const g=await r.json();
+ L.geoJSON(g,{style:()=>({className:'th',weight:1,fillOpacity:1}),interactive:false}).addTo(map).bringToBack()}catch(e){}}
 async function loadPlaces(){
  let o;try{const r=await fetch('places.json');if(!r.ok)return;o=await r.json()}catch(e){return}
  if(!o||o.v!==1||!Array.isArray(o.p))return;
- const rows=o.p,known=knownList(),dup={},KIND={n:'node',w:'way',r:'relation'};let i=0,n=0;
+ const rows=o.p,known=knownList(),dup={},byName={},KIND={n:'node',w:'way',r:'relation'};let i=0,n=0;
  const chunk=()=>{const end=Math.min(i+1500,rows.length);
   for(;i<end;i++){const r=rows[i];if(!Array.isArray(r)||!/^[nwr]\d+$/.test(r[0])||!C[r[3]]||!r[1])continue;
    const id='osm_'+r[0],lat=+r[4],lon=+r[5],ll=[lat,lon],d=String(r[6]||''),hn=r[2]?String(r[2]):'',wp=/^en:(.+)/.exec(r[7]||''),web=r[8]?'https://'+String(r[8]).replace(/^https?:\/\//,''):'',wd=/^Q\d+$/.test(r[9])?r[9]:'',ph=/^(File:|https:\/\/upload\.wikimedia\.org\/)/.test(r[10]||'')?r[10]:'';
@@ -1425,10 +1429,12 @@ async function loadPlaces(){
     if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(wd&&!e.wd)e.wd=wd;if(ph&&!e.ph)e.ph=ph;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
    const nm=String(r[1]),a=nrm(nm),tk=toks(nm),dk=a+'|'+r[3],dl=dup[dk]??=[];
    if(dl.some(q=>Math.abs(q[0]-lat)<.0027&&Math.abs(q[1]-lon)<.0027)){n--;continue}dl.push(ll);
+   {const tw=(byName[a]??=[]).find(q=>Math.abs(q.ll[0]-lat)<.0027&&Math.abs(q.ll[1]-lon)<.0027);
+    if(tw){const q=P[tw.id];if(q&&q.cat!==r[3]&&!(q.also||[]).includes(r[3]))(q.also??=[]).push(r[3]);n--;continue}}
    if(known.some(x=>Math.abs(x.ll[0]-lat)<.012&&Math.abs(x.ll[1]-lon)<.012&&sameAs(x,a,tk,ll))){n--;continue}
    const p={n:nm,cat:r[3]==='adv'&&SEA_RE.test(nm+' '+d)?'sea':r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
    if(hn)p.hn=hn;if(web)p.web=web;if(wd)p.wd=wd;if(ph)p.ph=ph;if(wp)p.w=wp[1].replace(/ /g,'_');
-   regOsm(id,p);if(lang==='he'&&hn)p.n=hn}
+   regOsm(id,p);byName[a].push({id,ll});if(lang==='he'&&hn)p.n=hn}
   if(i<rows.length)idle(chunk);else{PF={n,at:o.at,attr:o.attr};osmChanged()}};
  idle(chunk)}
 let osmBusy=false;
@@ -1467,7 +1473,7 @@ map.on('zoomend',findBtn);
 function refreshAll(){panel();draw();calc();if(st.tab==='explore')explore();if(st.tab==='friends')friends();if(!$('#sheet').hidden)sheet()}
 function render(){requestAnimationFrame(pills);overlay();i18nStatic();themeLabel();findBtn();labels();safety();levels();map.closePopup();refreshAll()}
 $('#lang').onclick=()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('wc-lang',lang)}catch(e){}render()};
-render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();requestAnimationFrame(pills);
+render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();loadIslands();requestAnimationFrame(pills);
 window.addEventListener('resize',()=>map.invalidateSize());
 /* redraw after a zoom (debounced) or when a pan leaves the area that was drawn (padded half a screen each side, so fast scrolling rarely outruns it) */
 let drawT=0;map.on('move zoomend',()=>{if(drawn&&drawn.z===map.getZoom()&&drawn.b.contains(map.getBounds()))return;
