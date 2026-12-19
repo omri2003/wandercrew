@@ -135,7 +135,16 @@ def local_cat(t):
 
 def run(trip):
     cfg = json.loads((trip / "places.config.json").read_text())
-    rows, seen = [], set()
+    rows, seen, skipped = [], set(), []
+
+    def safe(q, label):
+        """One failed request shouldn't throw away the rest: skip it and report it."""
+        try:
+            return post(q)
+        except RuntimeError as e:
+            skipped.append(label)
+            print(f"SKIPPED {label}: {e}", file=sys.stderr)
+            return []
 
     def add(els, cat):
         n0 = len(rows)
@@ -160,7 +169,7 @@ def run(trip):
     for a in cfg["areas"]:
         box = km_box(a)
         q = "[out:json][timeout:180];(" + "".join(f"nwr{f}[\"name\"]({box});" for f in every) + ");out center tags;"
-        els = post(q)
+        els = safe(q, a['name'])
         got = sum(add([e], local_cat(e.get("tags", {}))) for e in els if local_cat(e.get("tags", {})))
         print(f"area    {a['name']:10} +{got}")
         time.sleep(3)
@@ -168,7 +177,7 @@ def run(trip):
         for f in filters:
             q = (f'[out:json][timeout:300];area["ISO3166-1"="{cfg["country"]}"][admin_level=2]->.c;'
                  f'nwr{f}["name"](area.c);out center tags;')
-            got = add(post(q), cat)
+            got = add(safe(q, f[:40]), cat)
             print(f"{cat:7} {f[:60]:60} +{got}")
             time.sleep(5)
 
@@ -182,6 +191,8 @@ def run(trip):
     for r in rows:
         counts[r[3]] = counts.get(r[3], 0) + 1
     print(f"Wrote {len(rows)} places: {counts}")
+    if skipped:
+        print(f"Skipped {len(skipped)} request(s), they will be retried next run: {skipped}")
 
 
 if __name__ == "__main__":
