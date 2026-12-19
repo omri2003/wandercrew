@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Download places for a trip from OpenStreetMap (Overpass) into trips/<slug>/places.json.
+
+Usage: python3 tools/fetch_places.py trips/thailand-2027
+
+Reads trips/<slug>/places.config.json:
+  {"country": "TH", "areas": [{"name": "phuket", "lat": 7.9, "lon": 98.35, "km": 35}, ...]}
+
+Attractions (sights, nature, adventure) come from the whole country.
+Food, stays, spas and nightlife come only from the trip areas, so the file stays small.
+Only the Python standard library is used.
+"""
+import json, math, re, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+HOSTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+UA = "WanderCrew places updater (github.com/omri2003/wandercrew)"
+
+# Country-wide: things worth travelling for. Filters keep out noise (every shrine, every hill).
+COUNTRY = {
+    "sight": [
+        '["tourism"~"^(attraction|museum|viewpoint|gallery|zoo|aquarium|theme_park)$"]',
+        '["historic"]["wikidata"]',
+        '["amenity"="place_of_worship"]["religion"="buddhist"]["tourism"]',
+        '["amenity"="place_of_worship"]["religion"="buddhist"]["wikidata"]',
+        '["amenity"="marketplace"]["wikidata"]',
+    ],
+    "nature": [
+        '["natural"~"^(waterfall|beach|cave_entrance|hot_spring)$"]',
+        '["natural"~"^(peak|bay|cape)$"]["wikidata"]',
+        '["boundary"="national_park"]',
+        '["boundary"="protected_area"]["protect_class"~"^(1a|1b|2)$"]',
+        '["leisure"="nature_reserve"]',
+        '["leisure"="park"]["wikidata"]',
+    ],
+    "adv": [
+        '["sport"~"scuba_diving|climbing|surfing|canoe|kitesurfing|wakeboarding|muay_thai|boxing|karting|paintball|shooting"]',
+        '["shop"="scuba_diving"]',
+        '["leisure"~"^(water_park|high_ropes_course)$"]',
+        '["attraction"~"zip|summer_toboggan|roller_coaster"]',
+        '["tourism"="attraction"]["name"~"[Zz]ip|[Rr]afting|ATV|[Bb]ungee|[Kk]art|[Cc]oaster|[Cc]limb|[Dd]iv(e|ing)"]',
+    ],
+}
+# Only around the trip areas.
+LOCAL = {
+    "kosher": ['["diet:kosher"~"^(yes|only)$"]', '["cuisine"~"jewish|kosher|israeli"]', '["amenity"="place_of_worship"]["religion"="jewish"]'],
+    "veg": ['["diet:vegan"~"^(yes|only)$"]', '["diet:vegetarian"="only"]', '["cuisine"~"vegan|vegetarian"]'],
+    "hotel": ['["tourism"~"^(hotel|resort|guest_house|hostel)$"]["stars"]', '["tourism"~"^(hotel|resort|guest_house|hostel)$"]["website"]',
+              '["tourism"~"^(hotel|resort)$"]["wikidata"]'],
+    "spa": ['["leisure"="spa"]', '["amenity"="spa"]', '["shop"="massage"]["website"]', '["shop"="massage"]["opening_hours"]["phone"]'],
+    "party": ['["amenity"="nightclub"]', '["amenity"="bar"]["website"]', '["amenity"="bar"]["opening_hours"]["phone"]'],
+}
+NICE = {"attraction": "attraction", "museum": "museum", "viewpoint": "viewpoint", "gallery": "gallery", "zoo": "zoo",
+        "aquarium": "aquarium", "theme_park": "theme park", "waterfall": "waterfall", "beach": "beach",
+        "cave_entrance": "cave", "hot_spring": "hot spring", "peak": "peak", "national_park": "national park",
+        "nature_reserve": "nature reserve", "water_park": "water park", "hotel": "hotel", "resort": "resort",
+        "guest_house": "guest house", "hostel": "hostel", "nightclub": "nightclub", "bar": "bar", "massage": "massage",
+        "spa": "spa", "marketplace": "market", "place_of_worship": "temple", "scuba_diving": "dive shop"}
+
+
+def post(query, tries=4):
+    err = None
+    for attempt in range(tries):
+        for host in HOSTS:
+            try:
+                req = urllib.request.Request(host, data=urllib.parse.urlencode({"data": query}).encode(),
+                                             headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=400) as r:
+                    data = json.loads(r.read().decode())
+                remark = data.get("remark", "")
+                if remark and re.search(r"runtime error|timed out|out of memory", remark) and not data.get("elements"):
+                    raise RuntimeError(remark)
+                return data["elements"]
+            except Exception as e:  # busy server, mirror error page, timeout: try next host, then back off
+                err = e
+                print(f"  {host.split('/')[2]}: {str(e)[:120]}", file=sys.stderr)
+        time.sleep(30 * (attempt + 1))
+    raise RuntimeError(f"Overpass failed: {err}")
+
+
+def km_box(a):
+    dlat = a["km"] / 111
+    dlon = a["km"] / (111 * math.cos(math.radians(a["lat"])))
+    return f'{a["lat"] - dlat:.4f},{a["lon"] - dlon:.4f},{a["lat"] + dlat:.4f},{a["lon"] + dlon:.4f}'
+
+
+def name_of(t):
+    n = t.get("name:en") or t.get("int_name") or t.get("name") or ""
+    return n.strip()[:80]
+
+
+def desc_of(t):
+    kind = next((NICE[t[k]] for k in ("tourism", "natural", "leisure", "amenity", "shop", "boundary") if t.get(k) in NICE), "")
+    if not kind and t.get("historic"):
+        kind = "historic site"
+    bits = [kind]
+    if t.get("cuisine"):
+        bits.append(t["cuisine"].replace("_", " ").replace(";", ", ")[:40])
+    if t.get("stars"):
+        bits.append(f'{t["stars"]}★')
+    if t.get("opening_hours") and len(t["opening_hours"]) <= 24:
+        bits.append(t["opening_hours"])
+    return " · ".join(b for b in bits if b)
+
+
+def domain(u):
+    if not u:
+        return None
+    u = re.sub(r"^https?://", "", u.strip()).split("/")[0]
+    return u.removeprefix("www.")[:60] or None
+
+
+def local_cat(t):
+    """Kosher and veg win over the venue type: a kosher bar is listed under kosher."""
+    if re.match(r"^(yes|only)$", t.get("diet:kosher", "")) or re.search(r"jewish|kosher|israeli", t.get("cuisine", "")) \
+            or (t.get("amenity") == "place_of_worship" and t.get("religion") == "jewish"):
+        return "kosher"
+    if re.match(r"^(yes|only)$", t.get("diet:vegan", "")) or t.get("diet:vegetarian") == "only" \
+            or re.search(r"vegan|vegetarian", t.get("cuisine", "")):
+        return "veg"
+    if t.get("amenity") in ("nightclub", "bar"):
+        return "party"
+    if t.get("leisure") == "spa" or t.get("amenity") == "spa" or t.get("shop") == "massage":
+        return "spa"
+    if t.get("tourism") in ("hotel", "resort", "guest_house", "hostel"):
+        return "hotel"
+    return None
+
+
+def run(trip):
+    cfg = json.loads((trip / "places.config.json").read_text())
+    rows, seen = [], set()
+
+    def add(els, cat):
+        n0 = len(rows)
+        for e in els:
+            t = e.get("tags", {})
+            oid = e["type"][0] + str(e["id"])
+            name = name_of(t)
+            if not name or oid in seen:
+                continue
+            lat = e.get("lat", e.get("center", {}).get("lat"))
+            lon = e.get("lon", e.get("center", {}).get("lon"))
+            if lat is None or lon is None:
+                continue
+            seen.add(oid)
+            wiki = t.get("wikipedia") if str(t.get("wikipedia", "")).startswith("en:") else None
+            rows.append([oid, name, t.get("name:he"), cat, round(lat, 5), round(lon, 5), desc_of(t), wiki,
+                         domain(t.get("website") or t.get("contact:website"))])
+        return len(rows) - n0
+
+    # One request per trip area for food, stays, spas and nightlife; the category comes from the tags.
+    every = [f for fs in LOCAL.values() for f in fs]
+    for a in cfg["areas"]:
+        box = km_box(a)
+        q = "[out:json][timeout:180];(" + "".join(f"nwr{f}[\"name\"]({box});" for f in every) + ");out center tags;"
+        els = post(q)
+        got = sum(add([e], local_cat(e.get("tags", {}))) for e in els if local_cat(e.get("tags", {})))
+        print(f"area    {a['name']:10} +{got}")
+        time.sleep(3)
+    for cat, filters in COUNTRY.items():
+        for f in filters:
+            q = (f'[out:json][timeout:300];area["ISO3166-1"="{cfg["country"]}"][admin_level=2]->.c;'
+                 f'nwr{f}["name"](area.c);out center tags;')
+            got = add(post(q), cat)
+            print(f"{cat:7} {f[:60]:60} +{got}")
+            time.sleep(5)
+
+    if len(rows) < 200:  # something went wrong; keep the old file rather than publish a near-empty one
+        raise SystemExit(f"Only {len(rows)} places came back; not writing.")
+    rows.sort(key=lambda r: (r[3], r[1].lower()))
+    out = {"v": 1, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "attr": "© OpenStreetMap contributors (ODbL)", "p": rows}
+    (trip / "places.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    counts = {}
+    for r in rows:
+        counts[r[3]] = counts.get(r[3], 0) + 1
+    print(f"Wrote {len(rows)} places: {counts}")
+
+
+if __name__ == "__main__":
+    run(Path(sys.argv[1] if len(sys.argv) > 1 else "trips/thailand-2027"))

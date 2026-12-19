@@ -1,0 +1,15 @@
+{
+  "country": "TH",
+  "areas": [
+    {"name": "phuket", "lat": 7.93, "lon": 98.34, "km": 32},
+    {"name": "krabi", "lat": 8.05, "lon": 98.87, "km": 22},
+    {"name": "phiphi", "lat": 7.73, "lon": 98.77, "km": 8},
+    {"name": "khaolak", "lat": 8.66, "lon": 98.26, "km": 18},
+    {"name": "khaosok", "lat": 8.92, "lon": 98.53, "km": 15},
+    {"name": "samui", "lat": 9.50, "lon": 100.00, "km": 17},
+    {"name": "phangan", "lat": 9.75, "lon": 100.03, "km": 11},
+    {"name": "tao", "lat": 10.10, "lon": 99.83, "km": 7},
+    {"name": "chiangmai", "lat": 18.79, "lon": 98.98, "km": 20},
+    {"name": "bangkok", "lat": 13.75, "lon": 100.52, "km": 14}
+  ]
+}
