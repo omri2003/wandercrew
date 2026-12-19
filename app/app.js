@@ -21,7 +21,7 @@ function i18nStatic(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=T('Thailand trip planner');
  $('#lang').textContent=lang==='he'?'English':'עברית';$('#lang').lang=lang==='he'?'en':'he'}
 
-const IC={adv:'<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z"/>',nature:'<path d="M8 1C4.5 4 3 7.5 4.8 10.6 5.6 12 6.8 12.8 7.5 13v2h1v-2c1-.3 2.2-1 3-2.4C13 7.5 11.5 4 8 1z"/>',sight:'<path d="M8 1l2.5 3h-5zM4.5 5h7v1.2h-7zM3.5 7h9v1.2h-9zM4.5 9h1.4v4H4.5zm2.8 0h1.4v4H7.3zm2.8 0h1.4v4h-1.4zM2.5 13.5h11V15h-11z"/>',kosher:'<text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="#fff">כ</text>',veg:'<path d="M14 2C7 2 3 6 3 12l-1.5 1.5 1 1L4 13c6 0 10-4 10-11z"/>',hotel:'<path d="M1 4h2v5h11a1 1 0 011 1v4h-2v-2H3v2H1zM4 6h4v2H4z"/>',spa:'<path d="M8 1.5s4.5 5 4.5 8.2a4.5 4.5 0 01-9 0C3.5 6.5 8 1.5 8 1.5z"/>',party:'<path d="M12 1v9.5A2.5 2.5 0 119.5 8H11V4L6.5 5.2v7.3A2.5 2.5 0 114 10H5.5V3z"/>'};
+const IC={sea:'<path d="M1 10c1.6 0 2.4-1.2 3.5-1.2S6.4 10 8 10s2.4-1.2 3.5-1.2S13.4 10 15 10v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 12 8 12s-2.4-1.2-3.5-1.2S2.6 12 1 12zM1 6c1.6 0 2.4-1.2 3.5-1.2S6.4 6 8 6s2.4-1.2 3.5-1.2S13.4 6 15 6v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 8 8 8 5.6 6.8 4.5 6.8 2.6 8 1 8z"/>',adv:'<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z"/>',nature:'<path d="M8 1C4.5 4 3 7.5 4.8 10.6 5.6 12 6.8 12.8 7.5 13v2h1v-2c1-.3 2.2-1 3-2.4C13 7.5 11.5 4 8 1z"/>',sight:'<path d="M8 1l2.5 3h-5zM4.5 5h7v1.2h-7zM3.5 7h9v1.2h-9zM4.5 9h1.4v4H4.5zm2.8 0h1.4v4H7.3zm2.8 0h1.4v4h-1.4zM2.5 13.5h11V15h-11z"/>',kosher:'<text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="#fff">כ</text>',veg:'<path d="M14 2C7 2 3 6 3 12l-1.5 1.5 1 1L4 13c6 0 10-4 10-11z"/>',hotel:'<path d="M1 4h2v5h11a1 1 0 011 1v4h-2v-2H3v2H1zM4 6h4v2H4z"/>',spa:'<path d="M8 1.5s4.5 5 4.5 8.2a4.5 4.5 0 01-9 0C3.5 6.5 8 1.5 8 1.5z"/>',party:'<path d="M12 1v9.5A2.5 2.5 0 119.5 8H11V4L6.5 5.2v7.3A2.5 2.5 0 114 10H5.5V3z"/>'};
 const svg=c=>`<svg viewBox="0 0 16 16" aria-hidden="true">${IC[c]}</svg>`;
 const nmh=s=>esc(s).replace(/\(([^()]*[A-Za-z][^()]*)\)/g,'<bdi>($1)</bdi>');
 const CK='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',STAR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>',OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
@@ -58,8 +58,8 @@ const gmaps=(a,b,mode)=>`https://www.google.com/maps/dir/?api=1&origin=${P[a].ll
 
 /* ---------- plans: "My week" is yours; the preset styles are templates ---------- */
 const REG={andaman:{n:'Andaman',z:['phuket','krabi','phiphi','andaman','khaosok'],ch:'chabadPhuket',ht:'patongHotel'},gulf:{n:'Gulf islands',z:['samui','phangan','tao'],ch:'chabadSamui',ht:'centara'},north:{n:'Chiang Mai',z:['cm'],ch:'chabadCM',ht:'shangrila'}};
-const VIBES=['adv','nature','sight','spa','party'];
-let cust={reg:'andaman',vib:['adv','nature','spa']};
+const VIBES=['adv','sea','nature','sight','spa','party'];
+let cust={reg:'andaman',vib:['adv','sea','nature','spa']};
 try{const c=JSON.parse(localStorage.getItem(K+'c')||'null');if(c&&REG[c.reg])cust={reg:c.reg,vib:c.vib||cust.vib}}catch(e){}
 const saveC=()=>{try{localStorage.setItem(K+'c',JSON.stringify(cust))}catch(e){}};
 const MAXD=21,newDay=i=>({start:i?'08:30':'14:00',items:[]});
@@ -142,29 +142,53 @@ const initials=n=>n.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpper
 const likers=id=>gRows().filter(r=>r.kind==='place'&&r.item===id).map(r=>r.member);
 function routeVotes(){const m={};gRows().filter(r=>r.kind==='route').forEach(r=>(m[r.value]??=[]).push(r.member));return m}
 
-/* ---------- photos: Wikipedia lead image + Commons credit, cached ---------- */
-const PH={};try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph2')||'{}'))}catch(e){}
-const savePH=()=>{try{localStorage.setItem(K+'ph2',JSON.stringify(PH))}catch(e){}};
-const titles=id=>[W[id],P[id].src!=='osm'&&W._zone[P[id].z]].filter(Boolean);
-async function wiki(t){if(PH[t]!==undefined)return PH[t];
- let r;try{r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t))}catch(e){photoOff=true;return null}
- try{if(!r.ok)throw 0;const j=await r.json(),src=j.thumbnail?.source;if(!src)throw 0;
-  const clean=u=>u.split('?')[0],file=decodeURIComponent(clean(j.originalimage?.source||src).split('/').pop()||'').replace(/^\d+px-/,'');
-  let credit='Wikipedia';
-  try{const m=await (await fetch(`https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(file)}&prop=imageinfo&iiprop=extmetadata&format=json&origin=*`)).json(),x=Object.values(m.query.pages)[0].imageinfo[0].extmetadata;
-   const txt=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();credit=[txt(x.Artist?.value),txt(x.LicenseShortName?.value)].filter(Boolean).join(', ')}catch(e){}
-  PH[t]={src:clean(src).replace(/\/\d+px-/,'/500px-'),fb:clean(src),credit,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)}}catch(e){PH[t]=null}
- savePH();return PH[t]}
-let photoOff=false;
-async function photoFor(id){if(photoOff)return null;for(const t of titles(id)){const p=await wiki(t);if(p)return p}return null}
+/* ---------- photos: only a photo of the place itself, or none (then the category tile shows) ----------
+   Sources, first hit wins: Wikipedia lead image -> Wikidata P18 -> the places.json photo column -> Commons photo within 100 m (sights/nature/adventure).
+   Resolved lazily (cards in view, an opened popup), at most 4 requests at once, cached in localStorage (misses for 7 days). */
+const PH={},DAY7=6048e5;try{Object.assign(PH,JSON.parse(localStorage.getItem(K+'ph3')||'{}'));localStorage.removeItem(K+'ph2')}catch(e){}
+const savePH=()=>{try{localStorage.setItem(K+'ph3',JSON.stringify(PH))}catch(e){}};
+const BADFILE=/logo|locator|location_map|map_of|flag|seal|coat_of_arms|emblem|icon|diagram|signature|\.svg/i,GOODMIME=/^image\/(jpeg|png|webp)$/;
+let photoOff=false,inflight=0;const waitq=[];
+async function J(u){while(inflight>=4)await new Promise(r=>waitq.push(r));inflight++;
+ try{const r=await fetch(u);if(!r.ok)throw 0;return await r.json()}catch(e){if(e instanceof TypeError)photoOff=true;throw e}finally{inflight--;waitq.shift()?.()}}
+const COM='https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=500&format=json&origin=*';
+const txt=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();
+// one Commons imageinfo page -> photo, or null when it's not a real photo
+function asPhoto(pg,near){const i=pg?.imageinfo?.[0];if(!i||!GOODMIME.test(i.mime)||BADFILE.test(pg.title)||!i.thumburl)return null;const x=i.extmetadata||{};
+ return{src:i.thumburl,credit:[txt(x.Artist?.value),txt(x.LicenseShortName?.value)].filter(Boolean).join(', ')||'Wikimedia Commons',page:i.descriptionurl,near:near||undefined}}
+async function fromFile(file){file=file.replace(/^File:/i,'').replace(/_/g,' ');if(BADFILE.test(file))return null;
+ const m=await J(COM+'&titles='+encodeURIComponent('File:'+file));return asPhoto(Object.values(m.query?.pages||{})[0])}
+const SRC=[
+ async id=>{const t=W[id];if(!t)return;const j=await J('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)),u=j.originalimage?.source||j.thumbnail?.source;
+  return u&&fromFile(decodeURIComponent(u.split('?')[0].split('/').pop()).replace(/^\d+px-/,''))},
+ async id=>{const q=P[id].wd;if(!q)return;const c=(await J(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${q}&property=P18&format=json&origin=*`)).claims?.P18||[];
+  for(const x of c){const p=await fromFile(x.mainsnak?.datavalue?.value||'');if(p)return p}},
+ async id=>{const u=P[id].ph;if(!u)return;
+  const seg=u.split('?')[0].split('/'),f=/^File:/i.test(u)?u:/^https:\/\/upload\.wikimedia\.org\//.test(u)?decodeURIComponent(u.includes('/thumb/')?seg[seg.length-2]:seg[seg.length-1]):'';
+  return f&&fromFile(f)},
+ async id=>{const p=P[id];if(!['sight','nature','adv','sea'].includes(p.cat))return;
+  const m=await J(COM.replace('&prop=','&generator=geosearch&ggsnamespace=6&ggsradius=100&ggslimit=10&ggscoord='+p.ll[0]+'%7C'+p.ll[1]+'&prop=')),w=new Set(nrm(EN0.P[id].n).split(' ').filter(s=>s.length>2&&!GENW.has(s)));
+  const score=g=>2*nrm(g.title).split(' ').filter(s=>w.has(s)).length+/\.jpe?g$/i.test(g.title),
+   c=Object.values(m.query?.pages||{}).map(g=>[g,asPhoto(g,true)]).filter(x=>x[1]).sort((a,b)=>score(b[0])-score(a[0]));
+  /* a nearby photo only counts if its file name shares a distinctive word with the place (not just "wat" or "beach") */
+  return c[0]&&score(c[0][0])>=2?c[0][1]:null}];
+const GENW=new Set('wat temple beach the and park national island islands koh bay waterfall falls viewpoint view point phuket bangkok krabi samui chiang mai thailand thai market cave hotel resort hill mountain doi lake river old new big small north south east west'.split(' '));
+const pend={};
+function photoFor(id){if(photoOff)return Promise.resolve(null);const c=PH[id];if(c&&(c.src||Date.now()-c.no<DAY7))return Promise.resolve(c.src?c:null);
+ return pend[id]??=(async()=>{let r=null;try{for(const s of SRC){r=await s(id).catch(e=>{if(photoOff)throw e;return null});if(r)break}}catch(e){delete pend[id];return null}
+  PH[id]=r||{no:Date.now()};savePH();delete pend[id];return r})()}
+// photos already known are written straight into the HTML, so re-renders keep them: object = photo, null = none, undefined = not looked up yet
+const known=id=>{const c=PH[id];return c?c.src?c:Date.now()-c.no<DAY7?null:undefined:undefined};
+const credText=p=>(p.near?T('Photo near here')+' · ':'')+'© '+p.credit;
+const imgHTML=id=>{const p=known(id);return p?`<img src="${esc(p.src)}" alt="" loading="lazy" onerror="(this.closest('.pph')||this).remove()">`:''};
+const credHTML=id=>{const p=known(id);return p?esc(credText(p)):''};
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=await photoFor(e.target.dataset.ph);if(!p)return;
- const img=new Image();img.alt='';img.loading='lazy';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent='© '+p.credit};img.onerror=()=>{if(p.fb&&img.src!==p.fb)img.src=p.fb};img.src=p.src}),{rootMargin:'200px'});
-// photos already known are written straight into the HTML, so re-renders keep them
-const known=id=>{for(const t of titles(id)){if(PH[t]===undefined)return undefined;if(PH[t])return PH[t]}return null};
-const imgHTML=id=>{const p=known(id);return p?`<img src="${esc(p.src)}" alt="" loading="lazy" onerror="if(this.src!=='${esc(p.fb||'')}'&&'${esc(p.fb||'')}')this.src='${esc(p.fb||'')}'">`:''};
-const unent=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
-const credHTML=id=>{const p=known(id);return p?'© '+esc(unent(p.credit)):''};
+ const img=new Image();img.alt='';img.loading='lazy';img.onload=()=>{e.target.prepend(img);const cr=e.target.querySelector('.cr');if(cr)cr.textContent=credText(p)};img.src=p.src}),{rootMargin:'200px'});
 const watchPhotos=root=>root.querySelectorAll('[data-ph]').forEach(el=>{if(known(el.dataset.ph)===undefined&&!photoOff)io.observe(el)});
+// popup photo: 16:9 link to the source page; shimmer while loading, gone when there is none
+const ppHTML=id=>{const p=known(id);return p===null?'':p?`<a class="pph" data-pp="${id}" href="${esc(p.page)}" target="_blank" rel="noopener">${imgHTML(id)}<span class="cr">${esc(credText(p))}</span></a>`:`<div class="pph sk" data-pp="${id}"></div>`};
+async function popPhoto(pop){const el=pop.getElement()?.querySelector('.pph.sk');if(!el)return;await photoFor(el.dataset.pp);
+ if(!el.isConnected)return;el.outerHTML=ppHTML(el.dataset.pp);pop.update()}
 
 /* ---------- map ---------- */
 const map=L.map('map',{renderer:L.svg({padding:2}),maxBounds:[[-2,88],[30,112]],maxBoundsViscosity:.8,zoomSnap:0,zoomDelta:.5,wheelPxPerZoomLevel:110,wheelDebounceTime:12,attributionControl:false,minZoom:5,maxZoom:15,zoomControl:false});
@@ -190,8 +214,11 @@ const LV=['','Calm','Normal care','Extra care','Avoid'],LC=['','#30B158','#FF9F0
 function safety(){safe.clearLayers();for(const[k,s]of Object.entries(S))L.circle(s.ll,{radius:k==='south'?90000:30000,color:LC[s.lv],weight:1.5,fillColor:LC[s.lv],fillOpacity:.14}).bindTooltip(`${esc(s.n)}: ${lv(s.lv)}`,{className:'sz',direction:'top'}).bindPopup(`<div class="pp" dir="auto"><div class="cat l${s.lv}">${lv(s.lv)}</div><h3>${esc(s.n)}</h3><p>${esc(s.r)}</p></div>`).addTo(safe)}
 const dayChips=id=>`<div class="dg">${plan().days.map((_,j)=>`<button type="button" data-addto="${id}" data-day="${j}" style="--dc:${dc(j)}">${j+1}</button>`).join('')}</div>`;
 function popup(id,rl){const p=P[id],c=C[p.cat];const where=(rl||[]).map(x=>`${T('Day {n}',{n:x.day})}${x.tr?' · '+tk(x.tr):''}`).join(', '),lk=likers(id);
- return `<div class="pp" dir="${lang==='he'?'rtl':'ltr'}" style="--c:${c.c}"><div class="cat">${esc(c.l)}</div><h3>${nmh(p.n)}</h3>${where?`<div class="meta">${esc(where)}</div>`:''}<p>${esc(p.d)}</p>${p.pt?`<p><b>${esc(p.pt)}</b></p>`:''}${osmCredit(p)}<p class="meta">${T('About {h} there',{h:fmtD(Math.round(dur({id})*60))})}${S[p.z]?` · ${T('Area:')} <span class="l${S[p.z].lv}">${lv(S[p.z].lv)}</span>`:''}</p>${lk.length?`<p class="likes">★ ${esc(lk.join(', '))}</p>`:''}<div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><button class="btn alt" data-pick="${id}" type="button">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button></div>`}
+ return `<div class="pp" dir="${lang==='he'?'rtl':'ltr'}" style="--c:${c.c}">${ppHTML(id)}<div class="cat">${esc(c.l)}</div><h3>${nmh(p.n)}</h3>${where?`<div class="meta">${esc(where)}</div>`:''}<p>${esc(p.d)}</p>${p.pt?`<p><b>${esc(p.pt)}</b></p>`:''}${osmCredit(p)}<p class="meta">${T('About {h} there',{h:fmtD(Math.round(dur({id})*60))})}${S[p.z]?` · ${T('Area:')} <span class="l${S[p.z].lv}">${lv(S[p.z].lv)}</span>`:''}</p>${lk.length?`<p class="likes">★ ${esc(lk.join(', '))}</p>`:''}<div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><button class="btn alt" data-pick="${id}" type="button">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button></div>`}
 const mk={};let shown=0;
+// popups open fully below the floating Search / Filters / Find bar
+const _adj=L.Popup.prototype._adjustPan,wrap=$('.mapwrap');L.Popup.prototype._adjustPan=function(){if(!wrap.classList.contains('pop')&&matchMedia('(max-width:860px)').matches){wrap.classList.add('pop');map.invalidateSize({animate:false})}const t=$('.mapwrap .top').getBoundingClientRect(),m=$('#map').getBoundingClientRect();this.options.autoPanPaddingTopLeft=[12,Math.max(12,t.bottom-m.top+10)];_adj.call(this)};
+map.on('popupopen',e=>popPhoto(e.popup)).on('popupclose',()=>{wrap.classList.remove('pop');map.invalidateSize({animate:false})});
 const emptyWeek=()=>st.r==='mine'&&!plan().days.some(d=>d.items.length),srcOK=id=>st.src==='all'||(st.src==='osm')===(P[id].src==='osm');
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
 const osmCredit=p=>p.src!=='osm'?'':`<p class="meta osmcr"><span class="osmtag">OSM</span> <a href="${esc(p.url)}" target="_blank" rel="noopener">${T('View on OpenStreetMap')}</a>${safeUrl(p.web)?` · <a href="${safeUrl(p.web)}" target="_blank" rel="noopener">${T('Website')}</a>`:''}<br>© OpenStreetMap contributors</p>`;
@@ -225,7 +252,7 @@ function draw(){
  if(top){/* closest zoom: no bubbles, just the best ~300 in view (those with a Wikipedia page first) */
   if(cand.length>MAXMK-solo.length)cand=cand.filter(x=>W[x.id]).concat(cand.filter(x=>!W[x.id])).slice(0,Math.max(40,MAXMK-solo.length));
   grp=cand.map(x=>({g:[x]}))}
- else{let G=84;for(let t=0;t<9;t++,G*=1.4){grp=clusterPts(cand,G);if(solo.length+grp.reduce((a,c)=>a+(c.g.length<4?c.g.length:1),0)<=MAXMK)break}}
+ else{let G=40;for(let t=0;t<9;t++,G*=1.4){grp=clusterPts(cand,G);if(solo.length+grp.reduce((a,c)=>a+(c.g.length<4?c.g.length:1),0)<=MAXMK)break}}
  const next=new Map(),cell={},mkey=(k,make)=>{let m=mcache.get(k);if(!m)m=make();next.set(k,m);return m};
  const pin=(x,off=[0,0])=>{const{id,p,r}=x,inDay=st.d&&r?.some(y=>y.day===st.d);
   let cls=r?(r.every(y=>y.tr)?'track':'stop'):'extra';if(dropNext)cls+=' drop';if(st.d&&!inDay)cls+=' dim';if(picks.has(id))cls+=' picked';
@@ -535,7 +562,8 @@ function osmCat(t){const cu=(t.cuisine||'').toLowerCase(),nm=(t.name||'').toLowe
  if(has('tourism',/^(hotel|resort|guest_house|hostel)$/))return'hotel';
  if(t.leisure==='spa'||t.amenity==='spa'||t.shop==='massage'||/massage/.test(t.healthcare||''))return'spa';
  if(t.amenity==='nightclub'||t.amenity==='bar'&&(t.website||t.opening_hours))return'party';
- if(has('sport',/^(scuba_diving|climbing|surfing)$/)||t.shop==='scuba_diving'||t.leisure==='water_park'||t.aerialway==='zip_line'||/zip|rope/.test(t.attraction||'')||t.tourism==='attraction'&&/zip/.test(nm)||t.leisure==='sports_centre'&&t.sport)return'adv';
+ if(has('sport',/^(scuba_diving|snorkeling|free_diving|surfing|kitesurfing|windsurfing|canoe|kayak)$/)||t.shop==='scuba_diving'||t.natural==='reef'||t.tourism==='attraction'&&/snorkel|dive|diving|reef|kayak|island hopping|boat tour/.test(nm))return'sea';
+ if(has('sport',/^(climbing)$/)||t.leisure==='water_park'||t.aerialway==='zip_line'||/zip|rope/.test(t.attraction||'')||t.tourism==='attraction'&&/zip/.test(nm)||t.leisure==='sports_centre'&&t.sport)return'adv';
  if(has('natural',/^(beach|waterfall|peak|cave_entrance)$/)||t.leisure==='nature_reserve'||t.boundary==='national_park'||t.leisure==='park'&&(t.wikipedia||t.wikidata))return'nature';
  if(has('tourism',/^(attraction|museum|viewpoint|gallery|zoo|aquarium|theme_park)$/)||t.historic)return'sight'}
 const nrm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),toks=s=>nrm(s).split(' ').filter(w=>w.length>2);
@@ -555,7 +583,7 @@ function osmParse(els){const known=knownList(),out={};
   out[id]=p;known.push({a,t:tk,ll})}
  return out}
 /* places.json: everything OpenStreetMap knows, rebuilt weekly by a GitHub Action and shipped next to this page. Rows are registered in
-   chunks so the page never freezes; a missing or broken file is simply ignored. Row: [id, name, name he|null, cat, lat, lon, desc, wikipedia|null, site|null] */
+   chunks so the page never freezes; a missing or broken file is simply ignored. Row: [id, name, name he|null, cat, lat, lon, desc, wikipedia|null, site|null, wikidata|null, photo|null] (last two optional) */
 let PF=null;
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):setTimeout(f,0);
 async function loadPlaces(){
@@ -564,14 +592,14 @@ async function loadPlaces(){
  const rows=o.p,known=knownList(),KIND={n:'node',w:'way',r:'relation'};let i=0,n=0;
  const chunk=()=>{const end=Math.min(i+1500,rows.length);
   for(;i<end;i++){const r=rows[i];if(!Array.isArray(r)||!/^[nwr]\d+$/.test(r[0])||!C[r[3]]||!r[1])continue;
-   const id='osm_'+r[0],lat=+r[4],lon=+r[5],ll=[lat,lon],d=String(r[6]||''),hn=r[2]?String(r[2]):'',wp=/^en:(.+)/.exec(r[7]||''),web=r[8]?'https://'+String(r[8]).replace(/^https?:\/\//,''):'';
+   const id='osm_'+r[0],lat=+r[4],lon=+r[5],ll=[lat,lon],d=String(r[6]||''),hn=r[2]?String(r[2]):'',wp=/^en:(.+)/.exec(r[7]||''),web=r[8]?'https://'+String(r[8]).replace(/^https?:\/\//,''):'',wd=/^Q\d+$/.test(r[9])?r[9]:'',ph=/^(File:|https:\/\/upload\.wikimedia\.org\/)/.test(r[10]||'')?r[10]:'';
    if(!isFinite(lat)||!isFinite(lon))continue;n++;
    const e=P[id];if(e){/* already here from "Find places here" or a saved plan: just fill in what it lacks */
-    if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
+    if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(wd&&!e.wd)e.wd=wd;if(ph&&!e.ph)e.ph=ph;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
    const nm=String(r[1]),a=nrm(nm),tk=toks(nm);
    if(known.some(x=>Math.abs(x.ll[0]-lat)<.012&&Math.abs(x.ll[1]-lon)<.012&&sameAs(x,a,tk,ll))){n--;continue}
    const p={n:nm,cat:r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
-   if(hn)p.hn=hn;if(web)p.web=web;if(wp)p.w=wp[1].replace(/ /g,'_');
+   if(hn)p.hn=hn;if(web)p.web=web;if(wd)p.wd=wd;if(ph)p.ph=ph;if(wp)p.w=wp[1].replace(/ /g,'_');
    regOsm(id,p);if(lang==='he'&&hn)p.n=hn}
   if(i<rows.length)idle(chunk);else{PF={n,at:o.at,attr:o.attr};osmChanged()}};
  idle(chunk)}

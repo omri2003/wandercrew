@@ -94,6 +94,8 @@ details.more summary svg{transition:transform .34s var(--ease)}
 .clu span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);color:var(--ink);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
 .clu:hover{transform:scale(1.08)}
 .clu.drop{animation:drop .45s var(--ease) both}
+.leaflet-container a.leaflet-popup-close-button{z-index:3;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);font:16px/24px system-ui;text-align:center;box-shadow:0 1px 3px #0003}
+[dir=rtl] .leaflet-container a.leaflet-popup-close-button{right:auto;left:8px}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
 </head>
@@ -422,6 +424,13 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 .leaflet-popup-tip{background:var(--card)}
 .leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.45;min-width:230px}
 .leaflet-container a.leaflet-popup-close-button{color:var(--mute);top:6px;right:6px}
+.pph{display:block;position:relative;aspect-ratio:16/9;width:100%;margin:0 0 8px;border-radius:10px;overflow:hidden;background:var(--line,#8881)}
+.pph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pph .cr{position:absolute;bottom:0;left:0;right:0;font-size:10px;color:#fff;background:linear-gradient(transparent,#0008);padding:8px 6px 3px;text-align:start}
+.pph.sk{background:linear-gradient(90deg,#8882 25%,#8884 50%,#8882 75%) 0 0/200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.pph.sk{animation:none}}
+.leaflet-popup-content{width:280px!important;max-width:calc(100vw - 80px)}
 .pp .cat{font-size:12px;font-weight:600;color:var(--c)}
 .pp h3{font-size:17px;margin:2px 0 4px}
 .pp p{margin:6px 0}
@@ -452,7 +461,7 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 .vote{margin-top:12px;display:flex;align-items:center;gap:10px}.vote .btn{height:34px}.vote .btn[aria-pressed=true]{background:light-dark(#E8F2FF,#0A2A4A);color:var(--blue)}
 .likes{font-size:13px;color:var(--mute)}
 .leaflet-tooltip.sz{background:var(--card);color:var(--ink);border:0;border-radius:8px;box-shadow:var(--sh);font-size:12px;font-weight:500}
-@media(max-width:860px){.top{flex-wrap:wrap}.srch{flex:1 1 100%}.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:38vh;min-height:240px;order:-1;position:sticky;top:0;z-index:700}
+@media(max-width:860px){.mapwrap.pop{height:82vh}.top{flex-wrap:wrap}.srch{flex:1 1 100%}.app{grid-template-columns:1fr;height:auto;min-height:0}.mapwrap{height:38vh;min-height:240px;order:-1;position:sticky;top:0;z-index:700}
  .panel{overflow:visible;padding:14px 12px 0}
  .day,.labelrow,.stop{scroll-margin-top:calc(38vh + 12px);scroll-margin-bottom:84px}
  .tabs{order:99;position:sticky;top:auto;bottom:10px;margin:14px 0 10px;box-shadow:var(--sh3);z-index:20}.tabs button{height:44px;font-size:15px}
