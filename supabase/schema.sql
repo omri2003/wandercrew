@@ -5,7 +5,7 @@
 create table if not exists public.trip_votes (
   trip_id    text not null check (char_length(trip_id) between 12 and 64),
   member     text not null check (char_length(member) between 1 and 40),
-  kind       text not null check (kind in ('place', 'route', 'plan')),
+  kind       text not null check (kind in ('place', 'route', 'plan','price')),
   item       text not null check (char_length(item) <= 64),
   value      text check (char_length(value) <= 20000),
   updated_at timestamptz not null default now(),

@@ -122,6 +122,23 @@ def domain(u):
     return u.removeprefix("www.")[:60] or None
 
 
+def keep_old(rows, path):
+    """Some requests failed, so an old place missing from this run may still exist: keep it until a full run says otherwise."""
+    if not path.exists():
+        return rows
+    have = {r[0] for r in rows}
+    old = [r + [None] * (12 - len(r)) for r in json.loads(path.read_text())["p"] if r[0] not in have]
+    print(f"Kept {len(old)} places from the previous file because some requests failed")
+    return rows + old
+
+
+def facts_of(t):
+    """Practical facts: opening hours, whether there is a fee, the listed charge, a phone number."""
+    f = {"h": t.get("opening_hours"), "fee": t.get("fee") if t.get("fee") in ("yes", "no") else None,
+         "charge": t.get("charge"), "ph": t.get("phone") or t.get("contact:phone")}
+    return {k: v[:120] for k, v in f.items() if v} or None
+
+
 def photo_of(t):
     """A photo volunteers attached to the place: a Commons file name, or a direct image URL."""
     c = t.get("wikimedia_commons", "")
@@ -198,7 +215,7 @@ def run(trip):
             rows.append([oid, name, t.get("name:he"), cat, round(lat, 5), round(lon, 5), desc_of(t), wiki,
                          domain(t.get("website") or t.get("contact:website")),
                          t.get("wikidata") if re.match(r"^Q\d+$", t.get("wikidata", "")) else None,
-                         photo_of(t)])
+                         photo_of(t), facts_of(t)])
         return len(rows) - n0
 
     # One request per trip area for food, stays, spas and nightlife; the category comes from the tags.
@@ -218,11 +235,13 @@ def run(trip):
             print(f"{cat:7} {f[:60]:60} +{got}")
             time.sleep(5)
 
+    if skipped:
+        rows = keep_old(rows, trip / "places.json")
     rows = merge_parts(rows)
     if len(rows) < 200:  # something went wrong; keep the old file rather than publish a near-empty one
         raise SystemExit(f"Only {len(rows)} places came back; not writing.")
     rows.sort(key=lambda r: (r[3], r[1].lower()))
-    out = {"v": 1, "cols": ["id", "name", "name_he", "cat", "lat", "lon", "desc", "wikipedia", "web", "wikidata", "photo"], "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    out = {"v": 1, "cols": ["id", "name", "name_he", "cat", "lat", "lon", "desc", "wikipedia", "web", "wikidata", "photo", "facts"], "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "attr": "© OpenStreetMap contributors (ODbL)", "p": rows}
     (trip / "places.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     counts = {}
