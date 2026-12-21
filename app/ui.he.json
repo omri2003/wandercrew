@@ -370,5 +370,11 @@
 "Island moves use the middle of each fare range.": "מעברים בין איים מחושבים לפי אמצע טווח המחיר.",
 "Includes typical prices": "כולל מחירים טיפוסיים",
 "Local taxis": "מוניות מקומיות",
-"Local taxis: two shared pickup rides a day on Phangan and Tao, at typical fares.": "מוניות מקומיות: שתי נסיעות משותפות ביום בפנגן ובטאו, לפי מחיר טיפוסי."
+"Local taxis: two shared pickup rides a day on Phangan and Tao, at typical fares.": "מוניות מקומיות: שתי נסיעות משותפות ביום בפנגן ובטאו, לפי מחיר טיפוסי.",
+"Group nearby places": "קיבוץ מקומות קרובים",
+"Showing {a} of {b} places here. Zoom in for the rest.": "מוצגים {a} מתוך {b} מקומות כאן. התקרבו כדי לראות את השאר.",
+"Any": "הכול",
+"Hotel stars": "כוכבי מלון",
+"Cheap, middle or pricey for its type. Many levels come from typical prices.": "זול, בינוני או יקר ביחס לסוג המקום. חלק מהרמות מבוססות על מחיר טיפוסי.",
+"Hotel class, not guest reviews. Hotels that don’t list their stars are hidden.": "דירוג המלון, לא ביקורות אורחים. מלונות בלי דירוג ידוע מוסתרים."
 }
