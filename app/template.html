@@ -124,11 +124,12 @@ header nav a:hover{opacity:1;background:var(--card2)}
 header .lang{border:1px solid var(--line);background:var(--card);border-radius:980px;height:30px;padding:0 12px;font-size:13px;font-weight:500}
 header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{margin-inline-start:0}
 @media(max-width:1000px){header .sub{display:none}}
-.morebtn,.themebtn .tl,.osmattr .sh,#srchb,#exopt,#aboutbtn{display:none}
+.morebtn,.themebtn .tl,.osmattr .sh,#srchb,#aboutbtn,.hcost{display:none}
 .hmenu,.hmenu[hidden]{display:contents}
 </style>
 <header>
  <a class="brand" href="{{HOME}}">WanderCrew</a><h1>Thailand</h1><span class="sub">February 2027 · 8 friends · 7 days</span>
+ <a class="hcost" id="hcost" href="#costs"></a>
  <button class="morebtn" id="morebtn" type="button" aria-label="More" aria-expanded="false" aria-controls="hmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
  <div class="hmenu" id="hmenu" hidden>
  <nav aria-label="Sections"><a href="#costs">Costs</a><a href="#safety">Safety</a><a href="#food">Food</a><a href="#february">Season</a></nav><span class="livepill" id="livepill" hidden><i></i>Live</span><button class="lang" id="lang" type="button" lang="he">עברית</button><button class="themebtn" id="theme" type="button" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span class="tl"></span></button>
@@ -334,14 +335,14 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
     <div class="group sumcard" id="bld" hidden></div>
     <div class="group sumcard" id="summary"></div>
    </details>
-   <div class="labelrow"><div class="label">Day by day</div><span><button class="linkbtn" id="alld" type="button" hidden>Show whole week</button> <button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button> <button class="linkbtn" id="adddayhd" type="button" hidden>+ Add day</button></span></div>
+   <div class="labelrow"><div class="label">Day by day</div><span><button class="linkbtn" id="alld" type="button" hidden>Show whole week</button> <button class="linkbtn" id="adddayhd" type="button" hidden>+ Add day</button></span></div>
    <ol class="days" id="days"></ol>
    <button class="addbig" id="adddaybtn" type="button" hidden>+ Add a day</button>
    <p class="stay" id="stay"></p>
    <div id="ways1" hidden></div>
    <div class="label">Notes for the group</div>
    <textarea id="notes" class="notes" aria-label="Notes" placeholder="Notes for the group"></textarea>
-   <div class="btns" style="margin-bottom:20px"><button class="btn" id="copy" type="button">Copy itinerary</button></div>
+   <div class="btns planend"><button class="btn" id="copy" type="button">Copy itinerary</button><button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button></div>
   </div>
   <div id="tab-explore" role="tabpanel" hidden>
    <div class="exsrch"><label class="srch ex"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="exq" type="search" placeholder="Search places" aria-label="Search places"></label><button class="pill ico" id="exopt" type="button" aria-label="Options" aria-expanded="false" aria-controls="osmbar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg><i class="dot" hidden></i></button></div>
@@ -351,7 +352,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
     <p class="note" id="osmstat"></p>
     <div class="osmrow" id="osmrow" hidden><span class="note" id="osmpers"></span><button class="linkbtn" type="button" id="osmref">Refresh places</button><button class="linkbtn" type="button" id="osmclr">Clear</button></div>
    </div>
-   <div class="exsort" id="exsort"><label><span>Sort</span><select id="exsortby"><option value="rec">Recommended</option><option value="price">Price: low to high</option><option value="near">Nearest</option></select></label><label><span>Price</span><select id="exprice"><option value="">Any price</option><option value="free">Free</option><option value="1">฿</option><option value="2">฿฿</option><option value="3">฿฿฿</option></select></label></div>
+   <div class="exsort" id="exsort"><label><select id="exsortby" aria-label="Sort"><option value="rec">Recommended</option><option value="price">Price: low to high</option><option value="near">Nearest</option></select></label><label><select id="exprice" aria-label="Price"><option value="">Any price</option><option value="free">Free</option><option value="1">฿</option><option value="2">฿฿</option><option value="3">฿฿฿</option></select></label><label><select id="exstars" aria-label="Hotel stars"><option value="">Any stars</option><option value="3">3★+</option><option value="4">4★+</option><option value="5">5★</option></select></label></div>
    <div class="exchips" id="exchips"></div>
    <p class="note" id="exhint"></p>
    <div class="grid" id="grid"></div>
@@ -488,7 +489,7 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
  .tabs{order:99;position:sticky;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));margin:16px 0 10px;box-shadow:var(--sh3);z-index:20}.tabs button{height:44px;font-size:15px}
  .coststrip{order:98;position:static;margin:14px 0 0;padding:10px 14px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--hl),var(--sh1)}
  .sheet{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:72vh;transform-origin:bottom center}
- .toast{bottom:calc(72px + env(safe-area-inset-bottom))}}
+ .toast{bottom:calc(72px + env(safe-area-inset-bottom))}body:has(#full:not([hidden])) .toast{bottom:auto;top:10px}}
 @media(pointer:coarse){.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}.pin.extra::before{content:"";position:absolute;inset:-12px}}
 </style>
  <section class="mapwrap" aria-label="Map">
@@ -503,7 +504,6 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
   <div class="osmattr" id="osmattr" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><span class="full">© OpenStreetMap contributors</span><span class="sh" dir="ltr">© OSM</span></a></div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-label="Map filters"></div>
   <div class="dayadd" id="dayadd" hidden role="dialog" aria-label="Add to a day"></div>
-  <div class="toast" id="toast" hidden role="status"></div>
  </section>
 </div>
 
@@ -546,6 +546,7 @@ tr:last-child td{border-bottom:0}
 .rates input{width:4.6em;border:0;border-radius:6px;background:var(--card2);padding:3px 6px;font-size:14px}
 @media(max-width:860px){.calc{grid-template-columns:1fr}.total{position:static;order:-1}}
 </style>
+<div class="toast" id="toast" hidden role="status"></div>
 <div class="fscrim" id="fscrim" hidden></div>
 <div class="fsheet" id="full" hidden role="dialog" aria-modal="true" aria-labelledby="fname"></div>
 <main>
@@ -596,6 +597,7 @@ tr:last-child td{border-bottom:0}
    <div class="cur" id="cur" role="group" aria-label="Currency"></div>
    <div class="big" id="t_pp">–</div>
    <div class="per" id="t_grp">–</div>
+   <button class="linkbtn" id="toways" type="button" hidden>Spend less, same trip</button>
    <div class="bk" id="t_bk"></div>
    <div class="dl" id="t_days"></div>
    <p class="rates">Mid-Dec 2026 rates: $1 = <input id="r_thb" type="number" step=".01" value="34.0" aria-label="Baht per dollar"> THB, <input id="r_ils" type="number" step=".01" value="3.32" aria-label="Shekels per dollar"> ILS. Banks add 3–5%.</p>
@@ -651,7 +653,9 @@ tr:last-child td{border-bottom:0}
 @keyframes opt{from{opacity:0;transform:translateY(-6px)}}
 header{position:relative;z-index:900;height:56px;gap:8px;padding:0 16px;-webkit-backdrop-filter:none;backdrop-filter:none}
 header h1{font-size:18px}header .sub{display:none}
-.morebtn{display:grid;place-items:center;position:relative;width:44px;height:44px;margin-inline:auto -10px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink)}
+.hcost{display:inline-flex;align-items:center;margin-inline-start:auto;min-height:44px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none;white-space:nowrap;unicode-bidi:plaintext}
+.hcost::after{content:"›";margin-inline-start:4px;color:var(--mute)}[dir=rtl] .hcost::after{content:"‹"}
+.morebtn{display:grid;place-items:center;position:relative;width:44px;height:44px;margin-inline:-6px -10px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink)}
 .morebtn svg{width:22px;height:22px;fill:currentColor}.morebtn:active{background:var(--card2)}
 header:has(#livepill:not([hidden])) .morebtn::after{content:"";position:absolute;top:9px;inset-inline-end:9px;width:9px;height:9px;border-radius:50%;background:#30D158;border:2px solid var(--bg)}
 .hmenu{display:flex;flex-direction:column;position:absolute;z-index:950;top:calc(100% - 6px);inset-inline-end:12px;width:min(264px,calc(100vw - 24px));padding:6px;background:var(--card);border-radius:16px;box-shadow:var(--hl),var(--sh3);transform-origin:top right}
@@ -703,10 +707,9 @@ header .brand,.cs-pp{display:flex;align-items:center;min-height:44px}.cs-pp{flex
 #aboutbtn[aria-expanded=true]::after{transform:rotate(225deg);margin-top:3px}
 .stylepick:not(.about) #summary{display:none}.stylepick.about #summary{animation:opt .25s var(--ease)}
 /* Explore: search + options, one scrolling chip row, then cards */
-.exsrch{display:flex;gap:8px;align-items:center;margin-bottom:12px}.exsrch .srch.ex{flex:1;margin:0}.srch.ex input{height:48px;border-radius:14px}
-#exopt{display:inline-flex;position:relative;flex:none;width:48px;height:48px;padding:0;justify-content:center;border-radius:14px;background:var(--card);box-shadow:var(--hl),var(--sh1)}
-#exopt[hidden]{display:none}#exopt .dot{position:absolute;top:9px;inset-inline-end:9px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}#exopt .dot[hidden]{display:none}
-#osmbar:not(.open){display:none}#osmbar.open:not([hidden]){display:block;background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--hl),var(--sh1);animation:opt .25s var(--ease)}
+.exsrch{margin-bottom:12px}.srch.ex input{height:48px;border-radius:14px}
+.exsrch #exopt{width:48px;height:48px;border-radius:14px}.exsrch #exopt[hidden]{display:none}#exopt .dot{top:9px;inset-inline-end:9px}
+#osmbar.open:not([hidden]){display:block;background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--hl),var(--sh1);animation:opt .25s var(--ease)}
 #osmbar .sw{background:var(--card2)}
 #exhint:has(.tip){display:none}
 #exchips,.stylepick .styles{--e:right;-webkit-mask-image:linear-gradient(to var(--e),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to var(--e),#000 calc(100% - 28px),transparent)}
@@ -720,12 +723,29 @@ header .brand,.cs-pp{display:flex;align-items:center;min-height:44px}.cs-pp{flex
 </style>
 <style>
 /* ---- prices, full info sheet, ways to save ---- */
+.stop .cpr{display:block;font-size:13px}
+.fprice .amt.long{font-size:20px;line-height:1.3}
+.ftip{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.ftip h4{margin:0 0 2px;font-size:13px;font-weight:600;color:light-dark(#1E7A34,#30D158)}
+.fprice .flink{border:0;border-top:1px solid var(--line);margin-top:8px}.fprice .flink~.flink{margin-top:0}
+.fsheet .ffoot{flex:none;margin:0;padding:8px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.fsheet .ffoot .dg{grid-template-columns:repeat(7,1fr);gap:4px}
+.sinfo .go{width:100%;text-align:start}
+.ffoot .fhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.ffoot .fhd b{display:block;margin:0;font-size:13px}
+.ppadd .dg button.in,.dayadd .dg button.in{background:color-mix(in srgb,var(--dc) 22%,var(--card2));box-shadow:inset 0 0 0 1.5px var(--dc)}
+.planend{align-items:center;justify-content:space-between;margin-bottom:20px}
+#toways{margin:-12px 0 14px}
+.exsrch{display:flex;gap:8px;align-items:center;margin-bottom:10px}.exsrch .srch.ex{flex:1;margin:0}
+#exopt{display:inline-flex;position:relative;flex:none;width:40px;height:40px;padding:0;justify-content:center;background:var(--card);box-shadow:var(--hl),var(--sh1)}
+#exopt .dot{position:absolute;top:7px;inset-inline-end:7px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}#exopt .dot[hidden]{display:none}
+#osmbar:not(.open){display:none}
+@media(min-width:861px){.exsrch:has(~#osmbar[hidden]) #exopt{display:none}}
+#findb:disabled:not(.busy){display:none}
 .en{unicode-bidi:isolate}p.en,b.en{display:block}[dir=rtl] p.en,[dir=rtl] b.en{text-align:right}
 .cpr,.pprice{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.35}.cpr small,.pprice small{font-size:12px;color:var(--mute)}
 .pprice{all:unset;display:block;cursor:pointer;font-size:15px;padding:4px 0 0;text-decoration:underline dotted var(--mute);text-underline-offset:4px}.pprice:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent)}
 .cname{all:unset;cursor:pointer;display:block;width:100%;unicode-bidi:plaintext}.cname:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent)}
 .pbtns{display:flex;gap:6px}.pbtns .btn,.pp .pbtns .btn{flex:1;width:auto;margin-top:4px}
-.exsort{display:flex;gap:8px;margin:0 0 10px}.exsort label{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);background:var(--card);border-radius:10px;padding:0 4px 0 10px;box-shadow:var(--sh1)}[dir=rtl] .exsort label{padding:0 10px 0 4px}
+.exsort{display:flex;gap:8px;margin:0 0 10px}.exsort label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);background:var(--card);border-radius:10px;padding:0 4px;box-shadow:var(--sh1)}
 .exsort select{flex:1;height:36px;border:0;background:none;font-size:14px;color:var(--ink)}
 .fscrim{display:none}
 .fsheet{position:fixed;z-index:1250;top:52px;bottom:0;inset-inline-start:0;width:clamp(380px,32vw,460px);display:flex;flex-direction:column;background:var(--card);box-shadow:var(--sh3);border-inline-end:1px solid var(--line)}.fsheet[hidden]{display:none}
@@ -758,10 +778,10 @@ header .brand,.cs-pp{display:flex;align-items:center;min-height:44px}.cs-pp{flex
 .fscrim{display:block;position:fixed;inset:0;z-index:1240;background:#0006}.fscrim[hidden]{display:none}
 .fsheet{top:auto;width:auto;left:0;right:0;inset-inline-start:0;max-height:90vh;height:90dvh;border-radius:18px 18px 0 0;border:0}
 .fbar{position:relative;padding:4px 8px}.fbar .grab{display:block;position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}.fx{width:44px;height:44px}
-.fbody{padding:0 16px calc(24px + env(safe-area-inset-bottom))}.frow{grid-template-columns:88px minmax(0,1fr)}.near button{min-height:44px}
+.fbody{padding:0 16px calc(24px + env(safe-area-inset-bottom))}.fsheet .ffoot{padding-inline:12px}.frow{grid-template-columns:88px minmax(0,1fr)}.near button{min-height:44px}
 .pprice,.cname{min-height:44px;padding-block:11px;box-sizing:border-box}
 .ways summary{min-height:52px}
-.exsort{display:none;flex-direction:column}.exsort.open{display:flex;animation:opt .25s var(--ease)}.exsort label{min-height:48px}.exsort label span{min-width:44px}.exsort select{height:44px;font-size:16px}
+.exsort{display:none;flex-wrap:wrap}.exsort.open{display:flex;animation:opt .25s var(--ease)}.exsort label:first-child{flex-basis:100%}.exsort label{min-height:48px}.exsort select{height:44px;font-size:16px}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
