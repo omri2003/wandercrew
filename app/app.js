@@ -564,20 +564,21 @@ function sum(){
  nights=nightHotels(nts).map(id=>{const pr=id&&priceOf(id,prow);if(!pr||pr.lo==null||pr.note)return{x:v('#c_rms')*v('#c_room')/ppl};
   return{x:toUSD(pr.unit==='room'?mid(pr)*v('#c_rms')/ppl:perHead(pr,ppr,ppl),pr.cur),typ:pr.src==='typical'?1:0}}),food=(kos*v('#c_kfd')+(ppl-kos)*v('#c_ofd'))/ppl;let trk=0;
  // per person: together stops, a night's share of the room (the last day has no night) and food; split tracks are priced apart
- dcs=p.days.map((d,i)=>{const o={a:0,x:0,s:i<Math.min(nts,D-1)?nights[i].x:0,f:food,unk:false,typ:i<Math.min(nts,D-1)&&nights[i].typ?nights[i].x:0};d.items.forEach(it=>{const r=rows[it.id];if(!r||!r.on)return;if(it.tr){o.x+=r.pr;trk+=r.pr*r.n/ppl;if(r.typ)o.typ+=r.pr*r.n/ppl}else o.a+=r.pr*r.n/ppl;if(r.typ)o.typ+=r.pr*r.n/ppl;if(r.unk)o.unk=true});return o});
-  const legs=fareLegs(),typSum=(dcs.reduce((a,o)=>a+o.typ,0)+nights.slice(Math.max(0,D-1)).reduce((a,o)=>a+(o.typ?o.x:0),0))*(1+v('#c_buf')/100),approx=typSum>0||legs.length?'≈ ':'';
+ dcs=p.days.map((d,i)=>{const o={a:0,x:0,s:i<Math.min(nts,D-1)?nights[i].x:0,f:food,unk:false,typ:i<Math.min(nts,D-1)&&nights[i].typ?nights[i].x:0};d.items.forEach(it=>{const r=rows[it.id];if(!r||!r.on)return;if(it.tr){o.x+=r.pr;trk+=r.pr*r.n/ppl}else o.a+=r.pr*r.n/ppl;if(r.typ)o.typ+=r.pr*r.n/ppl;if(r.unk)o.unk=true});return o});
+  const rd=localRides(D),vdE=$('#c_vd'),vd=vdE.value===vdE.defaultValue?Math.min(v('#c_vd'),D-rd.n):v('#c_vd');
+ const legs=fareLegs(),typSum=(dcs.reduce((a,o)=>a+o.typ,0)+nights.slice(Math.max(0,D-1)).reduce((a,o)=>a+(o.typ?o.x:0),0))*(1+v('#c_buf')/100),approx=typSum>0||legs.length?'≈ ':'';
  const sd=dcs.reduce((a,o)=>a+o.a+o.s+o.f,0),pp=x=>x*ppl,
   parts=[['Stay',pp(dcs.reduce((a,o)=>a+o.s,0))+pp(nights.slice(Math.max(0,D-1)).reduce((a,o)=>a+o.x,0))],
   ['Food',pp(food)*D+kos*v('#c_sh')],
   ['Activities',pp(dcs.reduce((a,o)=>a+o.a,0)+trk)],
-  ['Vans & transfers',vans*(v('#c_van')*v('#c_vd')+v('#c_xfer')*2)],
+  ['Vans & transfers',vans*(v('#c_van')*vd+v('#c_xfer')*2)],...(rd.n?[['Local taxis',pp(rd.x)]]:[]),
   ...(legs.length?[...legs.map(l=>[`${ltr(esc(ZN[l.a]+' → '+ZN[l.b]))} <small>${en(l.f.mode)}</small>`,pp(toUSD(mid(l.f),PR.cur)),1]),['Park & marine fees',v('#c_park')*ppl]]:[['Boats & park fees',(v('#c_fer')+v('#c_park'))*ppl]]),
   ['Nights out',v('#c_pn')*Math.min(v('#c_pp'),ppl)*v('#c_pnp')],
   ['Insurance, SIM, tips',(v('#c_ins')+v('#c_sim')+(v('#c_tip')+v('#c_ldr'))*D)*ppl]];
  const sub=parts.reduce((a,x)=>a+x[1],0),buf=sub*v('#c_buf')/100;parts.push(['Buffer',buf]);
  const tot=sub+buf,max=Math.max(...parts.map(x=>x[1]),1),f=fmt;
  $('#t_pp').textContent=approx+f(tot/ppl);$('#s_pp').textContent=approx+f(tot/ppl);if(document.activeElement!==$('#s_ppl'))$('#s_ppl').value=ppl;$('#t_grp').textContent=T('per person · {t} for {n} people',{t:f(tot),n:ppl});$('#hpp').textContent=Math.round(tot/ppl).toLocaleString();
- $('#t_bk').innerHTML=parts.map(([k,x,html])=>`<div${html?' class="fare"':''}><span>${html?k:T(k)}</span><i style="--w:${x/max*100}%"></i><span>${f(x/ppl)}</span></div>`).join('')+`<p class="note">${T(vans>1?'Per person. {v} vans for {n} people.':'Per person. {v} van for {n} people.',{v:vans,n:ppl})}</p>`+(typSum>0?`<p class="note est">${T('Estimate: {x} of this comes from typical prices, not these places’ own.',{x:fmt(typSum)})}</p>`:'')+(legs.length?`<p class="note">${T('Island moves use the middle of each fare range.')}</p>`:'');
+ $('#t_bk').innerHTML=parts.map(([k,x,html])=>`<div${html?' class="fare"':''}><span>${html?k:T(k)}</span><i style="--w:${x/max*100}%"></i><span>${f(x/ppl)}</span></div>`).join('')+`<p class="note">${T(vans>1?'Per person. {v} vans for {n} people.':'Per person. {v} van for {n} people.',{v:vans,n:ppl})}</p>`+(typSum>0?`<p class="note est">${T('Estimate: {x} of this comes from typical prices, not these places’ own.',{x:fmt(typSum)})}</p>`:'')+(rd.n?`<p class="note">${T('Local taxis: two shared pickup rides a day on Phangan and Tao, at typical fares.')}</p>`:'')+(legs.length?`<p class="note">${T('Island moves use the middle of each fare range.')}</p>`:'');
  waysSave();
  const rt=route();
  $('#t_days').innerHTML=`<h4>${T('Per day')}</h4>`+dcs.map((o,i)=>`<div><span>${esc(rt.days[i].t)}</span><span>${f(o.a+o.s+o.f)}</span></div>`).join('')+`<div class="rest"><span>${T('Everything else')}</span><span>${f(tot/ppl-sd)}</span></div><div class="sumrow"><span>${T('Week total')}</span><span>${f(tot/ppl)}</span></div><p class="note">${T('Week total = the days above plus split-track extras, vans, boats, nights out, insurance and the buffer.')}</p>`;
@@ -759,7 +760,7 @@ const money=(x,c)=>fmt(toUSD(x,c));
 const rng=pr=>pr.unit==='free'||!pr.hi?T('Free'):ltr(pr.lo===pr.hi?money(pr.lo,pr.cur):`${money(pr.lo,pr.cur)}–${money(pr.hi,pr.cur)}`);
 const unitTxt=pr=>pr.unit==='free'||!pr.hi?'':T(pr.unit==='room'?'per room, per night':pr.unit==='group'?'per group':'per person');
 const monthTxt=s=>{const d=new Date(String(s).slice(0,7)+'-15');return isNaN(d)?'':d.toLocaleDateString(lang==='he'?'he-IL':'en-GB',{month:'short',year:'numeric'})};
-const srcTxt=pr=>(pr.src==='group'?T('set by {m}',{m:esc(pr.by)}):pr.src==='tag'?T('from OpenStreetMap'):pr.src==='typical'?T('typical'):pr.at&&monthTxt(pr.at)?T('checked {d}',{d:monthTxt(pr.at)}):T('our estimate'))+(pr.conf==='low'?' · '+T('rough estimate'):'');
+const srcTxt=pr=>(pr.src==='group'?T('set by {m}',{m:esc(pr.by)}):pr.src==='tag'?T('from OpenStreetMap'):pr.src==='typical'?T('typical'):pr.conf==='low'?T('rough estimate'):pr.at&&monthTxt(pr.at)?T('checked {d}',{d:monthTxt(pr.at)}):T('our estimate'))+(pr.conf==='low'&&pr.src!=='curated'?' · '+T('rough estimate'):'');
 const noteTxt=s=>esc(String(s).replace(/ \((est|הערכה)\.?\)/,''));
 /* the amount as shown: the trip list's own price note keeps its range ("$65–90 pp") */
 const amtTxt=pr=>pr.note?`<bdi>${noteTxt(pr.note)}</bdi>`:pr.lo==null?'':rng(pr);
@@ -785,6 +786,9 @@ const xTags=o=>{if(!o||typeof o!=='object')return;const x={};for(const k of['h',
 const tripDate=i=>{const s=$('#c_start').value;if(!/^\d{4}-\d\d-\d\d$/.test(s))return null;const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d};
 const dayDate=i=>{const d=tripDate(i);return d?d.toLocaleDateString(lang==='he'?'he-IL':'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}):''};
 // the hotel for each night: the one in that day's plan, else the previous night's
+/* Phangan and Tao run on shared pickup taxis, not private vans: days based there get two rides per person instead of a van day */
+const RIDE={phangan:'pgn-songthaew',tao:'tao-songthaew'};
+function localRides(D){let n=0,x=0;nightHotels(D).forEach(h=>{const f=h&&PR.fares.find(q=>q.id===RIDE[P[h].z]);if(f){n++;x+=2*toUSD(mid(f),PR.cur)}});return{n,x}}
 function nightHotels(nts){let cur=null;const days=plan().days;return Array.from({length:nts},(_,i)=>{const h=days[i]?.items.filter(x=>!x.tr&&P[x.id].cat==='hotel').pop();if(h)cur=h.id;return cur})}
 const ZRE=[['phangan',/phangan|thong ?sala|haad rin/i],['tao',/\btao\b|mae haad/i],['samui',/samui|\bUSM\b|bangrak/i],['phiphi',/phi ?phi/i],['krabi',/krabi|ao nang|\bKBV\b/i],['phuket',/phuket|\bHKT\b/i],['cm',/chiang ?mai|\bCNX\b/i],['bkk',/bangkok|\bBKK\b|\bDMK\b|suvarnabhumi/i]];
 const zoneOfName=s=>ZRE.find(x=>x[1].test(s))?.[0]||'';
@@ -836,7 +840,7 @@ function fullHTML(id){const p=P[id],c=C[p.cat],i=info(id),t=typ(id),x=p.x||{},pr
  let price='';if(pr&&amtTxt(pr)){const split=!pr.note&&pr.lo!=null&&pr.hi>0&&pr.unit==='group'?T('about {x} per person for {n}',{x:money(mid(pr)/ppl,pr.cur),n:ppl}):!pr.note&&pr.lo!=null&&pr.hi>0&&pr.unit==='room'?T('about {x} per person at {n} to a room',{x:money(mid(pr)/(v('#c_ppr')||2),pr.cur),n:v('#c_ppr')||2}):'';
   price=`<div class="amt">${amtTxt(pr)}</div><div class="sub">${[pr.note?'':unitTxt(pr),srcTxt(pr)].filter(Boolean).join(' · ')}${!pr.note&&pr.cur==='THB'&&st.cur!=='THB'&&pr.hi>0?' · '+ltr([...new Set([pr.lo,pr.hi])].map(x=>'฿'+x.toLocaleString()).join('–')):''}</div>${split?`<div class="sub">${split}</div>`:''}${pr.src==='typical'?`<div class="sub">${T('A usual range for this kind of place, not this place’s own price.')}</div>`:''}`}
  const mins=i.stay??(HRS[id]?HRS[id]*60:t?.stay),time=hotel?'':mins>0?ltr(fmtD(Math.round(mins)))+(i.stay==null&&!HRS[id]?' '+tagT:''):'';
- const size=[i.min&&i.max?T('{a}–{b} people',{a:+i.min,b:+i.max}):i.min?T('at least {a} people',{a:+i.min}):i.max?T('up to {b} people',{b:+i.max}):'',hotel?T('{r} rooms for {n} people',{r:v('#c_rms')||1,n:ppl}):'',t?.group?en(t.group)+' '+tagT:''].filter(Boolean).join('<br>');
+ const size=[i.min&&i.max?T('{a}–{b} people',{a:+i.min,b:+i.max}):i.min?T('at least {a} people',{a:+i.min}):i.max?T('up to {b} people',{b:+i.max}):'',hotel?T('{r} rooms for {n} people',{r:v('#c_rms')||1,n:ppl}):'',t?.group&&!i.min&&!i.max&&!hotel?en(t.group)+' '+tagT:''].filter(Boolean).join('<br>');
  const o=fromStop(id);let way='';if(o&&P[o]){const l=leg(o,id);way=`<span aria-hidden="true">${LEGI[l.mode]}</span> ${T('about {t}',{t:fmtD(l.min)})} · ${kmTxt(l.km)} ${T('from {p}',{p:nmh(P[o].n)})}<div class="sub">${T('Estimate from straight-line distance.')}${l.mode==='car'||l.mode==='walk'?` <a href="${gmaps(o,id,l.mode)}" target="_blank" rel="noopener">${T('Directions')}</a>`:''}</div>`}
  const near=nearby(id).map(([km,k])=>`<li><button type="button" data-info="${k}" style="--c:${C[P[k].cat].c}"><i></i><span>${nmh(P[k].n)}</span><small>${kmTxt(km)}</small></button></li>`).join('');
  const a=(u,l)=>`<a class="flink" href="${u}" target="_blank" rel="noopener">${l}</a>`,tel=String(x.ph||'').split(';')[0].replace(/[^\d+]/g,'');

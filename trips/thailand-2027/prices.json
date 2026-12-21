@@ -1807,7 +1807,6 @@
    "stay": 30,
    "best": "Morning or late afternoon.",
    "know": "Cover shoulders and knees; hours are not published.",
-   "save": "Free.",
    "book": null,
    "checked": "2026-12",
    "conf": "med",
@@ -2405,8 +2404,6 @@
    "unit": "pp",
    "stay": 90,
    "best": "18:00 show fits before a fight night.",
-   "know": "Cabaret in Patong.",
-   "save": "Book online.",
    "book": null,
    "checked": "2026-12",
    "conf": "low",
@@ -2529,7 +2526,6 @@
    "stay": 180,
    "best": "05:30 pickup, about 45 min flight.",
    "know": "Private basket for 2 is ฿30,000.",
-   "save": "Shared basket.",
    "book": "https://www.balloonadventurethailand.com/flight-program/cnx-horizon.php",
    "checked": "2026-12",
    "conf": "high",
@@ -2732,7 +2728,7 @@
     "https://aspirevillas.com/villas/aspire-2/",
     "https://kohphangan.com/koh-phangan-prices/"
    ],
-   "kind": "same"
+   "kind": "swap"
   },
   {
    "id": "direct-villa",
@@ -2763,7 +2759,7 @@
     "https://www.fullmoonpartythailand.com/dates",
     "https://kohphangan.com/where-to-stay-full-moon-party/"
    ],
-   "kind": "same"
+   "kind": "swap"
   },
   {
    "id": "halfmoon-pass",
