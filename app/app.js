@@ -210,8 +210,29 @@ function wzStep(){const z=map.getZoom(),dz=wz.to-z;
  if(Math.abs(dz)<.004){map.setZoomAround(wz.pt,wz.to,{animate:false});wz.raf=0;wz.to=null;return}
  map.setZoomAround(wz.pt,z+dz*.28,{animate:false});wz.raf=requestAnimationFrame(wzStep)}
 L.geoJSON(GEO,{style:f=>({className:f.properties.n==='Thailand'?'th':'nb',weight:1,fillOpacity:1}),interactive:false}).addTo(map);
+map.createPane('names').style.zIndex=650;map.getPane('names').style.pointerEvents='none';
 const lbl=L.layerGroup().addTo(map);
-function labels(){lbl.clearLayers();[['Andaman Sea',[8.6,97.2],'sealbl'],['Gulf of Thailand',[10.6,100.6],'sealbl'],['Myanmar',[17.2,97.4],'ctlbl'],['Laos',[19.6,102.3],'ctlbl'],['Cambodia',[12.9,104.4],'ctlbl'],['Malaysia',[5.6,101.8],'ctlbl'],['Bangkok',[13.75,100.5],'ctlbl']].forEach(([t,ll,c])=>L.marker(ll,{icon:L.divIcon({className:c,html:esc(T(t)),iconSize:null}),interactive:false}).addTo(lbl))}
+/* place names: [English, Hebrew, lat, lon, tier, kind]. Tier 1 shows at country zoom, 2 from z7.5, 3 from z9.5. */
+const PLACES=[
+['Bangkok','בנגקוק',13.756,100.502,1,'c'],['Chiang Mai',"צ'יאנג מאי",18.788,98.985,1,'c'],['Phuket','פוקט',7.884,98.391,1,'c'],['Ko Samui','קו סמוי',9.51,100.0,1,'i'],
+['Krabi','קראבי',8.086,98.906,1,'c'],['Pattaya','פטאיה',12.927,100.877,1,'c'],['Hat Yai','האט יאי',7.009,100.475,1,'c'],
+['Chiang Rai',"צ'יאנג ראי",19.910,99.840,2,'c'],['Pai','פאי',19.358,98.441,2,'c'],['Sukhothai','סוקוטאי',17.007,99.823,2,'c'],['Ayutthaya','איוטאיה',14.353,100.569,2,'c'],
+['Kanchanaburi',"קנצ'נבורי",14.004,99.548,2,'c'],['Hua Hin','הואה הין',12.568,99.958,2,'c'],['Surat Thani','סוראט תאני',9.139,99.333,2,'c'],['Ko Phangan','קו פנגן',9.75,100.03,2,'i'],
+['Ko Tao','קו טאו',10.09,99.84,2,'i'],['Khao Lak','קאו לאק',8.637,98.250,2,'c'],['Khao Sok','קאו סוק',8.91,98.53,2,'p'],['Phi Phi Islands','איי פי פי',7.74,98.77,2,'i'],
+['Ko Lanta','קו לנטה',7.62,99.05,2,'i'],['Similan Islands','איי סימילן',8.65,97.64,2,'i'],['Ko Chang',"קו צ'אנג",12.05,102.33,2,'i'],['Trang','טראנג',7.556,99.611,2,'c'],
+['Ko Lipe','קו ליפה',6.49,99.30,2,'i'],['Chumphon',"צ'ומפון",10.493,99.180,2,'c'],['Udon Thani','אודון תאני',17.414,102.787,2,'c'],['Khon Kaen','קון קאן',16.441,102.836,2,'c'],
+['Nakhon Ratchasima',"נקון ראצ'סימה",14.979,102.098,2,'c'],
+['Patong','פטונג',7.896,98.296,3,'c'],['Kata','קטה',7.820,98.298,3,'c'],['Karon','קרון',7.847,98.295,3,'c'],['Rawai','ראוואי',7.780,98.325,3,'c'],['Kamala','קמאלה',7.950,98.282,3,'c'],
+['Ao Nang','או נאנג',8.032,98.822,3,'c'],['Railay','ריילי',8.011,98.837,3,'c'],['Phang Nga Bay','מפרץ פאנג נגה',8.27,98.50,3,'s'],['Ko Yao Noi','קו יאו נוי',8.13,98.61,3,'i'],
+['Chaweng',"צ'אוונג",9.530,100.060,3,'c'],['Lamai','למאי',9.470,100.050,3,'c'],['Bophut','בופוט',9.560,100.030,3,'c'],['Haad Rin','האד רין',9.675,100.063,3,'c'],
+['Thong Sala','תונג סאלה',9.710,99.990,3,'c'],['Sairee','סאירי',10.100,99.825,3,'c'],['Ang Thong','אנג תונג',9.62,99.68,3,'i'],['Ko Samet','קו סמט',12.56,101.45,3,'i'],
+['Doi Inthanon','דוי אינתנון',18.588,98.487,3,'p']];
+function labels(){lbl.clearLayers();[['Andaman Sea',[8.6,97.2],'sealbl'],['Gulf of Thailand',[10.6,100.6],'sealbl'],['Myanmar',[17.2,97.4],'ctlbl'],['Laos',[19.6,102.3],'ctlbl'],['Cambodia',[12.9,104.4],'ctlbl'],['Malaysia',[5.6,101.8],'ctlbl']].forEach(([t,ll,c])=>L.marker(ll,{icon:L.divIcon({className:c,html:esc(T(t)),iconSize:null}),interactive:false}).addTo(lbl));
+ for(const[en,he,la,lo,t,k]of PLACES)L.marker([la,lo],{icon:L.divIcon({className:`plbl t${t} k${k}`,html:esc(lang==='he'?he:en),iconSize:null}),interactive:false,keyboard:false,pane:'names'}).addTo(lbl);
+ zoomTier()}
+/* which name tiers show at this zoom: a class on the map, so zooming never rebuilds the labels */
+function zoomTier(){const z=map.getZoom(),c=map.getContainer().classList;c.toggle('zt2',z>=7.5);c.toggle('zt3',z>=9.5)}
+map.on('zoomend',zoomTier);
 const lay=L.layerGroup().addTo(map),line=L.layerGroup().addTo(map),safe=L.layerGroup();
 const LV=['','Calm','Normal care','Extra care','Avoid'],LC=['','#30B158','#FF9F0A','#FF6B2C','#FF3B30'],lv=i=>T(LV[i]);
 function safety(){safe.clearLayers();for(const[k,s]of Object.entries(S))L.circle(s.ll,{radius:k==='south'?90000:30000,color:LC[s.lv],weight:1.5,fillColor:LC[s.lv],fillOpacity:.14}).bindTooltip(`${esc(s.n)}: ${lv(s.lv)}`,{className:'sz',direction:'top'}).bindPopup(`<div class="pp" dir="auto"><div class="cat l${s.lv}">${lv(s.lv)}</div><h3>${esc(s.n)}</h3><p>${esc(s.r)}</p></div>`).addTo(safe)}
@@ -379,7 +400,7 @@ function panel(){
  <div class="vote"><button class="btn alt" type="button" data-vote aria-pressed="${voted}">${voted?'✓ '+T('Your vote'):T('Vote for this style')}</button><span class="likes">${rv[info.id]?.length?esc(rv[info.id].join(', ')):''}</span></div>`:'');
  $('#days').innerHTML=p.days.map((d,i)=>dayHTML(r,d,i)).join('');paintDays();
  $('#stay').innerHTML=r.stay.length?`<b>${T('Where to stay:')}</b> ${r.stay.map(id=>esc(P[id].n)).join('; ')}.`:'';
- $('#adddaybtn').hidden=!(st.r==='mine'&&p.days.length<MAXD);
+ $('#adddaybtn').hidden=$('#adddayhd').hidden=!(st.r==='mine'&&p.days.length<MAXD);
  const rp=$('#resetplan'),mine=st.r==='mine';rp.hidden=mine?!p.days.some(d=>d.items.length):!edited(st.r);rp.textContent=mine?T('Clear week'):T('Undo my edits');
  $('#alld').hidden=!st.d;
  if(document.activeElement!==$('#notes'))$('#notes').value=notes;
@@ -397,7 +418,7 @@ function dayHTML(r,d,i){const n=i+1,on=st.d===n,mine=st.r==='mine',main=d.items.
  ${main.length||trk.length?`<ol class="tl" data-tl="${i}">${rows}</ol>`:''}
  ${trk.length?`<div class="trklbl">${T('Optional / split tracks')}</div><ol class="tl" data-tl="${i}" data-trk="1">${trk.map(x=>stopHTML(x.it,i,x.k,tk(x.it.tr))).join('')}</ol>`:''}
  <div class="addday"><button type="button" data-explorefor="${i}">+ ${T('Add a place')}</button>${mine?`<button type="button" data-tplfor="${i}">${T('Use a template day')}</button>`:''}</div>
- ${mine?`<div class="dtools"><button class="linkbtn" type="button" data-rename="${i}">${T('Rename day')}</button>${D>1&&(empty||i===D-1)?`<button class="linkbtn" type="button" data-rmday="${i}">${T('Remove day')}</button>`:''}</div>`:''}</div></div></div></li>`}
+ ${mine?`<div class="dtools"><button class="linkbtn" type="button" data-rename="${i}">${T('Rename day')}</button>${D>1?`<button class="linkbtn" type="button" data-rmday="${i}">${T('Remove day')}</button>`:''}</div>`:''}</div></div></div></li>`}
 function stopHTML(it,day,k,sub,isTime){const p=P[it.id],h=dur(it);
  return `<li class="stop${it.tr?' trk':''}${st.flash===it.id?' flash':''}" data-day="${day}" data-k="${k}" style="--c:${C[p.cat].c}"><span class="grip" aria-hidden="true" title="${T('Drag to reorder')}">⠿</span><span class="thumb" data-ph="${it.id}">${svg(p.cat)}${imgHTML(it.id)}</span>
  <span class="sinfo"><button type="button" class="go" data-go="${it.id}">${nmh(p.n)}</button><small>${isTime?`<span dir="ltr">${esc(sub)}</span>`:esc(sub)}${likers(it.id).length?' · ★'+likers(it.id).length:''}</small>
@@ -485,6 +506,7 @@ $('#dayadd').addEventListener('click',e=>{const b=e.target.closest('[data-addto]
 /* ---------- week editing: fill from a template, add / remove / rename days ---------- */
 function fillWeek(id){plan('mine');snap('mine');const sp=seedPlan(id);sp.days.forEach((d,i)=>d.tt=id+':'+i);plans.mine=sp;st.r='mine';st.tpl=id;st.d=null;changed();fit();toast(T('Filled your week with {s}',{s:esc(baseRoute(id).name)}),1)}
 function useTplDay(day,id,j){const p=plan('mine');snap('mine');Object.assign(p.days[day],{items:seedPlan(id).days[j].items,tt:id+':'+j});delete p.days[day].title;st.d=day+1;changed();fit();toast(T('Day {n} filled from a template',{n:day+1}),1)}
+document.addEventListener('click',e=>{if(e.target.closest('#adddayhd'))addDay()});
 function addDay(){const p=plan();if(p.days.length>=MAXD)return;snap();p.days.push(newDay(p.days.length));st.d=p.days.length;changed();toast(T('Added Day {n}',{n:p.days.length}),1);setTimeout(()=>document.querySelector('.day.on')?.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60)}
 function removeDay(i){const p=plan();if(p.days.length<2)return;snap();p.days.splice(i,1);st.d=null;changed();fit();toast(T('Removed Day {n}',{n:i+1}),1)}
 // the title is typed in an input laid over the header (a button can't hold one)

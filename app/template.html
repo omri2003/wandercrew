@@ -97,6 +97,17 @@ details.more summary svg{transition:transform .34s var(--ease)}
 .leaflet-container a.leaflet-popup-close-button{z-index:3;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);font:16px/24px system-ui;text-align:center;box-shadow:0 1px 3px #0003}
 [dir=rtl] .leaflet-container a.leaflet-popup-close-button{right:auto;left:8px}
 .clu.plan{padding:4px}.clu.plan span{background:var(--ink);color:var(--card)}
+/* place names on the map */
+.plbl{white-space:nowrap;pointer-events:none;font:600 12px/1 -apple-system,Inter,sans-serif;color:light-dark(#3A3A3C,#D1D1D6);
+ text-shadow:0 0 2px light-dark(#fff,#1C1C1E),0 0 2px light-dark(#fff,#1C1C1E),0 0 4px light-dark(#fffc,#1C1C1Ecc),0 0 8px light-dark(#fff9,#1C1C1E99);transform:translate(-50%,-50%)}
+.plbl.t1{font-size:13px;font-weight:700}
+.plbl.kc.t1::before,.plbl.kc.t2::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-inline-end:5px;vertical-align:2px}
+.plbl.ki{font-style:italic;font-weight:600;color:light-dark(#36536A,#A9BCCB)}
+.plbl.ks{font-style:italic;font-weight:500;color:light-dark(#4F86AD,#5E7D99);text-shadow:none}
+.plbl.kp{color:light-dark(#2E6B3F,#8FCB9B)}
+.leaflet-container .plbl.t2,.leaflet-container .plbl.t3{display:none}
+.leaflet-container.zt2 .plbl.t2,.leaflet-container.zt3 .plbl.t3{display:block}
+@media (max-width:860px){.plbl{font-size:11px}.plbl.t1{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
 </head>
@@ -321,7 +332,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
     <div class="group sumcard" id="bld" hidden></div>
     <div class="group sumcard" id="summary"></div>
    </details>
-   <div class="labelrow"><div class="label">Day by day</div><span><button class="linkbtn" id="alld" type="button" hidden>Show whole week</button> <button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button></span></div>
+   <div class="labelrow"><div class="label">Day by day</div><span><button class="linkbtn" id="alld" type="button" hidden>Show whole week</button> <button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button> <button class="linkbtn" id="adddayhd" type="button" hidden>+ Add day</button></span></div>
    <ol class="days" id="days"></ol>
    <button class="addbig" id="adddaybtn" type="button" hidden>+ Add a day</button>
    <p class="stay" id="stay"></p>
