@@ -204,6 +204,8 @@ def run(trip):
             t = e.get("tags", {})
             oid = e["type"][0] + str(e["id"])
             name = name_of(t)
+            if re.match(r"7.?eleven$", name, re.I):  # a shop mistagged as a hotel in OSM
+                continue
             if not name or oid in seen:
                 continue
             lat = e.get("lat", e.get("center", {}).get("lat"))
