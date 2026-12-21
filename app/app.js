@@ -21,7 +21,7 @@ function i18nStatic(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=T('Thailand trip planner');
  $('#lang').textContent=lang==='he'?'English':'עברית';$('#lang').lang=lang==='he'?'en':'he'}
 
-const IC={sea:'<path d="M1 10c1.6 0 2.4-1.2 3.5-1.2S6.4 10 8 10s2.4-1.2 3.5-1.2S13.4 10 15 10v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 12 8 12s-2.4-1.2-3.5-1.2S2.6 12 1 12zM1 6c1.6 0 2.4-1.2 3.5-1.2S6.4 6 8 6s2.4-1.2 3.5-1.2S13.4 6 15 6v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 8 8 8 5.6 6.8 4.5 6.8 2.6 8 1 8z"/>',adv:'<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z"/>',nature:'<path d="M8 1C4.5 4 3 7.5 4.8 10.6 5.6 12 6.8 12.8 7.5 13v2h1v-2c1-.3 2.2-1 3-2.4C13 7.5 11.5 4 8 1z"/>',sight:'<path d="M8 1l2.5 3h-5zM4.5 5h7v1.2h-7zM3.5 7h9v1.2h-9zM4.5 9h1.4v4H4.5zm2.8 0h1.4v4H7.3zm2.8 0h1.4v4h-1.4zM2.5 13.5h11V15h-11z"/>',kosher:'<text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="#fff">כ</text>',veg:'<path d="M14 2C7 2 3 6 3 12l-1.5 1.5 1 1L4 13c6 0 10-4 10-11z"/>',hotel:'<path d="M1 4h2v5h11a1 1 0 011 1v4h-2v-2H3v2H1zM4 6h4v2H4z"/>',spa:'<path d="M8 1.5s4.5 5 4.5 8.2a4.5 4.5 0 01-9 0C3.5 6.5 8 1.5 8 1.5z"/>',party:'<path d="M12 1v9.5A2.5 2.5 0 119.5 8H11V4L6.5 5.2v7.3A2.5 2.5 0 114 10H5.5V3z"/>'};
+const IC={air:'<path d="M15 9.2v-1.4L9.5 4.6V1.5a1.5 1.5 0 00-3 0v3.1L1 7.8v1.4l5.5-1.6v3.3L5 12v1.1l3-.8 3 .8V12l-1.5-1.1V7.6z"/>',sea:'<path d="M1 10c1.6 0 2.4-1.2 3.5-1.2S6.4 10 8 10s2.4-1.2 3.5-1.2S13.4 10 15 10v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 12 8 12s-2.4-1.2-3.5-1.2S2.6 12 1 12zM1 6c1.6 0 2.4-1.2 3.5-1.2S6.4 6 8 6s2.4-1.2 3.5-1.2S13.4 6 15 6v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 8 8 8 5.6 6.8 4.5 6.8 2.6 8 1 8z"/>',adv:'<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z"/>',nature:'<path d="M8 1C4.5 4 3 7.5 4.8 10.6 5.6 12 6.8 12.8 7.5 13v2h1v-2c1-.3 2.2-1 3-2.4C13 7.5 11.5 4 8 1z"/>',sight:'<path d="M8 1l2.5 3h-5zM4.5 5h7v1.2h-7zM3.5 7h9v1.2h-9zM4.5 9h1.4v4H4.5zm2.8 0h1.4v4H7.3zm2.8 0h1.4v4h-1.4zM2.5 13.5h11V15h-11z"/>',kosher:'<text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="#fff">כ</text>',veg:'<path d="M14 2C7 2 3 6 3 12l-1.5 1.5 1 1L4 13c6 0 10-4 10-11z"/>',hotel:'<path d="M1 4h2v5h11a1 1 0 011 1v4h-2v-2H3v2H1zM4 6h4v2H4z"/>',spa:'<path d="M8 1.5s4.5 5 4.5 8.2a4.5 4.5 0 01-9 0C3.5 6.5 8 1.5 8 1.5z"/>',party:'<path d="M12 1v9.5A2.5 2.5 0 119.5 8H11V4L6.5 5.2v7.3A2.5 2.5 0 114 10H5.5V3z"/>'};
 const svg=c=>`<svg viewBox="0 0 16 16" aria-hidden="true">${IC[c]}</svg>`;
 const nmh=s=>esc(s).replace(/\(([^()]*[A-Za-z][^()]*)\)/g,'<bdi>($1)</bdi>');
 const CK='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',STAR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>',OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
@@ -253,13 +253,13 @@ function clusterPts(list,G){const bk=new Map();
 function draw(){
  line.clearLayers();for(const k in mk)delete mk[k];const rt=route(),rl=roles(),q=st.q.toLowerCase(),pts=[],wide=st.all||emptyWeek(),stay=new Set(rt.stay),items=[];shown=0;let nosm=false;
  for(const id in P){const p=P[id],r=rl[id];if(!catsOf(p).some(c=>st.cats.has(c))||!srcOK(id))continue;
-  if(!r&&!wide&&!stay.has(id))continue;
+  if(!r&&!wide&&!stay.has(id)&&p.cat!=='air')continue;
   if(q&&!(p.n+' '+p.d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q))continue;
   items.push({id,p,r});if(!st.d||r?.some(x=>x.day===st.d))pts.push(p.ll)}
  if(!map._loaded)return pts;/* first fit() sets the view; nothing to place yet */
  const z=map.getZoom(),vb=map.getBounds().pad(.5),S0=vb.getSouth(),N0=vb.getNorth(),W0=vb.getWest(),E0=vb.getEast(),top=z>=map.getMaxZoom()-.01;drawn={z,b:vb};
  const solo=[];let cand=[];
- for(const x of items){if(x.r||x.id===st.focus){x.pt=map.project(x.p.ll,z);solo.push(x)}
+ for(const x of items){if(x.r||x.id===st.focus||x.p.cat==='air'){x.pt=map.project(x.p.ll,z);solo.push(x)}
   else{const[a,o]=x.p.ll;if(a>=S0&&a<=N0&&o>=W0&&o<=E0){const t=map.project(x.p.ll,z);x.x=t.x;x.y=t.y;cand.push(x)}}}
  let grp;
  if(top){/* closest zoom: no bubbles, just the best ~300 in view (those with a Wikipedia page first) */
@@ -271,11 +271,11 @@ function draw(){
   let cls=r?(r.every(y=>y.tr)?'track':'stop'):'extra';if(dropNext)cls+=' drop';if(st.d&&!inDay)cls+=' dim';if(picks.has(id))cls+=' picked';
   const fd=r?.[0]?.day,col=fd?dc(fd-1):C[p.cat].c,dd=r?[...new Set(r.map(y=>y.day))]:[],num=r&&!st.d?dd.slice(0,2).join(',')+(dd.length>2?'+':''):(inDay?st.d:''),
    sz=cls.startsWith('stop')?(PHQ.matches?26:32):cls.startsWith('extra')?18:26;
-  mk[id]=mkey(`p|${PHQ.matches}|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}));
+  mk[id]=mkey(`p|${PHQ.matches}|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:p.cat==='air'?700:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}));
   shown++;if(p.src==='osm')nosm=true};
  /* planned stops that would pile up (3+ within ~30px) merge into one bubble ringed with their day colours;
     stops of the day you picked, and the place you searched, always stay separate. Tap the bubble to zoom in. */
- {const keep=[],gp=[];for(const x of solo){if(x.id===st.focus||(st.d&&x.r?.some(q=>q.day===st.d))){keep.push(x);continue}
+ {const keep=[],gp=[];for(const x of solo){if(x.id===st.focus||!x.r||(st.d&&x.r.some(q=>q.day===st.d))){keep.push(x);continue}
    const g=gp.find(l=>l.some(y=>Math.hypot(x.pt.x-y.pt.x,x.pt.y-y.pt.y)<30));g?g.push(x):gp.push([x])}
   for(const l of gp){if(l.length<3||z>=14){keep.push(...l);continue}
    const days=[...new Set(l.flatMap(x=>x.r.map(q=>q.day)))].sort((m,n)=>m-n);let deg=0;
@@ -605,7 +605,7 @@ const nrm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),toks=s=>nrm(
 // same name nearby, or a similar name within 80 m
 const sameAs=(x,a,t,ll)=>{const d=hav(x.ll,ll);return d<1&&x.a===a||d<.08&&(x.a.includes(a)||a.includes(x.a)||t.some(w=>x.t.includes(w)))};
 let CURL;const curated=()=>CURL??=Object.values(P).filter(p=>p.src!=='osm');
-function nearZone(ll){let best=1e9,z='';for(const p of curated()){if(Math.abs(p.ll[0]-ll[0])>.6)continue;const d=hav(ll,p.ll);if(d<best){best=d;z=p.z}}return best<60?z:''}
+function nearZone(ll){let best=1e9,z='';for(const p of curated()){if(!p.z||Math.abs(p.ll[0]-ll[0])>.6)continue;const d=hav(ll,p.ll);if(d<best){best=d;z=p.z}}return best<60?z:''}
 function osmDesc(t){const dom=(t.website||t['contact:website']||'').replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],kind=[t.tourism,t.historic,t.natural,t.leisure,t.amenity,t.shop].find(x=>x&&x!=='yes')||'';
  const d=[(t.cuisine||'').replace(/[;_]/g,', ').replace(/_/g,' '),(t.opening_hours||'').slice(0,40),dom,t.stars?t.stars+'★':''].filter(Boolean).join(' · ');return d||kind.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())}
 const knownList=()=>Object.keys(P).filter(id=>P[id].src!=='osm').map(id=>({a:nrm(EN0.P[id].n),t:toks(EN0.P[id].n),ll:P[id].ll}));
