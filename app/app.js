@@ -21,7 +21,7 @@ function i18nStatic(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=T('Thailand trip planner');
  $('#lang').textContent=lang==='he'?'English':'עברית';$('#lang').lang=lang==='he'?'en':'he'}
 
-const IC={air:'<path d="M15 9.2v-1.4L9.5 4.6V1.5a1.5 1.5 0 00-3 0v3.1L1 7.8v1.4l5.5-1.6v3.3L5 12v1.1l3-.8 3 .8V12l-1.5-1.1V7.6z"/>',sea:'<path d="M1 10c1.6 0 2.4-1.2 3.5-1.2S6.4 10 8 10s2.4-1.2 3.5-1.2S13.4 10 15 10v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 12 8 12s-2.4-1.2-3.5-1.2S2.6 12 1 12zM1 6c1.6 0 2.4-1.2 3.5-1.2S6.4 6 8 6s2.4-1.2 3.5-1.2S13.4 6 15 6v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 8 8 8 5.6 6.8 4.5 6.8 2.6 8 1 8z"/>',adv:'<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z"/>',nature:'<path d="M8 1C4.5 4 3 7.5 4.8 10.6 5.6 12 6.8 12.8 7.5 13v2h1v-2c1-.3 2.2-1 3-2.4C13 7.5 11.5 4 8 1z"/>',sight:'<path d="M8 1l2.5 3h-5zM4.5 5h7v1.2h-7zM3.5 7h9v1.2h-9zM4.5 9h1.4v4H4.5zm2.8 0h1.4v4H7.3zm2.8 0h1.4v4h-1.4zM2.5 13.5h11V15h-11z"/>',kosher:'<text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="#fff">כ</text>',veg:'<path d="M14 2C7 2 3 6 3 12l-1.5 1.5 1 1L4 13c6 0 10-4 10-11z"/>',hotel:'<path d="M1 4h2v5h11a1 1 0 011 1v4h-2v-2H3v2H1zM4 6h4v2H4z"/>',spa:'<path d="M8 1.5s4.5 5 4.5 8.2a4.5 4.5 0 01-9 0C3.5 6.5 8 1.5 8 1.5z"/>',party:'<path d="M12 1v9.5A2.5 2.5 0 119.5 8H11V4L6.5 5.2v7.3A2.5 2.5 0 114 10H5.5V3z"/>'};
+const IC={air:'<path d="M15 9.2v-1.4L9.5 4.6V1.5a1.5 1.5 0 00-3 0v3.1L1 7.8v1.4l5.5-1.6v3.3L5 12v1.1l3-.8 3 .8V12l-1.5-1.1V7.6z"/>',sea:'<path d="M1 10c1.6 0 2.4-1.2 3.5-1.2S6.4 10 8 10s2.4-1.2 3.5-1.2S13.4 10 15 10v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 12 8 12s-2.4-1.2-3.5-1.2S2.6 12 1 12zM1 6c1.6 0 2.4-1.2 3.5-1.2S6.4 6 8 6s2.4-1.2 3.5-1.2S13.4 6 15 6v2c-1.6 0-2.4-1.2-3.5-1.2S9.6 8 8 8 5.6 6.8 4.5 6.8 2.6 8 1 8z"/>',adv:'<path d="M9 1L3 9h4l-1 6 6-8H8l1-6z"/>',nature:'<path d="M8 1C4.5 4 3 7.5 4.8 10.6 5.6 12 6.8 12.8 7.5 13v2h1v-2c1-.3 2.2-1 3-2.4C13 7.5 11.5 4 8 1z"/>',sight:'<path d="M8 1l2.5 3h-5zM4.5 5h7v1.2h-7zM3.5 7h9v1.2h-9zM4.5 9h1.4v4H4.5zm2.8 0h1.4v4H7.3zm2.8 0h1.4v4h-1.4zM2.5 13.5h11V15h-11z"/>',kosher:'<text x="8" y="12.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="#fff">כ</text>',veg:'<path d="M14 2C7 2 3 6 3 12l-1.5 1.5 1 1L4 13c6 0 10-4 10-11z"/>',hotel:'<path d="M1 4h2v5h11a1 1 0 011 1v4h-2v-2H3v2H1zM4 6h4v2H4z"/>',spa:'<path d="M8 1.5s4.5 5 4.5 8.2a4.5 4.5 0 01-9 0C3.5 6.5 8 1.5 8 1.5z"/>',pier:'<path d="M2 9l1.6 4h8.8L14 9 8 7.2zM4 7.2V4h3V2h2v2h3v3.2L8 6z"/>',party:'<path d="M12 1v9.5A2.5 2.5 0 119.5 8H11V4L6.5 5.2v7.3A2.5 2.5 0 114 10H5.5V3z"/>'};
 const svg=c=>`<svg viewBox="0 0 16 16" aria-hidden="true">${IC[c]}</svg>`;
 const nmh=s=>esc(s).replace(/\(([^()]*[A-Za-z][^()]*)\)/g,'<bdi>($1)</bdi>');
 const CK='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',STAR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>',OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
@@ -37,16 +37,17 @@ let firstVisit=true;try{const s=JSON.parse(localStorage.getItem(K+'')||'{}');fir
 const save=()=>{try{localStorage.setItem(K+'',JSON.stringify({picks:[...picks],notes,r:st.r,acts,vote:myRoute,me,plans,tpl:st.tpl}))}catch(e){}};
 
 /* ---------- durations and travel time ---------- */
-const HRS={khaolak:13,seacanoe:9,phangnga:8,phiphi:8,angthong:8,kohtao:9,khaosok:24,gibbon:6,maetaeng:4,inthanon:8,ent:7,balloon:3,railay:4,tigercave:2,hanuman:3,wake:2,banyan:3,letsrelax:2,tamarind:3,haadrin:6,hong:4,racha:6,emerald:3,samuiatv:3,phiphidive:3,andamanda:4,crazyhorse:5,cookcm:4,muaythai:3,simon:2,bangla:3,ark:3,nimman:3,phiphiparty:4,sametnangshe:1.5,promthep:1,bigbuddha:1,oldtown:2,nightbazaar:2,sticky:2,doisuthep:2,bottle:3,namuang:2,tarnim:1.5,samuibuddha:1,fisherman:2,nangyuan:2,phranang:2,railayview:1.5,phiphiview:1,tigermt:2};
+const HRS={thongsala:.5,maehaadpier:.5,bangrak:.5,zenbeach:1.5,orion:2,watpho:1.5,phaeng:2.5,thansadet:3,kohma:3,pantip:1.5,satmarket:1.5,phukhaonoi:.5,halfmoon:6,taoow:8,taofun:5,taoboat:7,sharkbay:2,mangobay:2,johnsuwan:2,sairee:2.5,taoclimb:4,jamahkiri:3,bkk_air:1,usm_air:.5,khaolak:13,seacanoe:9,phangnga:8,phiphi:8,angthong:8,kohtao:9,khaosok:24,gibbon:6,maetaeng:4,inthanon:8,ent:7,balloon:3,railay:4,tigercave:2,hanuman:3,wake:2,banyan:3,letsrelax:2,tamarind:3,haadrin:6,hong:4,racha:6,emerald:3,samuiatv:3,phiphidive:3,andamanda:4,crazyhorse:5,cookcm:4,muaythai:3,simon:2,bangla:3,ark:3,nimman:3,phiphiparty:4,sametnangshe:1.5,promthep:1,bigbuddha:1,oldtown:2,nightbazaar:2,sticky:2,doisuthep:2,bottle:3,namuang:2,tarnim:1.5,samuibuddha:1,fisherman:2,nangyuan:2,phranang:2,railayview:1.5,phiphiview:1,tigermt:2};
 const CATH={adv:3,nature:2,sight:1.5,kosher:1.5,veg:1,hotel:.5,spa:2,party:3};
 const dur=it=>it.h??HRS[it.id]??CATH[P[it.id]?.cat]??1.5;
-const ISL=new Set(['phiphi','samui','phangan','tao','andaman']);
+const ISL=new Set(['phiphi','samui','phangan','tao','andaman']),ROADS=new Set(['samui','phangan','tao']);
 const hav=(a,b)=>{const r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,x=Math.sin(d1/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 function leg(a,b){const A=P[a],B=P[b],km=hav(A.ll,B.ll);let mode='car',min;
  if(km<.4){mode='walk';min=5}
  else if(km>350){mode='plane';min=210}
+ else if(A.cat==='pier'&&B.cat==='pier'){mode='boat';min=km/40*60+5}
  else if(A.z!==B.z&&(ISL.has(A.z)||ISL.has(B.z))){mode='boat';min=km/28*60+45}
- else if(ISL.has(A.z)&&km>1.5&&A.z!=='samui'){mode='boat';min=km/25*60+15}
+ else if(a==='nangyuan'||b==='nangyuan'||ISL.has(A.z)&&km>1.5&&!ROADS.has(A.z)){mode='boat';min=km/25*60+15}
  else if(km<1.5){mode='walk';min=km*1.3/4.5*60}
  else min=km*1.3/(km<15?28:50)*60+5;
  return{km,mode,min:Math.max(5,Math.round(min/5)*5)}}
@@ -74,7 +75,7 @@ function genCustom(){const g=REG[cust.reg],by={};
  party.slice(0,2).forEach((id,i)=>days[[4,2][i]].push(id));
  return{days:days.map((a,i)=>({start:i?'08:30':'14:00',items:a.map(id=>({id}))}))}}
 const baseRoute=id=>R.find(x=>x.id===id);
-function seedPlan(id){const r=baseRoute(id);return{days:r.days.map((d,i)=>({start:i===0?'14:00':'08:30',items:[...(d.tg||[]).map(x=>({id:x})),...Object.entries(d.tr||{}).flatMap(([k,v])=>v.map(x=>({id:x,tr:k})))]}))}}
+function seedPlan(id){const r=baseRoute(id);return{days:r.days.map((d,i)=>({start:d.start||(i===0?'14:00':'08:30'),items:[...(d.tg||[]).map(x=>d.h?.[x]?{id:x,h:d.h[x]}:{id:x}),...Object.entries(d.tr||{}).flatMap(([k,v])=>v.map(x=>({id:x,tr:k})))]}))}}
 // an item that carries an OpenStreetMap snapshot re-creates its place for friends who never ran the search
 const OSMID=/^osm_[nwr]\d+$/;
 function regIt(it){if(P[it.id]||!it.osm||!OSMID.test(it.id))return;const o=it.osm,ll=(o.ll||[]).map(Number);if(!C[o.cat]||ll.length!==2||!ll.every(isFinite))return;
@@ -276,7 +277,7 @@ function draw(){
  for(const id in P){const p=P[id],r=rl[id];if(!catsOf(p).some(c=>st.cats.has(c))||!srcOK(id))continue;
   if(!r&&!wide&&!stay.has(id)&&p.cat!=='air')continue;
   if(q&&!(p.n+' '+p.d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q))continue;
-  items.push({id,p,r});if(!st.d||r?.some(x=>x.day===st.d))pts.push(p.ll)}
+  items.push({id,p,r});if(st.d?r?.some(x=>x.day===st.d):p.cat!=='air')pts.push(p.ll)}
  if(!map._loaded)return pts;/* first fit() sets the view; nothing to place yet */
  const z=map.getZoom(),vb=map.getBounds().pad(.5),S0=vb.getSouth(),N0=vb.getNorth(),W0=vb.getWest(),E0=vb.getEast(),top=z>=map.getMaxZoom()-.01;drawn={z,b:vb};
  const solo=[];let cand=[];
@@ -505,7 +506,7 @@ $('#dayadd').addEventListener('click',e=>{const b=e.target.closest('[data-addto]
  const t=e.target.closest('[data-tday]');if(t){const[id,j,day]=t.dataset.tday.split(':');reveal($('#dayadd'),false);useTplDay(+day,id,+j)}});
 /* ---------- week editing: fill from a template, add / remove / rename days ---------- */
 function fillWeek(id){plan('mine');snap('mine');const sp=seedPlan(id);sp.days.forEach((d,i)=>d.tt=id+':'+i);plans.mine=sp;st.r='mine';st.tpl=id;st.d=null;changed();fit();toast(T('Filled your week with {s}',{s:esc(baseRoute(id).name)}),1)}
-function useTplDay(day,id,j){const p=plan('mine');snap('mine');Object.assign(p.days[day],{items:seedPlan(id).days[j].items,tt:id+':'+j});delete p.days[day].title;st.d=day+1;changed();fit();toast(T('Day {n} filled from a template',{n:day+1}),1)}
+function useTplDay(day,id,j){const p=plan('mine');snap('mine');const sd=seedPlan(id).days[j];Object.assign(p.days[day],{items:sd.items,tt:id+':'+j},baseRoute(id).days[j].start&&{start:sd.start});delete p.days[day].title;st.d=day+1;changed();fit();toast(T('Day {n} filled from a template',{n:day+1}),1)}
 document.addEventListener('click',e=>{if(e.target.closest('#adddayhd'))addDay()});
 function addDay(){const p=plan();if(p.days.length>=MAXD)return;snap();p.days.push(newDay(p.days.length));st.d=p.days.length;changed();toast(T('Added Day {n}',{n:p.days.length}),1);setTimeout(()=>document.querySelector('.day.on')?.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60)}
 function removeDay(i){const p=plan();if(p.days.length<2)return;snap();p.days.splice(i,1);st.d=null;changed();fit();toast(T('Removed Day {n}',{n:i+1}),1)}
