@@ -1,0 +1,2884 @@
+{
+ "v": 1,
+ "at": "2026-12-21",
+ "cur": "THB",
+ "typical": [
+  {
+   "cat": "sight",
+   "kind": null,
+   "zone": null,
+   "lo": 0,
+   "hi": 500,
+   "unit": "entry",
+   "stay": 90,
+   "group": null,
+   "best": "Go at opening time, before the heat. Cover shoulders and knees at temples.",
+   "save": "Mix one paid headline sight with free temples and markets.",
+   "conf": "med",
+   "src": [
+    "https://tabiwise.com/en/thailand/attractions/",
+    "https://blogger-thailand.com/article/10-koh-samui-sights-beyond-the-beach-fees-hours-and-routes"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "attraction",
+   "zone": null,
+   "lo": 80,
+   "hi": 1200,
+   "unit": "entry",
+   "stay": 120,
+   "group": null,
+   "best": "Weekday mornings are calmest.",
+   "save": "Compare the online price with the gate price before you go.",
+   "conf": "low",
+   "src": [
+    "https://tabiwise.com/en/thailand/attractions/",
+    "https://bangkokauthority.com/en/articles/prix-entrees-bangkok",
+    "https://blogger-thailand.com/article/10-koh-samui-sights-beyond-the-beach-fees-hours-and-routes"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "museum",
+   "zone": null,
+   "lo": 100,
+   "hi": 500,
+   "unit": "entry",
+   "stay": 120,
+   "group": null,
+   "best": "Check closing days: several Bangkok museums shut Monday.",
+   "save": "Museum Siam ฿100, National Museum ฿240: good value next to private ones.",
+   "conf": "high",
+   "src": [
+    "https://tabiwise.com/en/thailand/attractions/",
+    "https://bangkokauthority.com/en/articles/prix-entrees-bangkok"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "gallery",
+   "zone": null,
+   "lo": 100,
+   "hi": 400,
+   "unit": "entry",
+   "stay": 90,
+   "group": null,
+   "best": "MOCA Bangkok is closed Mondays.",
+   "save": "Students pay much less at MOCA (฿120): bring a student card.",
+   "conf": "med",
+   "src": [
+    "https://tabiwise.com/en/thailand/attractions/"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "viewpoint",
+   "zone": null,
+   "lo": 0,
+   "hi": 100,
+   "unit": "entry",
+   "stay": 60,
+   "group": null,
+   "best": "Sunrise or late afternoon; wear proper shoes.",
+   "save": "Island viewpoints cost ฿0–100; a rooftop deck in Bangkok is ฿1,000+.",
+   "conf": "med",
+   "src": [
+    "https://www.visitthailandtoday.com/guides/things-to-do-in-koh-tao",
+    "https://mythailandguide.com/destinations/koh-tao",
+    "https://tabiwise.com/en/thailand/attractions/"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "temple",
+   "zone": null,
+   "lo": 0,
+   "hi": 500,
+   "unit": "entry",
+   "stay": 60,
+   "group": null,
+   "best": "Early morning. Shoulders and knees covered.",
+   "save": "Many island temples are free; Grand Palace ฿500, Wat Pho ฿300, Wat Arun ฿200.",
+   "conf": "high",
+   "src": [
+    "https://bangkokauthority.com/en/articles/prix-entrees-bangkok",
+    "https://blogger-thailand.com/article/10-koh-samui-sights-beyond-the-beach-fees-hours-and-routes"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "market",
+   "zone": null,
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 90,
+   "group": null,
+   "best": "Evenings, about 17:00–22:00. Bring small notes.",
+   "save": "Dinner for ฿60–150 a head instead of a beach restaurant.",
+   "conf": "high",
+   "src": [
+    "https://www.thaiholidayguide.com/attraction/phantip-night-food-market/",
+    "https://kohphangan.com/koh-phangan-this-week/"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "historic site",
+   "zone": null,
+   "lo": 100,
+   "hi": 800,
+   "unit": "entry",
+   "stay": 150,
+   "group": null,
+   "best": "Morning, with water and a hat.",
+   "save": "Check what the ticket covers before adding a guide or transfer.",
+   "conf": "low",
+   "src": [
+    "https://tabiwise.com/en/thailand/attractions/"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "zoo",
+   "zone": null,
+   "lo": 750,
+   "hi": 1500,
+   "unit": "entry",
+   "stay": 300,
+   "group": null,
+   "best": "Arrive at opening. Skip places with rides or animal shows.",
+   "save": "Online combo tickets are cheaper than the gate.",
+   "conf": "low",
+   "src": [
+    "https://bangkokauthority.com/en/articles/prix-entrees-bangkok"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "aquarium",
+   "zone": null,
+   "lo": 799,
+   "hi": 1199,
+   "unit": "entry",
+   "stay": 150,
+   "group": null,
+   "best": "Good for a hot or rainy afternoon.",
+   "save": "Book SEA LIFE online: from ฿799 instead of ฿1,199 at the desk.",
+   "conf": "med",
+   "src": [
+    "https://bangkokauthority.com/en/articles/prix-entrees-bangkok"
+   ]
+  },
+  {
+   "cat": "sight",
+   "kind": "theme park",
+   "zone": null,
+   "lo": 750,
+   "hi": 1500,
+   "unit": "entry",
+   "stay": 360,
+   "group": null,
+   "best": "Full day; go on a weekday.",
+   "save": "Buy the combined ticket online.",
+   "conf": "low",
+   "src": [
+    "https://bangkokauthority.com/en/articles/prix-entrees-bangkok"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": null,
+   "zone": null,
+   "lo": 0,
+   "hi": 300,
+   "unit": "entry",
+   "stay": 120,
+   "group": null,
+   "best": "February is dry: go early, carry water.",
+   "save": "Beaches and many trails are free; keep park tickets for the day.",
+   "conf": "med",
+   "src": [
+    "https://catalog.dnp.go.th/dataset/e1e0564c-6f4b-4988-979c-eecd4c742ee4/resource/8a4a3fae-27db-45a8-8365-71269755f4af/download/entrancefee020666.csv",
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "waterfall",
+   "zone": null,
+   "lo": 0,
+   "hi": 100,
+   "unit": "entry",
+   "stay": 120,
+   "group": null,
+   "best": "Falls run low in February: go for the walk and view.",
+   "save": "Phangan park falls about ฿100; Na Muang 1 on Samui is free.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/",
+    "https://blogger-thailand.com/article/10-koh-samui-sights-beyond-the-beach-fees-hours-and-routes"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "beach",
+   "zone": null,
+   "lo": 0,
+   "hi": 200,
+   "unit": "entry",
+   "stay": 180,
+   "group": null,
+   "best": "Morning for swimming, west coast for sunset.",
+   "save": "Use public access; resort paths may charge up to ฿200.",
+   "conf": "med",
+   "src": [
+    "https://asiaroamer.com/en/koh-tao/snorkeling/",
+    "https://www.visitthailandtoday.com/guides/things-to-do-in-koh-tao"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "cave",
+   "zone": null,
+   "lo": 0,
+   "hi": 200,
+   "unit": "entry",
+   "stay": 90,
+   "group": null,
+   "best": "Dry season only; never enter a closed or flooding cave.",
+   "save": "Ask if the cave fee is inside the tour price.",
+   "conf": "low",
+   "src": [
+    "https://mythailandguide.com/destinations/khao-sok"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "hot spring",
+   "zone": null,
+   "lo": 200,
+   "hi": 800,
+   "unit": "entry",
+   "stay": 90,
+   "group": null,
+   "best": "Late afternoon or a cool day.",
+   "save": "A temple herbal sauna on Phangan is about ฿100–130.",
+   "conf": "low",
+   "src": [
+    "https://kohphangan.com/koh-phangan-spa/"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "peak",
+   "zone": null,
+   "lo": 0,
+   "hi": 300,
+   "unit": "entry",
+   "stay": 180,
+   "group": null,
+   "best": "Start at sunrise for clear views and cooler air.",
+   "save": "Go by shared songthaew or tour; some trails charge a small fee only.",
+   "conf": "low",
+   "src": [
+    "https://catalog.dnp.go.th/dataset/e1e0564c-6f4b-4988-979c-eecd4c742ee4/resource/8a4a3fae-27db-45a8-8365-71269755f4af/download/entrancefee020666.csv",
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "national park",
+   "zone": null,
+   "lo": 100,
+   "hi": 500,
+   "unit": "entry",
+   "stay": 300,
+   "group": null,
+   "best": "Carry cash: fees are paid at the gate or boat.",
+   "save": "Tour prices usually exclude the park fee, so compare totals.",
+   "conf": "high",
+   "src": [
+    "https://catalog.dnp.go.th/dataset/e1e0564c-6f4b-4988-979c-eecd4c742ee4/resource/8a4a3fae-27db-45a8-8365-71269755f4af/download/entrancefee020666.csv",
+    "https://bookphukettours.com/phuket-tours/"
+   ]
+  },
+  {
+   "cat": "nature",
+   "kind": "nature reserve",
+   "zone": null,
+   "lo": 100,
+   "hi": 300,
+   "unit": "entry",
+   "stay": 180,
+   "group": null,
+   "best": "Morning.",
+   "save": "Ask whether the fee is in the tour price.",
+   "conf": "low",
+   "src": [
+    "https://catalog.dnp.go.th/dataset/e1e0564c-6f4b-4988-979c-eecd4c742ee4/resource/8a4a3fae-27db-45a8-8365-71269755f4af/download/entrancefee020666.csv",
+    "https://mythailandguide.com/destinations/khao-sok"
+   ]
+  },
+  {
+   "cat": "sea",
+   "kind": null,
+   "zone": null,
+   "lo": 850,
+   "hi": 2200,
+   "unit": "pp",
+   "stay": 420,
+   "group": null,
+   "best": "Feb has calm Gulf seas; book 1–2 days ahead and leave in the morning.",
+   "save": "Check if park or island fees are included before comparing.",
+   "conf": "med",
+   "src": [
+    "https://kohme.delivery/en/blog/koh-tao-snorkeling-guide/",
+    "https://angthongmarinepark.com/day-tours/speed-boat-day-tours-koh-phangan/"
+   ]
+  },
+  {
+   "cat": "sea",
+   "kind": "beach",
+   "zone": null,
+   "lo": 0,
+   "hi": 200,
+   "unit": "entry",
+   "stay": 180,
+   "group": null,
+   "best": "High tide for snorkelling off the beach.",
+   "save": "Rent a mask (฿100–150) instead of joining a boat for one bay.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/"
+   ]
+  },
+  {
+   "cat": "sea",
+   "kind": "reef",
+   "zone": null,
+   "lo": 0,
+   "hi": 200,
+   "unit": "entry",
+   "stay": 120,
+   "group": null,
+   "best": "Early morning, calm water. Do not touch coral or animals.",
+   "save": "Shore reefs such as Koh Ma and Shark Bay need no boat.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/"
+   ]
+  },
+  {
+   "cat": "sea",
+   "kind": "dive shop",
+   "zone": null,
+   "lo": 2500,
+   "hi": 13000,
+   "unit": "pp",
+   "stay": null,
+   "group": "about 4 students per instructor",
+   "best": "Koh Tao: book a few days ahead. No flying for 18 h or more after diving.",
+   "save": "Prices are close between schools; compare room nights included.",
+   "conf": "high",
+   "src": [
+    "https://mythailandguide.com/destinations/koh-tao",
+    "https://www.bansdivingresort.com/en/tour-item/open-water-diver/",
+    "https://kohtao-live.com/onyxdivers/"
+   ]
+  },
+  {
+   "cat": "sea",
+   "kind": "marina",
+   "zone": null,
+   "lo": 1500,
+   "hi": 4000,
+   "unit": "group",
+   "stay": 240,
+   "group": null,
+   "best": "Half-day private longtail; agree price, time and life jackets first.",
+   "save": "Split the boat across the group instead of 8 shared-tour seats.",
+   "conf": "med",
+   "src": [
+    "https://kohme.delivery/en/blog/koh-tao-snorkeling-guide/",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/"
+   ]
+  },
+  {
+   "cat": "adv",
+   "kind": null,
+   "zone": null,
+   "lo": 1200,
+   "hi": 3700,
+   "unit": "pp",
+   "stay": 240,
+   "group": null,
+   "best": "Morning slots are cooler. Check insurance covers the activity.",
+   "save": "Book one group slot direct and ask for a group rate.",
+   "conf": "med",
+   "src": [
+    "https://www.wildactionsamui.com/tours",
+    "https://kohsamuiatv.com/2-hours-atv-tours-koh-samui-jungle-waterfalls/",
+    "https://goodtimethailand.com/climbing/discover-rock-climbing/",
+    "https://hanumanworldphuket.com/packages/zipline"
+   ]
+  },
+  {
+   "cat": "adv",
+   "kind": "water park",
+   "zone": null,
+   "lo": 1600,
+   "hi": 2200,
+   "unit": "entry",
+   "stay": 360,
+   "group": null,
+   "best": "Weekday, at opening.",
+   "save": "Online or card offers cut ฿200–360 off the ฿1,800 adult ticket.",
+   "conf": "high",
+   "src": [
+    "https://www.andamandaphuket.com/booking",
+    "https://www.andamandaphuket.com/index%2ephp/promotions"
+   ]
+  },
+  {
+   "cat": "kosher",
+   "kind": null,
+   "zone": null,
+   "lo": 300,
+   "hi": 600,
+   "unit": "pp",
+   "stay": 75,
+   "group": null,
+   "best": "Main dishes at Chabad. Order Shabbat food early in the week.",
+   "save": "Sandwiches and hummus (฿190–420) cost less than plated mains.",
+   "conf": "high",
+   "src": [
+    "https://koshertraveling.co/en/koh-phangan/restaurant/chabad-koh-phangan-restaurant",
+    "https://koshertraveling.co/en/ko-samui/restaurant/citra-chabad-koh-samui",
+    "https://koshertraveling.co/en/bangkok/restaurant/chabad-bangkok-meat-restaurant"
+   ]
+  },
+  {
+   "cat": "veg",
+   "kind": null,
+   "zone": null,
+   "lo": 60,
+   "hi": 300,
+   "unit": "pp",
+   "stay": 60,
+   "group": null,
+   "best": "Night markets and vegan cafés, especially around Srithanu.",
+   "save": "Market plates are ฿40–150; sit-down meals ฿150–300.",
+   "conf": "med",
+   "src": [
+    "https://www.thaiholidayguide.com/attraction/phantip-night-food-market/",
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/",
+    "https://kohphangan.com/koh-phangan-this-week/"
+   ]
+  },
+  {
+   "cat": "veg",
+   "kind": "market",
+   "zone": null,
+   "lo": 40,
+   "hi": 150,
+   "unit": "pp",
+   "stay": 60,
+   "group": null,
+   "best": "About 17:00–22:00, cash only.",
+   "save": "Share several stall dishes.",
+   "conf": "high",
+   "src": [
+    "https://www.thaiholidayguide.com/attraction/phantip-night-food-market/",
+    "https://kohphangan.com/koh-phangan-this-week/"
+   ]
+  },
+  {
+   "cat": "spa",
+   "kind": null,
+   "zone": null,
+   "lo": 300,
+   "hi": 800,
+   "unit": "pp",
+   "stay": 90,
+   "group": null,
+   "best": "Late afternoon; book ahead for a group.",
+   "save": "Local shops cost far less than resort spas.",
+   "conf": "med",
+   "src": [
+    "https://purerelaxspa.com/srithanu-branch/",
+    "https://kohphangan.com/koh-phangan-spa/"
+   ]
+  },
+  {
+   "cat": "spa",
+   "kind": "massage",
+   "zone": null,
+   "lo": 300,
+   "hi": 500,
+   "unit": "pp",
+   "stay": 60,
+   "group": null,
+   "best": "Evening slots fill by mid-afternoon.",
+   "save": "Village shop ฿300–400 vs resort spa at several times more.",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/koh-phangan-spa/",
+    "https://purerelaxspa.com/srithanu-branch/"
+   ]
+  },
+  {
+   "cat": "spa",
+   "kind": "spa",
+   "zone": null,
+   "lo": 500,
+   "hi": 2250,
+   "unit": "pp",
+   "stay": 150,
+   "group": null,
+   "best": "Half-day package with steam; book a day or two ahead.",
+   "save": "A package is cheaper than booking each treatment.",
+   "conf": "med",
+   "src": [
+    "https://www.jamahkiri.com/spa/spa-menu/",
+    "https://www.jamahkiri.com/cn/spa/spa-packages/",
+    "https://kohphangan.com/koh-phangan-spa/"
+   ]
+  },
+  {
+   "cat": "party",
+   "kind": null,
+   "zone": null,
+   "lo": 200,
+   "hi": 1500,
+   "unit": "pp",
+   "stay": 240,
+   "group": null,
+   "best": "Go and leave as a group; watch your drink.",
+   "save": "Free-entry beach bars with fire shows give a full night for drinks only.",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-prices/",
+    "https://www.ark-bar.com/best-beach-club-koh-samui/"
+   ]
+  },
+  {
+   "cat": "party",
+   "kind": "bar",
+   "zone": null,
+   "lo": 100,
+   "hi": 350,
+   "unit": "pp",
+   "stay": 120,
+   "group": null,
+   "best": "Price is per drink. Sunset happy hours.",
+   "save": "Sairee 2-for-1 around 17:00–19:00; beer ฿90–140, bucket ฿250–350.",
+   "conf": "med",
+   "src": [
+    "https://lorenzigo.com/koh-tao-nightlife/",
+    "https://kohphangan.com/koh-phangan-prices/"
+   ]
+  },
+  {
+   "cat": "party",
+   "kind": "nightclub",
+   "zone": null,
+   "lo": 0,
+   "hi": 3500,
+   "unit": "entry",
+   "stay": 360,
+   "group": null,
+   "best": "Phangan: check Full Moon and Half Moon dates first.",
+   "save": "Full Moon entry ฿200; Half Moon night ฿2,700, both nights ฿3,500.",
+   "conf": "high",
+   "src": [
+    "https://www.fullmoonpartythailand.com/",
+    "https://www.halfmoonfestival.com/halfmoon-festival-ticketdetails"
+   ]
+  },
+  {
+   "cat": "air",
+   "kind": null,
+   "zone": null,
+   "lo": 45,
+   "hi": 600,
+   "unit": "pp",
+   "stay": 45,
+   "group": null,
+   "best": "Rail link 05:30–midnight; taxis all night.",
+   "save": "3–4 people in one metered taxi cost little more than the train each.",
+   "conf": "high",
+   "src": [
+    "https://thairouteguide.com/en/transport/suvarnabhumi-airport-to-bangkok/",
+    "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": null,
+   "zone": null,
+   "lo": 800,
+   "hi": 4000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Compare the hotel’s own rate with booking sites; ask for a 4-room deal.",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-prices/",
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hotel",
+   "zone": "phangan",
+   "lo": 1000,
+   "hi": 3000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Stay away from Haad Rin around Full Moon (22 Feb 2027).",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-prices/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "resort",
+   "zone": "phangan",
+   "lo": 2500,
+   "hi": 6000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "For 8, price a 4-bedroom villa (about ฿12,800–16,000) against 4 rooms.",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-prices/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "guest house",
+   "zone": "phangan",
+   "lo": 700,
+   "hi": 1500,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Stay away from Haad Rin around Full Moon (22 Feb 2027).",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-prices/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hostel",
+   "zone": "phangan",
+   "lo": 400,
+   "hi": 800,
+   "unit": "pp",
+   "stay": null,
+   "group": "per dorm bed",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Stay away from Haad Rin around Full Moon (22 Feb 2027). Full Moon beds cost ฿1,200–1,500.",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/koh-phangan-prices/",
+    "https://phanganbunkhouse.com/rooms.html"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hotel",
+   "zone": "tao",
+   "lo": 1400,
+   "hi": 4000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Diving students and fun divers get cheaper rooms at dive resorts.",
+   "conf": "high",
+   "src": [
+    "https://divingkohtao.eu/accommodation",
+    "https://www.travelynne.ca/blog/where-to-stay-hotels-koh-tao"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "resort",
+   "zone": "tao",
+   "lo": 3000,
+   "hi": 10000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Book through the dive school if anyone is diving.",
+   "conf": "med",
+   "src": [
+    "https://divingkohtao.eu/accommodation",
+    "https://www.kohtaocabana.com/villa_detail/koi.html",
+    "https://www.travelynne.ca/blog/where-to-stay-hotels-koh-tao"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "guest house",
+   "zone": "tao",
+   "lo": 1000,
+   "hi": 2200,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Stay a few minutes back from Sairee beach.",
+   "conf": "med",
+   "src": [
+    "https://www.travelynne.ca/blog/where-to-stay-hotels-koh-tao",
+    "https://divingkohtao.eu/accommodation"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hostel",
+   "zone": "tao",
+   "lo": 400,
+   "hi": 800,
+   "unit": "pp",
+   "stay": null,
+   "group": "per dorm bed",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Ban’s dorm ฿500; ฿200 for its diving students.",
+   "conf": "med",
+   "src": [
+    "https://divingkohtao.eu/accommodation",
+    "https://www.travelynne.ca/blog/where-to-stay-hotels-koh-tao"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hotel",
+   "zone": "samui",
+   "lo": 1800,
+   "hi": 3000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Maenam and Lamai give more for the money than central Chaweng.",
+   "conf": "med",
+   "src": [
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "resort",
+   "zone": "samui",
+   "lo": 4000,
+   "hi": 10000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Stay one island over: Phangan mid-range costs less.",
+   "conf": "med",
+   "src": [
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs",
+    "https://samui69.com/guides/trip-cost"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "guest house",
+   "zone": "samui",
+   "lo": 700,
+   "hi": 1300,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Maenam or Lamai, a street back from the beach.",
+   "conf": "med",
+   "src": [
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs",
+    "https://samui69.com/guides/trip-cost"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hostel",
+   "zone": "samui",
+   "lo": 400,
+   "hi": 600,
+   "unit": "pp",
+   "stay": null,
+   "group": "per dorm bed",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Book direct for longer stays.",
+   "conf": "med",
+   "src": [
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hotel",
+   "zone": "bkk",
+   "lo": 1500,
+   "hi": 3500,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Stay near a BTS/MRT station; a walk further out is 30–50% cheaper.",
+   "conf": "med",
+   "src": [
+    "https://www.voykit.com/bangkok/where-to-stay",
+    "https://www.adventure-thailand.com/where-to-stay-in-bangkok/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "resort",
+   "zone": "bkk",
+   "lo": 4000,
+   "hi": 12000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Riverside five-star only if you will use it; a city 4-star is far cheaper.",
+   "conf": "low",
+   "src": [
+    "https://www.adventure-thailand.com/where-to-stay-in-bangkok/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "guest house",
+   "zone": "bkk",
+   "lo": 700,
+   "hi": 1500,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Khao San is cheapest and near Chabad, but has no rail line.",
+   "conf": "med",
+   "src": [
+    "https://www.voykit.com/bangkok/where-to-stay"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hostel",
+   "zone": "bkk",
+   "lo": 350,
+   "hi": 700,
+   "unit": "pp",
+   "stay": null,
+   "group": "per dorm bed",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Dorms near Khao San start around ฿350.",
+   "conf": "high",
+   "src": [
+    "https://www.voykit.com/bangkok/where-to-stay",
+    "https://www.adventure-thailand.com/where-to-stay-in-bangkok/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hotel",
+   "zone": "phuket",
+   "lo": 2350,
+   "hi": 4700,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Phuket Town is much cheaper than the west coast.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "resort",
+   "zone": "phuket",
+   "lo": 4500,
+   "hi": 12000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Kata/Karon give better value than Surin/Bang Tao.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "guest house",
+   "zone": "phuket",
+   "lo": 700,
+   "hi": 1500,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Phuket Town guest houses are the best value.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hostel",
+   "zone": "phuket",
+   "lo": 400,
+   "hi": 600,
+   "unit": "pp",
+   "stay": null,
+   "group": "per dorm bed",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Phuket Town dorms are cheapest.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hotel",
+   "zone": "krabi",
+   "lo": 1200,
+   "hi": 3500,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "A street or two back from Ao Nang beach saves ฿300–800 a night.",
+   "conf": "med",
+   "src": [
+    "https://eezystay.com/post/krabi-vs-phuket-which-is-cheaper",
+    "https://www.thailandroutes.com/krabi-accommodation-guide-2026-house-hotel-hostel-prices-for-every-budget/"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "resort",
+   "zone": "krabi",
+   "lo": 3000,
+   "hi": 8000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Krabi resorts run well below Phuket prices.",
+   "conf": "med",
+   "src": [
+    "https://eezystay.com/post/krabi-vs-phuket-which-is-cheaper",
+    "https://thailandaddict.com/en/top10-hotels-krabi"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "guest house",
+   "zone": "krabi",
+   "lo": 500,
+   "hi": 1000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Ao Nang back sois or Krabi Town.",
+   "conf": "med",
+   "src": [
+    "https://www.thailandroutes.com/krabi-accommodation-guide-2026-house-hotel-hostel-prices-for-every-budget/",
+    "https://eezystay.com/post/krabi-vs-phuket-which-is-cheaper"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": "hostel",
+   "zone": "krabi",
+   "lo": 300,
+   "hi": 500,
+   "unit": "pp",
+   "stay": null,
+   "group": "per dorm bed",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Social hostels help fill shared longtails.",
+   "conf": "med",
+   "src": [
+    "https://www.thailandroutes.com/krabi-accommodation-guide-2026-house-hotel-hostel-prices-for-every-budget/",
+    "https://thailandaddict.com/en/top10-hotels-krabi"
+   ]
+  },
+  {
+   "cat": "hotel",
+   "kind": null,
+   "zone": null,
+   "lo": 1500,
+   "hi": 3500,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "3-star with pool is the sweet spot for a group.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/",
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs",
+    "https://www.adventure-thailand.com/where-to-stay-in-bangkok/"
+   ],
+   "stars": 3
+  },
+  {
+   "cat": "hotel",
+   "kind": null,
+   "zone": null,
+   "lo": 3000,
+   "hi": 8000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Splurge for one night only, not the whole week.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/",
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs",
+    "https://www.adventure-thailand.com/where-to-stay-in-bangkok/"
+   ],
+   "stars": 4
+  },
+  {
+   "cat": "hotel",
+   "kind": null,
+   "zone": null,
+   "lo": 8000,
+   "hi": 20000,
+   "unit": "room",
+   "stay": null,
+   "group": "2 per room",
+   "best": "February is high season: book 1–3 months ahead with free cancellation.",
+   "save": "Use a day spa or beach club instead of paying for 5-star nights.",
+   "conf": "med",
+   "src": [
+    "https://www.traveldojo.com/phuket/costs/",
+    "https://kohsamui-tours.com/blog/koh-samui-budget-costs",
+    "https://www.adventure-thailand.com/where-to-stay-in-bangkok/"
+   ],
+   "stars": 5
+  }
+ ],
+ "fares": [
+  {
+   "id": "bkk-usm",
+   "from": "Bangkok (BKK)",
+   "to": "Samui (USM)",
+   "mode": "flight",
+   "lo": 3100,
+   "hi": 5800,
+   "unit": "pp",
+   "mins": 75,
+   "tip": "Only Bangkok Airways flies it; bag included. Book 1–2 months ahead.",
+   "conf": "med",
+   "src": [
+    "https://asiatravelrules.com/bangkok-to-koh-samui/",
+    "https://www.airasia.com/flights/from-bangkok-bkk-to-koh-samui-usm/"
+   ]
+  },
+  {
+   "id": "bkk-urt-pgn",
+   "from": "Bangkok (DMK/BKK)",
+   "to": "Phangan via Surat Thani",
+   "mode": "flight",
+   "lo": 1500,
+   "hi": 2900,
+   "unit": "pp",
+   "mins": 420,
+   "tip": "Buy the flight plus joint bus+ferry ticket. Take a morning flight, especially on Friday.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/",
+    "https://fateatlas.com/en/p/bangkok-to-koh-tao-phangan-samui"
+   ]
+  },
+  {
+   "id": "urt-pgn",
+   "from": "Surat Thani airport (URT)",
+   "to": "Phangan (Thong Sala)",
+   "mode": "bus+ferry",
+   "lo": 600,
+   "hi": 900,
+   "unit": "pp",
+   "mins": 270,
+   "tip": "Raja car ferry about ฿600; Lomprayah catamaran about ฿800–900.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/"
+   ]
+  },
+  {
+   "id": "bkk-pgn-bus",
+   "from": "Bangkok (Khao San/Pinklao)",
+   "to": "Phangan",
+   "mode": "bus+ferry",
+   "lo": 1150,
+   "hi": 1750,
+   "unit": "pp",
+   "mins": 750,
+   "tip": "Overnight coach + catamaran via Chumphon, arrives about 10:30. Saves a hotel night.",
+   "conf": "high",
+   "src": [
+    "https://fateatlas.com/en/p/bangkok-to-koh-tao-phangan-samui",
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/",
+    "https://thailandtransfers.com/lomprayah-ferry-bus-koh-tao-phangan-samui/"
+   ]
+  },
+  {
+   "id": "bkk-tao-bus",
+   "from": "Bangkok (Pinklao)",
+   "to": "Koh Tao",
+   "mode": "bus+ferry",
+   "lo": 850,
+   "hi": 1550,
+   "unit": "pp",
+   "mins": 660,
+   "tip": "Lomprayah: slow boat ฿850, catamaran ฿1,250, VIP bus ฿1,550.",
+   "conf": "high",
+   "src": [
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao",
+    "https://thailandtransfers.com/lomprayah-ferry-bus-koh-tao-phangan-samui/"
+   ]
+  },
+  {
+   "id": "tao-bkk",
+   "from": "Koh Tao",
+   "to": "Bangkok (Pinklao)",
+   "mode": "bus+ferry",
+   "lo": 850,
+   "hi": 1550,
+   "unit": "pp",
+   "mins": 615,
+   "tip": "10:15 boat reaches Bangkok about 20:30. Leave a spare day before an international flight.",
+   "conf": "med",
+   "src": [
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao",
+    "https://thailandtransfers.com/lomprayah-ferry-bus-koh-tao-phangan-samui/"
+   ]
+  },
+  {
+   "id": "bkk-cjm-train",
+   "from": "Bangkok (Aphiwat)",
+   "to": "Chumphon",
+   "mode": "train",
+   "lo": 429,
+   "hi": 1230,
+   "unit": "pp",
+   "mins": 480,
+   "tip": "Sleeper berth about ฿730–1,230; book the lower berth early. Trains run late.",
+   "conf": "med",
+   "src": [
+    "https://fateatlas.com/en/p/bangkok-to-koh-tao-phangan-samui",
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/"
+   ]
+  },
+  {
+   "id": "bkk-tao-train",
+   "from": "Bangkok (Aphiwat)",
+   "to": "Koh Tao via Chumphon",
+   "mode": "train",
+   "lo": 1200,
+   "hi": 2000,
+   "unit": "pp",
+   "mins": 900,
+   "tip": "Night sleeper + morning boat (฿450–750). Allow 2 h slack at Chumphon.",
+   "conf": "low",
+   "src": [
+    "https://fateatlas.com/en/p/bangkok-to-koh-tao-phangan-samui",
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao"
+   ]
+  },
+  {
+   "id": "bkk-pgn-train",
+   "from": "Bangkok (Aphiwat)",
+   "to": "Phangan via Surat Thani",
+   "mode": "train",
+   "lo": 1300,
+   "hi": 2000,
+   "unit": "pp",
+   "mins": 990,
+   "tip": "Sleeper to Phun Phin, then van + ferry (฿450–600). Arrive about lunch.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/"
+   ]
+  },
+  {
+   "id": "cjm-tao",
+   "from": "Chumphon pier",
+   "to": "Koh Tao",
+   "mode": "ferry",
+   "lo": 450,
+   "hi": 750,
+   "unit": "pp",
+   "mins": 105,
+   "tip": "Catamaran 07:00/13:15 ฿750; slower ferry ฿450.",
+   "conf": "high",
+   "src": [
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao"
+   ]
+  },
+  {
+   "id": "tao-cjm",
+   "from": "Koh Tao",
+   "to": "Chumphon pier",
+   "mode": "ferry",
+   "lo": 450,
+   "hi": 750,
+   "unit": "pp",
+   "mins": 105,
+   "tip": "Catamaran 10:15 and 15:00; slow ferry 12:30.",
+   "conf": "high",
+   "src": [
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao"
+   ]
+  },
+  {
+   "id": "usm-pgn",
+   "from": "Samui (Bangrak)",
+   "to": "Phangan (Thong Sala)",
+   "mode": "ferry",
+   "lo": 350,
+   "hi": 550,
+   "unit": "pp",
+   "mins": 30,
+   "tip": "฿350 pier to pier, ฿550 with hotel vans. Last boat about 17:30.",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://siamwithme.com/2026/09/07/how-to-get-to-koh-phangan-ferry-options-from-koh-samui-and-the-mainland/",
+    "https://lomprayah.com/"
+   ]
+  },
+  {
+   "id": "pgn-usm",
+   "from": "Phangan (Thong Sala)",
+   "to": "Samui",
+   "mode": "ferry",
+   "lo": 350,
+   "hi": 550,
+   "unit": "pp",
+   "mins": 30,
+   "tip": "Book a day ahead in high season.",
+   "conf": "high",
+   "src": [
+    "https://siamwithme.com/2026/09/07/how-to-get-to-koh-phangan-ferry-options-from-koh-samui-and-the-mainland/",
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/"
+   ]
+  },
+  {
+   "id": "donsak-pgn",
+   "from": "Donsak pier",
+   "to": "Phangan",
+   "mode": "ferry",
+   "lo": 270,
+   "hi": 550,
+   "unit": "pp",
+   "mins": 150,
+   "tip": "Raja/Seatran car ferry ฿270–290; catamaran ฿550.",
+   "conf": "high",
+   "src": [
+    "https://siamwithme.com/2026/09/07/how-to-get-to-koh-phangan-ferry-options-from-koh-samui-and-the-mainland/"
+   ]
+  },
+  {
+   "id": "pgn-tao",
+   "from": "Phangan (Thong Sala)",
+   "to": "Koh Tao (Mae Haad)",
+   "mode": "ferry",
+   "lo": 450,
+   "hi": 800,
+   "unit": "pp",
+   "mins": 75,
+   "tip": "฿600 pier to pier, ฿450 slow ferry, ฿800 with hotel pickup. 08:30 boat is calm-time.",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao"
+   ]
+  },
+  {
+   "id": "tao-pgn",
+   "from": "Koh Tao",
+   "to": "Phangan",
+   "mode": "ferry",
+   "lo": 450,
+   "hi": 700,
+   "unit": "pp",
+   "mins": 75,
+   "tip": "Nothing sails after dark.",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/"
+   ]
+  },
+  {
+   "id": "usm-tao",
+   "from": "Samui",
+   "to": "Koh Tao",
+   "mode": "ferry",
+   "lo": 550,
+   "hi": 850,
+   "unit": "pp",
+   "mins": 150,
+   "tip": "฿700 pier to pier, ฿850 with hotel pickup, ฿550 slow ferry.",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao"
+   ]
+  },
+  {
+   "id": "tao-usm",
+   "from": "Koh Tao",
+   "to": "Samui",
+   "mode": "ferry",
+   "lo": 550,
+   "hi": 850,
+   "unit": "pp",
+   "mins": 120,
+   "tip": "Keep several hours spare before a flight.",
+   "conf": "med",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://thailandtransfers.com/lomprayah-ferry-bus-koh-tao-phangan-samui/"
+   ]
+  },
+  {
+   "id": "usm-bangrak",
+   "from": "Samui airport",
+   "to": "Bangrak pier",
+   "mode": "taxi",
+   "lo": 380,
+   "hi": 500,
+   "unit": "vehicle",
+   "mins": 15,
+   "tip": "Buy at the airport counter; van for 5–10 about ฿760; shared seat ฿140.",
+   "conf": "med",
+   "src": [
+    "https://www.getfromairport.com/koh-samui-airport/bangrak-big-buddha-pier",
+    "https://samui69.com/transport/koh-samui-airport-transfers"
+   ]
+  },
+  {
+   "id": "bkk-city-rail",
+   "from": "Suvarnabhumi (BKK)",
+   "to": "Bangkok city",
+   "mode": "train",
+   "lo": 15,
+   "hi": 45,
+   "unit": "pp",
+   "mins": 30,
+   "tip": "Airport Rail Link 05:30–midnight; change to BTS/MRT.",
+   "conf": "high",
+   "src": [
+    "https://thairouteguide.com/en/transport/suvarnabhumi-airport-to-bangkok/",
+    "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK"
+   ]
+  },
+  {
+   "id": "bkk-city-taxi",
+   "from": "Suvarnabhumi (BKK)",
+   "to": "Bangkok city",
+   "mode": "taxi",
+   "lo": 350,
+   "hi": 600,
+   "unit": "vehicle",
+   "mins": 50,
+   "tip": "Level 1 queue. Meter + ฿50 surcharge + tolls. Refuse fixed-price touts.",
+   "conf": "high",
+   "src": [
+    "https://thairouteguide.com/en/transport/suvarnabhumi-airport-to-bangkok/",
+    "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK"
+   ]
+  },
+  {
+   "id": "pgn-songthaew",
+   "from": "Thong Sala",
+   "to": "Beaches (Srithanu, Haad Rin…)",
+   "mode": "taxi",
+   "lo": 100,
+   "hi": 300,
+   "unit": "pp",
+   "mins": 25,
+   "tip": "Shared truck. No Grab/Bolt. Agree price; +฿50–100 at night, more on party nights.",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/getting-around-koh-phangan/"
+   ]
+  },
+  {
+   "id": "pgn-taxi",
+   "from": "Thong Sala",
+   "to": "Haad Rin (private car)",
+   "mode": "taxi",
+   "lo": 300,
+   "hi": 500,
+   "unit": "vehicle",
+   "mins": 35,
+   "tip": "Daytime price; ฿1,000+ is common late or on party nights.",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/getting-around-koh-phangan/"
+   ]
+  },
+  {
+   "id": "tao-songthaew",
+   "from": "Mae Haad",
+   "to": "Sairee / Chalok (shared)",
+   "mode": "taxi",
+   "lo": 100,
+   "hi": 200,
+   "unit": "pp",
+   "mins": 10,
+   "tip": "Confirm per person or per truck.",
+   "conf": "med",
+   "src": [
+    "https://siamwithme.com/2026/09/07/how-to-get-around-koh-tao/"
+   ]
+  },
+  {
+   "id": "tao-taxi",
+   "from": "Mae Haad",
+   "to": "Sairee (private truck)",
+   "mode": "taxi",
+   "lo": 300,
+   "hi": 500,
+   "unit": "vehicle",
+   "mins": 10,
+   "tip": "Farther bays ฿800–1,000.",
+   "conf": "med",
+   "src": [
+    "https://siamwithme.com/2026/09/07/how-to-get-around-koh-tao/",
+    "https://visitkohtao.org/detail-sub/3/19/43/getting-around-koh-tao/"
+   ]
+  },
+  {
+   "id": "pgn-scooter",
+   "from": "Koh Phangan",
+   "to": "Scooter rental",
+   "mode": "scooter",
+   "lo": 160,
+   "hi": 450,
+   "unit": "day",
+   "mins": 0,
+   "tip": "Only with a motorcycle licence + IDP category A, or insurance likely will not pay. Helmet; never leave passport.",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/getting-around-koh-phangan/",
+    "https://hibur-ins.co.il/thailand-travel-insurance/",
+    "https://hartrip.co.il/yaadim/thailand"
+   ]
+  },
+  {
+   "id": "tao-scooter",
+   "from": "Koh Tao",
+   "to": "Scooter rental",
+   "mode": "scooter",
+   "lo": 150,
+   "hi": 450,
+   "unit": "day",
+   "mins": 0,
+   "tip": "Steep sandy roads, not for learners. Car licence does not cover you or your insurance.",
+   "conf": "high",
+   "src": [
+    "https://siamwithme.com/2026/09/07/how-to-get-around-koh-tao/",
+    "https://visitkohtao.org/detail-sub/3/19/43/getting-around-koh-tao/",
+    "https://hibur-ins.co.il/thailand-travel-insurance/"
+   ]
+  },
+  {
+   "id": "pgn-longtail",
+   "from": "Phangan",
+   "to": "Private longtail (group)",
+   "mode": "ferry",
+   "lo": 6000,
+   "hi": 14000,
+   "unit": "group",
+   "mins": 330,
+   "tip": "Listings vary widely: get 2–3 local quotes, confirm seats, life jackets and weather refund.",
+   "conf": "low",
+   "src": [
+    "https://koh-phangan.fr/en/snorkeling-tour/",
+    "https://travelchill.net/tour/longtail-boat-koh-phangan-private-best-trip/",
+    "https://evendo.com/product/koh-phangan-private-longtail-boat-tour-with-snorkeling/120120-210951"
+   ]
+  },
+  {
+   "id": "tao-longtail",
+   "from": "Koh Tao",
+   "to": "Private longtail (group)",
+   "mode": "ferry",
+   "lo": 1500,
+   "hi": 4000,
+   "unit": "group",
+   "mins": 240,
+   "tip": "Half to full day. Confirm it can carry 8 with life jackets.",
+   "conf": "med",
+   "src": [
+    "https://kohme.delivery/en/blog/koh-tao-snorkeling-guide/",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/",
+    "https://siamwithme.com/2026/09/07/how-to-get-around-koh-tao/"
+   ]
+  },
+  {
+   "id": "chk-bottle",
+   "from": "Chaloklum",
+   "to": "Bottle Beach",
+   "mode": "ferry",
+   "lo": 150,
+   "hi": 150,
+   "unit": "pp",
+   "mins": 20,
+   "tip": "One way; last boats about 17:00, none in rough sea.",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/"
+   ]
+  }
+ ],
+ "places": {
+  "akuna": {
+   "lo": 2700,
+   "hi": 4900,
+   "unit": "room",
+   "best": "Book early for February.",
+   "know": "Kitchenettes; ฿2,000 cash deposit per unit. Check the walk to Chabad.",
+   "save": "Ask for a direct rate for 4 units.",
+   "book": "https://www.phanganakuna.com/",
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://www.google.com.my/travel/hotels/entity/ChoI0ZDHnZ-hvJKQARoNL2cvMTFjamc3bmQ3ehAB",
+    "https://www.phanganakuna.com/"
+   ]
+  },
+  "amaya": {
+   "lo": 2000,
+   "hi": 4000,
+   "unit": "room",
+   "best": "Book early for February.",
+   "know": "Price is from a December sample and an earlier estimate; check your dates.",
+   "save": "Compare the direct rate with booking sites.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://www.google.com.my/travel/hotels/entity/ChoInMOr4KSyvPKOARoNL2cvMTFtcXdqemxschAB"
+   ]
+  },
+  "chabadPhangan": {
+   "lo": 190,
+   "hi": 590,
+   "unit": "pp",
+   "stay": 75,
+   "best": "Sun–Thu 13:00–20:00; Friday 10:00–14:00; closed Shabbat.",
+   "know": "Friday is pickup only. Order Shabbat food online in advance; register early for dinner.",
+   "save": "Hummus ฿190–360 and sandwiches ฿170–340 are cheaper than mains (฿390–590).",
+   "book": "https://chabad-kohphangan.vercel.app/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://koshertraveling.co/en/koh-phangan/restaurant/chabad-koh-phangan-restaurant",
+    "https://chabad-kohphangan.vercel.app/"
+   ]
+  },
+  "haadrin": {
+   "lo": 200,
+   "hi": 200,
+   "unit": "entry",
+   "stay": 360,
+   "best": "Mon 22 Feb 2027, after your week.",
+   "know": "Entry paid at the gate. Rooms nearby double or triple, with minimum stays.",
+   "save": "Stay outside Haad Rin and share a songthaew.",
+   "book": "https://www.fullmoonpartythailand.com/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.fullmoonpartythailand.com/",
+    "https://www.fullmoonpartythailand.com/dates",
+    "https://kohphangan.com/where-to-stay-full-moon-party/"
+   ]
+  },
+  "halfmoon": {
+   "lo": 1500,
+   "hi": 3500,
+   "unit": "pp",
+   "stay": 480,
+   "best": "13 Feb beach club (from 15:00); 14 Feb forest, 22:00 to sunrise.",
+   "know": "Passport photo and ticket name must match. No refunds, no re-entry. 13 Feb is Shabbat until dark.",
+   "save": "2-night pass ฿3,500 vs ฿4,200 bought apart. Forest only ฿2,700.",
+   "book": "https://www.halfmoonfestival.com/halfmoon-festival-ticketdetails",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.halfmoonfestival.com/halfmoon-festival-ticketdetails",
+    "https://www.eventpop.me/e/186258"
+   ]
+  },
+  "bottle": {
+   "lo": 0,
+   "hi": 300,
+   "unit": "pp",
+   "stay": 240,
+   "best": "Morning, calm sea.",
+   "know": "No road. Trail is steep and badly signed (1–1.5 h); last boats about 17:00.",
+   "save": "Walk one way, boat back (฿150 each way).",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/"
+   ]
+  },
+  "thongsala": {
+   "lo": 350,
+   "hi": 800,
+   "unit": "pp",
+   "stay": 60,
+   "best": "Arrive an hour before Lomprayah.",
+   "know": "Samui ฿350, Koh Tao ฿600 (฿450 slow ferry); hotel pickup costs ฿200 more.",
+   "save": "Book pier-to-pier if your hotel is close.",
+   "book": "https://lomprayah.com/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://lomprayah.com/"
+   ]
+  },
+  "zenbeach": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 90,
+   "best": "Sunset; Friday drum circle, arrive by 17:30.",
+   "know": "Swimwear on: nudity fines apply. Very shallow at low tide.",
+   "save": "Free; eat at Mama Market about 500 m away.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/zen-beach-koh-phangan/"
+   ]
+  },
+  "orion": {
+   "lo": 200,
+   "hi": 200,
+   "unit": "pp",
+   "stay": 90,
+   "best": "Late afternoon, about 16:00–21:30.",
+   "know": "Times vary; ask if the steam room is included.",
+   "save": "One of the cheapest sauna + ice bath passes.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-spa/"
+   ]
+  },
+  "watpho": {
+   "lo": 100,
+   "hi": 130,
+   "unit": "pp",
+   "stay": 60,
+   "best": "About 13:00–18:30.",
+   "know": "Temple sauna: dress modestly, bring a towel; men and women separate.",
+   "save": "Cheapest wellness stop on the island.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/koh-phangan-spa/"
+   ]
+  },
+  "phaeng": {
+   "lo": 100,
+   "hi": 100,
+   "unit": "entry",
+   "stay": 150,
+   "best": "Morning; go for Domsila viewpoint.",
+   "know": "Falls are mostly dry in February; about 45 min up to the view.",
+   "save": "One park ticket, about ฿100; walk, no tour needed.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/"
+   ]
+  },
+  "thansadet": {
+   "lo": 100,
+   "hi": 100,
+   "unit": "entry",
+   "stay": 180,
+   "best": "Morning.",
+   "know": "Rough steep road: take a taxi, not a scooter. Little water in February.",
+   "save": "Share one private car (about ฿1,000–1,500 a day).",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/",
+    "https://kohphangan.com/getting-around-koh-phangan/"
+   ]
+  },
+  "kohma": {
+   "lo": 0,
+   "hi": 150,
+   "unit": "pp",
+   "stay": 150,
+   "best": "Snorkel at high tide; walk the sandbar at low tide.",
+   "know": "Bring water shoes.",
+   "save": "Free; mask hire ฿100–150 beats a boat trip.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/"
+   ]
+  },
+  "pantip": {
+   "lo": 40,
+   "hi": 150,
+   "unit": "pp",
+   "stay": 60,
+   "best": "19:00–21:00 is busiest; come earlier for a table.",
+   "know": "Cash, small notes. Not kosher.",
+   "save": "Full meal about ฿60–150.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.thaiholidayguide.com/attraction/phantip-night-food-market/",
+    "https://kohphangan.com/koh-phangan-this-week/"
+   ]
+  },
+  "satmarket": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 120,
+   "best": "Saturday about 16:00–22:00.",
+   "know": "Cash only. After Havdalah you still have a couple of hours.",
+   "save": "Free entry; dinner from stalls.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://kohphangan.com/koh-phangan-this-week/"
+   ]
+  },
+  "phukhaonoi": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 30,
+   "best": "Morning or late afternoon.",
+   "know": "Cover shoulders and knees; hours are not published.",
+   "save": "Free.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://thailand-explorer.com/blog/things-to-do-koh-phangan/"
+   ]
+  },
+  "bans": {
+   "lo": 1400,
+   "hi": 4000,
+   "unit": "room",
+   "best": "Book with the course to get the room rate.",
+   "know": "Breakfast varies by room. Suites ฿5,000–6,500, villas far more.",
+   "save": "Diving students: air-con ฿1,000, dorm bed ฿200.",
+   "book": "https://divingkohtao.eu/accommodation",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://divingkohtao.eu/accommodation",
+    "https://www.bansdivingresort.com/en/destinations/garden-standard/"
+   ]
+  },
+  "cabana": {
+   "lo": 6500,
+   "hi": 9900,
+   "unit": "room",
+   "best": "High season rate card: 20 Dec–30 Apr.",
+   "know": "Entry cottage villas; beach suites ฿14,500+. Many steps.",
+   "save": "Compare a booking-site rate with the official card.",
+   "book": "https://www.kohtaocabana.com/villa_detail/koi.html",
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.kohtaocabana.com/villa_detail/koi.html"
+   ]
+  },
+  "kohtao": {
+   "lo": 2500,
+   "hi": 3500,
+   "unit": "pp",
+   "stay": 240,
+   "best": "Morning, calm water.",
+   "know": "Medical form first; no flying for 18 h or more after. Check insurance covers diving.",
+   "save": "If you like it, ask if the fee counts toward Open Water.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://mythailandguide.com/destinations/koh-tao",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/"
+   ]
+  },
+  "nangyuan": {
+   "lo": 500,
+   "hi": 850,
+   "unit": "pp",
+   "stay": 150,
+   "best": "Day visitors 10:00–15:00; take an early boat.",
+   "know": "฿250 fee + taxi boat ฿250–600 return. No plastic bottles or fins.",
+   "save": "Join a round-island trip that includes the island fee.",
+   "book": "https://nangyuan.com",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://asiaroamer.com/en/koh-tao/koh-nang-yuan/",
+    "https://www.visit-thailand.org/islands/26-koh-tao/snorkelling-koh-tao-and-koh-nang-yuan"
+   ]
+  },
+  "johnsuwan": {
+   "lo": 50,
+   "hi": 100,
+   "unit": "entry",
+   "stay": 90,
+   "best": "Early morning or sunset.",
+   "know": "Steep rocky scramble with ropes; no flip-flops.",
+   "save": "Same visit includes Freedom Beach; bring water.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.visitthailandtoday.com/guides/things-to-do-in-koh-tao",
+    "https://mythailandguide.com/destinations/koh-tao"
+   ]
+  },
+  "sairee": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 180,
+   "best": "Sunset; fire shows from about 20:30.",
+   "know": "Some bars want a drink order for front seats.",
+   "save": "Watch the shows free; happy hour 17:00–19:00.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://lorenzigo.com/koh-tao-nightlife/"
+   ]
+  },
+  "sharkbay": {
+   "lo": 0,
+   "hi": 200,
+   "unit": "entry",
+   "stay": 150,
+   "best": "Before 09:00, calm day.",
+   "know": "Free from the small public beach; about ฿200 via the resort. Wear water shoes.",
+   "save": "Use the public beach if the sea is calm.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://asiaroamer.com/en/koh-tao/snorkeling/",
+    "https://www.visitthailandtoday.com/guides/things-to-do-in-koh-tao"
+   ]
+  },
+  "mangobay": {
+   "lo": 0,
+   "hi": 100,
+   "unit": "entry",
+   "stay": 120,
+   "best": "Calm morning, by boat.",
+   "know": "Steep road and long stairs by land; about ฿100 by land.",
+   "save": "See it on the round-island boat instead of going alone.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.visitthailandtoday.com/guides/things-to-do-in-koh-tao"
+   ]
+  },
+  "taoow": {
+   "lo": 10500,
+   "hi": 12950,
+   "unit": "pp",
+   "best": "Start the afternoon you arrive; 3–4 days.",
+   "know": "Max about 4 students per instructor. Medical form. Onyx teaches in Hebrew (SSI).",
+   "save": "Onyx ฿10,500, Ban’s ฿11,000 incl. discounted room; dorm can be ฿200.",
+   "book": "https://www.bansdivingresort.com/en/tour-item/open-water-diver/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.bansdivingresort.com/en/tour-item/open-water-diver/",
+    "https://kohtao-live.com/onyxdivers/",
+    "https://mythailandguide.com/destinations/koh-tao"
+   ]
+  },
+  "taofun": {
+   "lo": 1700,
+   "hi": 2400,
+   "unit": "pp",
+   "stay": 300,
+   "best": "07:00 boat is back by 11:45; afternoon 12:15–17:00.",
+   "know": "No flying for 18 h or more. Ask for a refresher after a long break.",
+   "save": "Multi-dive packs: about ฿800–900 a dive.",
+   "book": "https://www.bansdivingresort.com/en/fun-diving/dive-boats-schedule/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.bansdivingresort.com/en/fun-diving/dive-boats-schedule/",
+    "https://www.bansdivingresortkohtao.com/fun-diving.html",
+    "https://mythailandguide.com/destinations/koh-tao"
+   ]
+  },
+  "taoboat": {
+   "lo": 850,
+   "hi": 1250,
+   "unit": "pp",
+   "stay": 420,
+   "best": "Calm day; book 1–2 days ahead.",
+   "know": "Nang Yuan’s ฿250 is often not included.",
+   "save": "8 people: a private longtail can be ฿190–500 a head.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://kohme.delivery/en/blog/koh-tao-snorkeling-guide/",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/"
+   ]
+  },
+  "taoclimb": {
+   "lo": 2600,
+   "hi": 2600,
+   "unit": "pp",
+   "stay": 240,
+   "best": "Morning or afternoon half day.",
+   "know": "Taxi and gear included; beginners welcome.",
+   "save": "Ask for a group rate.",
+   "book": "https://goodtimethailand.com/climbing/discover-rock-climbing/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://goodtimethailand.com/climbing/discover-rock-climbing/"
+   ]
+  },
+  "jamahkiri": {
+   "lo": 700,
+   "hi": 2250,
+   "unit": "pp",
+   "stay": 180,
+   "best": "Afternoon; reserve ahead.",
+   "know": "Thai massage ฿700/h, oil ฿900; 3-hour packages about ฿1,950–2,250.",
+   "save": "A package costs less than the same treatments separately.",
+   "book": "https://www.jamahkiri.com/spa/spa-menu/",
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.jamahkiri.com/spa/spa-menu/",
+    "https://www.jamahkiri.com/cn/spa/spa-packages/"
+   ]
+  },
+  "maehaadpier": {
+   "lo": 600,
+   "hi": 850,
+   "unit": "pp",
+   "stay": 60,
+   "best": "Be at your company’s jetty an hour early.",
+   "know": "To Phangan ฿600, Samui ฿700, with hotel pickup ฿800–850.",
+   "save": "Book a day or two ahead in high season.",
+   "book": "https://lomprayah.com/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao"
+   ]
+  },
+  "bangrak": {
+   "lo": 350,
+   "hi": 700,
+   "unit": "pp",
+   "stay": 60,
+   "best": "Boats to Phangan from 08:00 to 17:30.",
+   "know": "Phangan ฿350, Koh Tao ฿700. Three Samui piers: check your ticket.",
+   "save": "One through ticket to Tao beats two legs (฿700 vs ฿950).",
+   "book": "https://lomprayah.com/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://thaipedia.asia/en/questions/samui-to-koh-phangan-koh-tao/",
+    "https://siamwithme.com/2026/09/07/how-to-get-to-koh-phangan-ferry-options-from-koh-samui-and-the-mainland/"
+   ]
+  },
+  "chabadSamui": {
+   "lo": 190,
+   "hi": 590,
+   "unit": "pp",
+   "stay": 75,
+   "best": "Check hours before Shabbat and order ahead.",
+   "know": "Menu adds 7% tax; steak is ฿1,690+.",
+   "save": "Hummus ฿190+, sandwiches ฿420–590.",
+   "book": "https://www.chabadkohsamui.com/en/menu",
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://koshertraveling.co/en/ko-samui/restaurant/citra-chabad-koh-samui",
+    "https://www.chabadkohsamui.com/en/menu"
+   ]
+  },
+  "japanikoSamui": {
+   "lo": 300,
+   "hi": 500,
+   "unit": "pp",
+   "stay": 75,
+   "best": "Sun–Thu from 12:00; Friday 11:00–16:00.",
+   "know": "Parve sushi and fish; salmon fillets ฿750.",
+   "save": "8-piece rolls ฿320–420; 4-roll platter ฿1,200 to share.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://koshertraveling.co/en/ko-samui/restaurant/japaniko"
+   ]
+  },
+  "baraca": {
+   "lo": 320,
+   "hi": 590,
+   "unit": "pp",
+   "stay": 75,
+   "best": "12:00–23:00; Friday closes 15:00.",
+   "know": "Kosher meat; sells Shabbat food to order.",
+   "save": "Chicken mains ฿320–390 are the cheaper choice.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://koshertraveling.co/en/ko-samui/restaurant/baraca-koh-samui"
+   ]
+  },
+  "kimpton": {
+   "lo": 14500,
+   "hi": 17300,
+   "unit": "room",
+   "best": "February average; weekends slightly cheaper in this sample.",
+   "know": "Converted from euros (Agoda average for 2).",
+   "save": "May–June rates are far lower, or stay on Phangan.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://stayversus.com/en/hotel/kimpton-kitalay-samui-by-ihg-koh-samui/prices/"
+   ]
+  },
+  "centara": {
+   "lo": 20000,
+   "hi": 22000,
+   "unit": "room",
+   "best": "February is its dearest month.",
+   "know": "Converted from euros (Agoda average for 2).",
+   "save": "A nearby 3–4 star costs a fraction; keeps the Chaweng location.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://stayversus.com/en/hotel/centara-reserve-samui-koh-samui/prices/"
+   ]
+  },
+  "angthong": {
+   "lo": 1900,
+   "hi": 2500,
+   "unit": "pp",
+   "stay": 480,
+   "best": "Dry season; park is open from 16 Dec. Book early.",
+   "know": "Tour ฿1,600–2,200 + ฿300 park fee in cash.",
+   "save": "From Samui the big boat is cheapest (฿1,600); from Phangan ฿2,200.",
+   "book": "https://angthongmarinepark.com/day-tours/speed-boat-day-tours-koh-phangan/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://angthongmarinepark.com/day-tours/speed-boat-day-tours-koh-phangan/",
+    "https://angthongmarinepark.com/ang-thong-tours-from-koh-samui/"
+   ]
+  },
+  "namuang": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 90,
+   "best": "Morning; flow is weak in February.",
+   "know": "Fall 1 free, small parking fee. You do not need a jeep to reach it.",
+   "save": "Ignore touts selling entry or jeep.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://blogger-thailand.com/article/10-koh-samui-sights-beyond-the-beach-fees-hours-and-routes"
+   ]
+  },
+  "samuiatv": {
+   "lo": 2200,
+   "hi": 3700,
+   "unit": "pp",
+   "stay": 210,
+   "best": "Morning, cooler trails.",
+   "know": "2 h ATV ฿1,890–3,200 per bike; with zipline about ฿3,700. Check insurance.",
+   "save": "Two on one ATV is cheaper per head (฿3,200 for two).",
+   "book": "https://kohsamuiatv.com/2-hours-atv-tours-koh-samui-jungle-waterfalls/",
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://kohsamuiatv.com/2-hours-atv-tours-koh-samui-jungle-waterfalls/",
+    "https://www.wildactionsamui.com/tours"
+   ]
+  },
+  "tarnim": {
+   "lo": 80,
+   "hi": 80,
+   "unit": "entry",
+   "stay": 60,
+   "best": "Morning.",
+   "know": "Steep road: hire a driver. Cash only.",
+   "save": "Combine with Na Muang in one driver loop.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.tedinthailand.com/koh-samui/things-to-do"
+   ]
+  },
+  "samuibuddha": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 45,
+   "best": "Early morning; tiles get very hot.",
+   "know": "Shoulders and knees covered, shoes off.",
+   "save": "Free; on the way to Bangrak pier.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://blogger-thailand.com/article/10-koh-samui-sights-beyond-the-beach-fees-hours-and-routes"
+   ]
+  },
+  "fisherman": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 150,
+   "best": "Friday walking street, about 17:00–23:00.",
+   "know": "Friday clashes with Shabbat.",
+   "save": "Eat at stalls; free entry.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://kohme.delivery/en/blog/koh-samui-nightlife-guide-2026/"
+   ]
+  },
+  "tamarind": {
+   "lo": 1765,
+   "hi": 6475,
+   "unit": "pp",
+   "stay": 150,
+   "best": "09:00–18:00; book ahead.",
+   "know": "Steam cave ฿1,500 plus 10% and 7%; 4 h package ฿5,500 plus the same.",
+   "save": "Steam-only visit gets the signature caves for a third of the price.",
+   "book": "https://www.tamarindsprings.com/en/spa-treatments",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.tamarindsprings.com/en/spa-treatments"
+   ]
+  },
+  "ark": {
+   "lo": 0,
+   "hi": 500,
+   "unit": "pp",
+   "stay": 180,
+   "best": "Fire shows 20:00–midnight.",
+   "know": "Free entry. Beach sunbed ฿300 and pool ฿500 minimum spend.",
+   "save": "Watch the fire show free; skip VIP tables.",
+   "book": "https://www.ark-bar.com/best-beach-club-koh-samui/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.ark-bar.com/best-beach-club-koh-samui/"
+   ]
+  },
+  "chabadBKK": {
+   "lo": 190,
+   "hi": 590,
+   "unit": "pp",
+   "stay": 75,
+   "best": "Order ahead for Shabbat.",
+   "know": "Near Khao San. Also sends food to other parts of Thailand.",
+   "save": "Thai dishes ฿100–210; schnitzel ฿420.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://koshertraveling.co/en/bangkok/restaurant/chabad-bangkok-meat-restaurant"
+   ]
+  },
+  "jdeli": {
+   "lo": 200,
+   "hi": 590,
+   "unit": "pp",
+   "stay": 75,
+   "best": "Good for a Sukhumvit layover.",
+   "know": "Mains about ฿490.",
+   "save": "Couscous ฿330 or hummus ฿200 are cheaper.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://koshertraveling.co/en/bangkok/restaurant/j-deli"
+   ]
+  },
+  "bkk_air": {
+   "lo": 45,
+   "hi": 600,
+   "unit": "pp",
+   "stay": 45,
+   "best": "Rail link 05:30–midnight.",
+   "know": "Price is the ride to town: train ฿15–45 each, taxi ฿350–600 per car.",
+   "save": "4 per taxi costs about ฿100–150 a head.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://thairouteguide.com/en/transport/suvarnabhumi-airport-to-bangkok/",
+    "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK"
+   ]
+  },
+  "usm_air": {
+   "lo": 140,
+   "hi": 500,
+   "unit": "pp",
+   "stay": 20,
+   "best": "Allow 90 minutes from landing to boat.",
+   "know": "Price is the transfer: shared seat ฿140 or car ฿380–500.",
+   "save": "A van for 8 (about ฿760) is under ฿100 each.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.getfromairport.com/koh-samui-airport/bangrak-big-buddha-pier",
+    "https://samui69.com/transport/koh-samui-airport-transfers"
+   ]
+  },
+  "hanuman": {
+   "lo": 1500,
+   "hi": 2900,
+   "unit": "pp",
+   "stay": 120,
+   "best": "Morning.",
+   "know": "10/18/32 platforms; hotel pickup included; 15–120 kg.",
+   "save": "The 18-platform course (฿2,200) saves ฿700.",
+   "book": "https://hanumanworldphuket.com/booking",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://hanumanworldphuket.com/packages/zipline"
+   ]
+  },
+  "andamanda": {
+   "lo": 1600,
+   "hi": 2200,
+   "unit": "entry",
+   "stay": 360,
+   "best": "10:00 opening.",
+   "know": "Adult ฿1,800; locker and towel extra.",
+   "save": "Online/card offers or show a Bangkok Airways boarding pass.",
+   "book": "https://www.andamandaphuket.com/booking",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.andamandaphuket.com/booking",
+    "https://www.andamandaphuket.com/index%2ephp/promotions"
+   ]
+  },
+  "wake": {
+   "lo": 1000,
+   "hi": 2500,
+   "unit": "pp",
+   "stay": 150,
+   "best": "Weekday.",
+   "know": "Beginner package with coach ฿2,500; 2 h cable ฿1,250.",
+   "save": "4 h (฿1,850) is better value if keen.",
+   "book": "https://phuketwakepark.com/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://phuketwakepark.com/"
+   ]
+  },
+  "seacanoe": {
+   "lo": 4750,
+   "hi": 5050,
+   "unit": "pp",
+   "stay": 600,
+   "best": "Afternoon to evening.",
+   "know": "Price is a night sea-canoe tour, not confirmed as John Gray’s; park fee ฿300 may be extra.",
+   "save": "Day canoe tour from ฿1,645 is cheaper but has no night float.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://bookphukettours.com/phuket-tours/"
+   ]
+  },
+  "tigermt": {
+   "lo": 500,
+   "hi": 900,
+   "unit": "pp",
+   "stay": 90,
+   "best": "Morning class, bring water.",
+   "know": "Range is for known Phuket camps; Tiger weekly pass ฿4,400.",
+   "save": "Small gyms about ฿300 a class.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://bookphukettours.com/muay-thai-phuket/"
+   ]
+  },
+  "muaythai": {
+   "lo": 1500,
+   "hi": 2000,
+   "unit": "pp",
+   "stay": 150,
+   "best": "Doors about 20:00, fights 21:00.",
+   "know": "Fight nights vary in quiet months.",
+   "save": "Stadium seat saves about ฿400 over ringside.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://bookphukettours.com/muay-thai-phuket/"
+   ]
+  },
+  "simon": {
+   "lo": 800,
+   "hi": 1000,
+   "unit": "pp",
+   "stay": 90,
+   "best": "18:00 show fits before a fight night.",
+   "know": "Cabaret in Patong.",
+   "save": "Book online.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://www.alwanitravel.com/things-to-do/phuket/shows-and-tickets",
+    "https://bookphukettours.com/muay-thai-phuket/"
+   ]
+  },
+  "railay": {
+   "lo": 1795,
+   "hi": 1795,
+   "unit": "pp",
+   "stay": 240,
+   "best": "Morning or afternoon half day.",
+   "know": "Max 4 climbers per guide; longtail to Railay extra.",
+   "save": "Join from Railay to skip transfers.",
+   "book": "https://bookkrabitours.com/krabi-tours/",
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://bookkrabitours.com/krabi-tours/"
+   ]
+  },
+  "hong": {
+   "lo": 8345,
+   "hi": 8345,
+   "unit": "group",
+   "stay": 360,
+   "best": "Feb, higher tide for the lagoon.",
+   "know": "Private longtail for 6–8. Park fee ฿300 each extra.",
+   "save": "About ฿1,040 each for 8 vs ฿1,495 shared.",
+   "book": "https://bookkrabitours.com/hong-islands-krabi/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://bookkrabitours.com/hong-islands-krabi/"
+   ],
+   "min": 6,
+   "max": 8
+  },
+  "phiphi": {
+   "lo": 2250,
+   "hi": 2500,
+   "unit": "pp",
+   "stay": 600,
+   "best": "Early boat.",
+   "know": "Tour ฿1,845–2,095 + ฿400 park fee. No swimming in Maya Bay.",
+   "save": "Compare private boat totals for 8.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://bookphukettours.com/phuket-tours/",
+    "https://bookkrabitours.com/krabi-tours/"
+   ]
+  },
+  "phangnga": {
+   "lo": 1950,
+   "hi": 2150,
+   "unit": "pp",
+   "stay": 600,
+   "best": "Morning.",
+   "know": "Tour ฿1,645–1,845 + ฿300 park fee.",
+   "save": "Big boat is cheapest and steadiest.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://bookphukettours.com/phuket-tours/"
+   ]
+  },
+  "khaolak": {
+   "lo": 4100,
+   "hi": 4400,
+   "unit": "pp",
+   "stay": 750,
+   "best": "Open 15 Oct–15 May.",
+   "know": "฿3,595 + ฿500 park fee, +฿300 Phuket transfer. Very long day.",
+   "save": "Book direct and stay in Khao Lak to skip the transfer.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://bookphukettours.com/phuket-tours/"
+   ]
+  },
+  "rayavadee": {
+   "lo": 16000,
+   "hi": 26000,
+   "unit": "room",
+   "best": "Book months ahead.",
+   "know": "Boat access only. Starting prices; February is higher.",
+   "save": "Mid-range Ao Nang rooms plus a longtail cost far less.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://thailandaddict.com/en/top10-hotels-krabi"
+   ]
+  },
+  "ent": {
+   "lo": 2500,
+   "hi": 3500,
+   "unit": "pp",
+   "stay": 480,
+   "best": "Book days ahead Nov–Feb.",
+   "know": "Half day ฿2,500, full day ฿3,500; pickup included.",
+   "save": "Half day gives the elephants for ฿1,000 less.",
+   "book": "https://elephantnaturepark.org/book-now/",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://elephantnaturepark.org/book-now/"
+   ]
+  },
+  "balloon": {
+   "lo": 8800,
+   "hi": 8800,
+   "unit": "pp",
+   "stay": 180,
+   "best": "05:30 pickup, about 45 min flight.",
+   "know": "Private basket for 2 is ฿30,000.",
+   "save": "Shared basket.",
+   "book": "https://www.balloonadventurethailand.com/flight-program/cnx-horizon.php",
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.balloonadventurethailand.com/flight-program/cnx-horizon.php"
+   ]
+  },
+  "cookcm": {
+   "lo": 1000,
+   "hi": 1200,
+   "unit": "pp",
+   "stay": 300,
+   "best": "Morning class with market visit.",
+   "know": "Old-city ฿1,000, farm ฿1,200.",
+   "save": "The city class is cheaper.",
+   "book": "https://www.asiascenic.com/",
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://www.ame-boheme.fr/en/things-to-do-chiang-mai"
+   ]
+  },
+  "inthanon": {
+   "lo": 300,
+   "hi": 400,
+   "unit": "entry",
+   "stay": 480,
+   "best": "Early; cold at the top.",
+   "know": "Park ฿300; royal chedis ฿100 extra. Tours ฿1,200–1,800+.",
+   "save": "Share a driver across the group.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "high",
+   "src": [
+    "https://www.ame-boheme.fr/en/things-to-do-chiang-mai",
+    "https://catalog.dnp.go.th/dataset/e1e0564c-6f4b-4988-979c-eecd4c742ee4/resource/8a4a3fae-27db-45a8-8365-71269755f4af/download/entrancefee020666.csv"
+   ]
+  },
+  "fahlanna": {
+   "lo": 800,
+   "hi": 3100,
+   "unit": "pp",
+   "stay": 120,
+   "best": "12:00–21:00.",
+   "know": "Packages about ฿2,300–3,100.",
+   "save": "Book a single treatment or online offer.",
+   "book": "https://fahlanna.com/",
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://siam-travel.com/chiang-mai/",
+    "https://www.visitchiangmai.co/touristrack/"
+   ]
+  },
+  "maetaeng": {
+   "lo": 2300,
+   "hi": 2500,
+   "unit": "pp",
+   "stay": 360,
+   "best": "Morning.",
+   "know": "Low water in February. One reseller price only.",
+   "save": "Compare operators; check insurance and helmets.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "low",
+   "src": [
+    "https://siam-travel.com/chiang-mai/"
+   ]
+  },
+  "sticky": {
+   "lo": 0,
+   "hi": 0,
+   "unit": "free",
+   "stay": 120,
+   "best": "Morning.",
+   "know": "No entry fee listed; cost is the transport.",
+   "save": "Share a driver and pair it with rafting.",
+   "book": null,
+   "checked": "2026-12",
+   "conf": "med",
+   "src": [
+    "https://catalog.dnp.go.th/dataset/e1e0564c-6f4b-4988-979c-eecd4c742ee4/resource/8a4a3fae-27db-45a8-8365-71269755f4af/download/entrancefee020666.csv",
+    "https://www.airasia.com/blog/thailand/chiang-mai/things-to-do-in-chiang-mai/"
+   ]
+  }
+ },
+ "deals": [
+  {
+   "id": "exit-chumphon",
+   "title": "Leave Tao by boat + bus instead of flying via Samui",
+   "saves": "about ฿2,500–4,500 per person",
+   "how": "Lomprayah 10:15 catamaran + bus to Bangkok, ฿1,250 (VIP ฿1,550), vs boat + flight about ฿3,800–6,600.",
+   "tradeoff": "About 10 h travel, arrives 20:30. Not for a same-night international flight.",
+   "where": [
+    "tao"
+   ],
+   "conf": "med",
+   "src": [
+    "https://www.visit-thailand.org/islands/26-koh-tao/getting-to-koh-tao",
+    "https://asiatravelrules.com/bangkok-to-koh-samui/"
+   ],
+   "kind": "swap"
+  },
+  {
+   "id": "in-surat",
+   "title": "Fly to Surat Thani, not Samui",
+   "saves": "about ฿2,000 per person each way",
+   "how": "Cheap flight from Bangkok plus a joint bus + ferry ticket bought as one booking.",
+   "tradeoff": "2–3 h longer and a smaller margin before Shabbat: take the first flights.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "med",
+   "src": [
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/",
+    "https://fateatlas.com/en/p/bangkok-to-koh-tao-phangan-samui"
+   ],
+   "kind": "swap"
+  },
+  {
+   "id": "night-bus",
+   "title": "Overnight bus + boat from Bangkok",
+   "saves": "about ฿2,000–4,000 per person plus one hotel night",
+   "how": "Coach about 21:00, on Phangan about 10:30 next day, ฿1,150–1,750.",
+   "tradeoff": "A night in a coach seat; keep valuables on you. Thursday night works for a Friday arrival.",
+   "where": [
+    "phangan",
+    "tao"
+   ],
+   "conf": "high",
+   "src": [
+    "https://fateatlas.com/en/p/bangkok-to-koh-tao-phangan-samui",
+    "https://destinationthailand.io/how-to-get-to-koh-phangan/",
+    "https://thailandtransfers.com/lomprayah-ferry-bus-koh-tao-phangan-samui/"
+   ],
+   "kind": "swap"
+  },
+  {
+   "id": "flight-early",
+   "title": "Book the Samui flight early",
+   "saves": "up to about ฿2,000 per person each way",
+   "how": "Only one airline: book 1–2 months ahead and pick early or late flights.",
+   "tradeoff": "Cheapest fares may be less flexible.",
+   "where": [
+    "samui"
+   ],
+   "conf": "low",
+   "src": [
+    "https://asiatravelrules.com/bangkok-to-koh-samui/",
+    "https://www.airasia.com/flights/from-bangkok-bkk-to-koh-samui-usm/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "dive-room",
+   "title": "Sleep where you dive on Tao",
+   "saves": "about ฿400 per room per night; ฿300 per dorm bed",
+   "how": "Ban’s student rate: air-con ฿1,000 instead of ฿1,400, dorm ฿200 instead of ฿500.",
+   "tradeoff": "Only for course students; fun-diver discount is smaller and only on dive days.",
+   "where": [
+    "tao"
+   ],
+   "conf": "high",
+   "src": [
+    "https://divingkohtao.eu/accommodation",
+    "https://www.bansdivingresort.com/en/destinations/garden-standard/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "ow-school",
+   "title": "Compare Open Water schools on what is included",
+   "saves": "about ฿500–2,000 per diver",
+   "how": "Onyx (Hebrew, SSI) ฿10,500; Ban’s ฿11,000 with discounted room; island range up to ฿12,950.",
+   "tradeoff": "none if class size stays about 4 per instructor. Do not pick on price alone.",
+   "where": [
+    "tao"
+   ],
+   "conf": "high",
+   "src": [
+    "https://kohtao-live.com/onyxdivers/",
+    "https://www.bansdivingresort.com/en/tour-item/open-water-diver/",
+    "https://mythailandguide.com/destinations/koh-tao"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "villa-8",
+   "title": "One 4-bedroom villa instead of 4 resort rooms",
+   "saves": "up to about ฿900 per person per night against pool-resort rooms",
+   "how": "Villas sleeping 8 run about ฿12,800–16,000 a night in high season (min 3 nights at some).",
+   "tradeoff": "No saving against ฿2,000 rooms. May be a taxi ride from Chabad, so check Shabbat walking.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "low",
+   "src": [
+    "https://kohphanganhomeproperty.com/property/29",
+    "https://dreamy-stay.com/stays/azure-villa",
+    "https://aspirevillas.com/villas/aspire-2/",
+    "https://kohphangan.com/koh-phangan-prices/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "direct-villa",
+   "title": "Book the villa direct",
+   "saves": "about ฿700 per person for 3 nights (where the platform adds ~14%)",
+   "how": "Find the owner’s own site and compare the total with Airbnb.",
+   "tradeoff": "Less platform protection: check licence, reviews and cancellation terms.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "low",
+   "src": [
+    "https://lafavelaphangan.com/blog/private-pool-villa-koh-phangan"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "avoid-fullmoon",
+   "title": "Keep the week clear of Full Moon and Haad Rin",
+   "saves": "about ฿1,000–2,000 per room per night",
+   "how": "Party is 22 Feb 2027. Rooms near it double or triple with 3–5 night minimums.",
+   "tradeoff": "No Full Moon Party; Half Moon on 13–14 Feb is the alternative.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "high",
+   "src": [
+    "https://www.fullmoonpartythailand.com/dates",
+    "https://kohphangan.com/where-to-stay-full-moon-party/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "halfmoon-pass",
+   "title": "Buy the Half Moon 2-night pass",
+   "saves": "฿700 per person if you want both nights",
+   "how": "฿3,500 instead of ฿1,500 + ฿2,700, from the organiser.",
+   "tradeoff": "Non-refundable. Beach night is Shabbat until dark.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "high",
+   "src": [
+    "https://www.halfmoonfestival.com/halfmoon-festival-ticketdetails"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "private-longtail",
+   "title": "Charter a longtail on Tao instead of 8 tour seats",
+   "saves": "about ฿350–700 per person",
+   "how": "Boat ฿1,500–4,000 split by 8, vs ฿850–950 a seat.",
+   "tradeoff": "No lunch or big-boat extras. Confirm capacity and life jackets.",
+   "where": [
+    "tao"
+   ],
+   "conf": "med",
+   "src": [
+    "https://kohme.delivery/en/blog/koh-tao-snorkeling-guide/",
+    "https://asiaroamer.com/en/koh-tao/snorkeling/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "charter-truck",
+   "title": "Hire one truck for the group",
+   "saves": "about ฿75–125 per person per ride",
+   "how": "Private car ฿300–500 each, so two for 8, vs ฿200 a head shared.",
+   "tradeoff": "Agree the price first; far or night rides cost more.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "low",
+   "src": [
+    "https://kohphangan.com/getting-around-koh-phangan/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "atm",
+   "title": "Withdraw large sums, with a Visa, pay in baht",
+   "saves": "about ฿750–1,000 per person in fees",
+   "how": "Fee is ฿250 (Visa) or ฿350 (Mastercard) each time: take 20,000 once, not 5,000 four times. Refuse home-currency conversion (2.6–12% extra).",
+   "tradeoff": "Carry and store more cash safely.",
+   "where": [
+    "phangan",
+    "tao",
+    "samui",
+    "bkk"
+   ],
+   "conf": "high",
+   "src": [
+    "https://thairate.com/en/guide/thai-atm-fees/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "esim",
+   "title": "Buy a Thai tourist eSIM at the network price",
+   "saves": "about ฿50–150 per person",
+   "how": "AIS/True 8 days ฿499 (True has a 10-day ฿349 package). Buy online or at official counters.",
+   "tradeoff": "Check the cheaper package’s data terms; phone must be unlocked.",
+   "where": [
+    "phangan",
+    "tao",
+    "bkk"
+   ],
+   "conf": "low",
+   "src": [
+    "https://pattaya-insider.com/guides/arriving-in-pattaya-sim-cash-apps/"
+   ],
+   "kind": "same"
+  },
+  {
+   "id": "local-wellness",
+   "title": "Use temple sauna and village massage",
+   "saves": "about ฿600+ per person per session",
+   "how": "Wat Pho sauna ฿100–130; Thai massage ฿300–400 vs resort spas at several times that.",
+   "tradeoff": "Simpler rooms; quality depends on the therapist, not the price.",
+   "where": [
+    "phangan",
+    "tao"
+   ],
+   "conf": "med",
+   "src": [
+    "https://kohphangan.com/koh-phangan-spa/",
+    "https://villaullassakohphangan.com/journal/thai-massage-on-koh-phangan-prices-menus-and-where-to-go/"
+   ],
+   "kind": "swap"
+  },
+  {
+   "id": "market-dinner",
+   "title": "Make some dinners market nights",
+   "saves": "about ฿150–250 per person per dinner",
+   "how": "Thong Sala markets ฿60–150 a meal vs ฿200–400 in restaurants. For those who eat non-kosher.",
+   "tradeoff": "Not kosher; cash only.",
+   "where": [
+    "phangan"
+   ],
+   "conf": "med",
+   "src": [
+    "https://www.thaiholidayguide.com/attraction/phantip-night-food-market/",
+    "https://destinationthailand.io/things-to-do-on-koh-phangan/",
+    "https://asiaroamer.com/en/koh-phangan/"
+   ],
+   "kind": "swap"
+  }
+ ]
+}

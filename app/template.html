@@ -336,6 +336,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
    <ol class="days" id="days"></ol>
    <button class="addbig" id="adddaybtn" type="button" hidden>+ Add a day</button>
    <p class="stay" id="stay"></p>
+   <div id="ways1" hidden></div>
    <div class="label">Notes for the group</div>
    <textarea id="notes" class="notes" aria-label="Notes" placeholder="Notes for the group"></textarea>
    <div class="btns" style="margin-bottom:20px"><button class="btn" id="copy" type="button">Copy itinerary</button></div>
@@ -348,6 +349,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
     <p class="note" id="osmstat"></p>
     <div class="osmrow" id="osmrow" hidden><span class="note" id="osmpers"></span><button class="linkbtn" type="button" id="osmref">Refresh places</button><button class="linkbtn" type="button" id="osmclr">Clear</button></div>
    </div>
+   <div class="exsort" id="exsort"><label><span>Sort</span><select id="exsortby"><option value="rec">Recommended</option><option value="price">Price: low to high</option><option value="near">Nearest</option></select></label><label><span>Price</span><select id="exprice"><option value="">Any price</option><option value="free">Free</option><option value="1">฿</option><option value="2">฿฿</option><option value="3">฿฿฿</option></select></label></div>
    <div class="exchips" id="exchips"></div>
    <p class="note" id="exhint"></p>
    <div class="grid" id="grid"></div>
@@ -541,6 +543,8 @@ tr:last-child td{border-bottom:0}
 .rates input{width:4.6em;border:0;border-radius:6px;background:var(--card2);padding:3px 6px;font-size:14px}
 @media(max-width:860px){.calc{grid-template-columns:1fr}.total{position:static;order:-1}}
 </style>
+<div class="fscrim" id="fscrim" hidden></div>
+<div class="fsheet" id="full" hidden role="dialog" aria-modal="true" aria-labelledby="fname"></div>
 <main>
 <section id="costs">
  <h2>About $<span id="hpp">–</span> per person.</h2>
@@ -552,9 +556,11 @@ tr:last-child td{border-bottom:0}
     <label class="f">Nights<input id="c_nts" type="number" min="1" value="6"></label>
     <label class="f">Kosher eaters<input id="c_kos" type="number" min="0" value="4"></label>
     <label class="f fw">Stay<select id="c_tier"><option value="35">Budget guesthouse</option><option value="80" selected>Comfortable hotel</option><option value="300">Pool villa</option><option value="425">Luxury resort</option><option value="">Custom</option></select></label>
+    <label class="f fw">Trip start (optional)<input id="c_start" type="date"></label>
    </div>
    <details class="more"><summary>More settings – rooms, food, transport, fees<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></summary>
     <div class="fields">
+     <label class="f">People per room<input id="c_ppr" type="number" min="1" max="10" value="2"></label>
      <label class="f">Rooms<input id="c_rms" type="number" min="1" value="4"></label>
      <label class="f">Per room per night ($)<input id="c_room" type="number" min="0" value="80"></label>
      <label class="f">Kosher food / day ($)<input id="c_kfd" type="number" min="0" value="40"></label>
@@ -574,6 +580,7 @@ tr:last-child td{border-bottom:0}
      <label class="f">Shabbat donation, pp ($)<input id="c_sh" type="number" min="0" value="0"></label>
      <label class="f">Buffer (%)<input id="c_buf" type="number" min="0" value="10"></label>
     </div>
+    <p class="note">A night uses that hotel’s price when there is one, otherwise “Per room per night”.</p>
     <p class="note">Vans seat 6, so 8 people need two. Shabbat meals at Chabad are usually free; a donation is voluntary.</p>
    </details>
    <div class="acts">
@@ -591,6 +598,7 @@ tr:last-child td{border-bottom:0}
    <p class="rates">Mid-Dec 2026 rates: $1 = <input id="r_thb" type="number" step=".01" value="34.0" aria-label="Baht per dollar"> THB, <input id="r_ils" type="number" step=".01" value="3.32" aria-label="Shekels per dollar"> ILS. Banks add 3–5%.</p>
   </div>
  </div>
+ <div id="ways2" hidden></div>
 </section>
 
 <style>
@@ -706,6 +714,52 @@ header .brand,.cs-pp{display:flex;align-items:center;min-height:44px}.cs-pp{flex
 .stylepick .styles{padding-inline-end:36px}
 }
 @media(max-width:860px) and (pointer:coarse){.leaflet-control-zoom{display:none}}
+</style>
+<style>
+/* ---- prices, full info sheet, ways to save ---- */
+.en{unicode-bidi:isolate}p.en,b.en{display:block}[dir=rtl] p.en,[dir=rtl] b.en{text-align:right}
+.cpr,.pprice{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.35}.cpr small,.pprice small{font-size:12px;color:var(--mute)}
+.pprice{all:unset;display:block;cursor:pointer;font-size:15px;padding:4px 0 0;text-decoration:underline dotted var(--mute);text-underline-offset:4px}.pprice:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent)}
+.cname{all:unset;cursor:pointer;display:block;width:100%;unicode-bidi:plaintext}.cname:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent)}
+.pbtns{display:flex;gap:6px}.pbtns .btn,.pp .pbtns .btn{flex:1;width:auto;margin-top:4px}
+.exsort{display:flex;gap:8px;margin:0 0 10px}.exsort label{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);background:var(--card);border-radius:10px;padding:0 4px 0 10px;box-shadow:var(--sh1)}[dir=rtl] .exsort label{padding:0 10px 0 4px}
+.exsort select{flex:1;height:36px;border:0;background:none;font-size:14px;color:var(--ink)}
+.fscrim{display:none}
+.fsheet{position:fixed;z-index:1250;top:52px;bottom:0;inset-inline-start:0;width:clamp(380px,32vw,460px);display:flex;flex-direction:column;background:var(--card);box-shadow:var(--sh3);border-inline-end:1px solid var(--line)}.fsheet[hidden]{display:none}
+.fbar{display:flex;justify-content:flex-end;align-items:center;padding:6px 10px;flex:none}.fbar .grab{display:none}
+.fx{border:0;background:var(--card2);width:36px;height:36px;border-radius:50%;font-size:15px}
+.fbody{overflow-y:auto;overscroll-behavior:contain;padding:0 20px calc(24px + env(safe-area-inset-bottom));flex:1}
+.fbody h3{font-size:24px;line-height:1.2;margin-top:6px;outline:0}.fbody .pph{margin-bottom:12px;flex:none}
+.fcat{margin:4px 0 0;font-size:13px;color:var(--mute)}.fdesc{margin:10px 0 0;font-size:15px;unicode-bidi:plaintext}
+.fprice{margin:16px 0 8px;padding:14px 16px;background:var(--card2);border-radius:14px}.fprice .amt{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}.fprice .sub,.frow .sub{font-size:13px;color:var(--mute)}
+.frow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.frow h4{margin:0;font-size:13px;font-weight:500;color:var(--mute);line-height:1.7}
+.src{font-size:12px;color:var(--mute);background:var(--card2);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.near{list-style:none;margin:-6px 0;padding:0}.near button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px}.near i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.near span{flex:1;unicode-bidi:plaintext}.near small{color:var(--mute)}
+.near button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent)}
+.frow .sub a{color:var(--blue)}#exopt[aria-expanded=true]{color:var(--blue)}
+.fsheet .ppadd{margin:16px 0 0}.fsheet .btns .btn{flex:1}
+.flinks{display:flex;flex-direction:column;margin-top:12px}.flink{display:flex;align-items:center;min-height:44px;color:var(--blue);text-decoration:none;font-weight:500;font-size:15px;border-bottom:1px solid var(--line)}.flink:last-child{border-bottom:0}
+.pedit{display:grid;grid-template-columns:1.3fr 1fr 1.6fr;gap:8px;margin-top:10px}.pedit label{display:grid;gap:4px;font-size:12px;color:var(--mute)}.pedit input,.pedit select{width:100%;height:44px;border:0;border-radius:10px;background:var(--card);padding:0 8px;font-size:16px;color:var(--ink)}
+.pedit>p,.pedit .btns{grid-column:1/-1;margin:0}.pedit .btns{align-items:center;flex-wrap:wrap}.pedit .err{color:light-dark(#D70015,#FF6961);font-size:13px}.pedit .err[hidden]{display:none}
+.ways{background:var(--card);border-radius:14px;box-shadow:var(--hl),var(--sh1);padding:0 16px}
+#ways1{margin-top:12px}#ways2{margin-top:20px}
+.ways summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:48px}.ways summary::-webkit-details-marker{display:none}
+.ways summary small{margin-inline-start:auto;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.ways summary::after{content:"";flex:none;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px}.ways details[open]>summary::after,.ways[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+.ways ul{list-style:none;margin:0;padding:0}.ways li{padding:12px 0;border-top:1px solid var(--line);font-size:14px}.ways li b{font-size:15px;font-weight:600}.ways li p{margin:4px 0 0}
+.ways .sv{color:light-dark(#1E7A34,#30D158);font-weight:600}.ways .sv small{color:var(--mute);font-weight:400}.ways .wc,.ways .wc span{color:var(--mute)}
+.swaps{border-top:1px solid var(--line)}.swaps summary{font-size:14px;color:var(--blue);font-weight:500}.swaps .sv{color:var(--ink)}
+@media(min-width:861px){#ways2 .ways ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
+.bk .fare span small{color:var(--mute);display:block;font-size:12px}
+@media(max-width:860px){
+.fscrim{display:block;position:fixed;inset:0;z-index:1240;background:#0006}.fscrim[hidden]{display:none}
+.fsheet{top:auto;width:auto;left:0;right:0;inset-inline-start:0;max-height:90vh;height:90dvh;border-radius:18px 18px 0 0;border:0}
+.fbar{position:relative;padding:4px 8px}.fbar .grab{display:block;position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}.fx{width:44px;height:44px}
+.fbody{padding:0 16px calc(24px + env(safe-area-inset-bottom))}.frow{grid-template-columns:88px minmax(0,1fr)}.near button{min-height:44px}
+.pprice,.cname{min-height:44px;padding-block:11px;box-sizing:border-box}
+.ways summary{min-height:52px}
+.exsort{display:none;flex-direction:column}.exsort.open{display:flex;animation:opt .25s var(--ease)}.exsort label{min-height:48px}.exsort label span{min-width:44px}.exsort select{height:44px;font-size:16px}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>

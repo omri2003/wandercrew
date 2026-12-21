@@ -11,7 +11,7 @@ function overlay(){const he=lang==='he'?HE:null;
  for(const[k,s]of Object.entries(S)){const h=he?.safety?.[k];s.n=h?.n||EN0.S[k].n;s.r=h?.r||EN0.S[k].r}
  for(const[k,c]of Object.entries(C))c.l=he?.cats?.[k]||EN0.C[k].l}
 const tk=k=>lang==='he'&&HE.tracks?.[k]||k;
-const SKIP='#routes,#tpls,#bld,#summary,#days,#t_days,#osmstat,#osmpers,#exmore,#findb,#stay,#sheet,#map,#levels,#c_acts,#t_bk,#cur,#t_pp,#t_grp,#hpp,#c_rn,#fct,#lang,#grid,#exchips,#friends,#curstyle,#s_pp,#exhint,#dayadd,#toast,#abt,.tl,[data-th],script,style';
+const SKIP='#routes,#tpls,#bld,#summary,#days,#t_days,#osmstat,#osmpers,#exmore,#findb,#stay,#sheet,#map,#levels,#c_acts,#t_bk,#cur,#t_pp,#t_grp,#hpp,#c_rn,#fct,#lang,#grid,#exchips,#friends,#curstyle,#s_pp,#exhint,#ways1,#ways2,#full,#dayadd,#toast,#abt,.tl,[data-th],script,style';
 const oT=new Map(),oA=new Map(),oH={};
 function i18nStatic(){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)||!n.nodeValue.trim()?2:1});let n;
@@ -27,7 +27,7 @@ const nmh=s=>esc(s).replace(/\(([^()]*[A-Za-z][^()]*)\)/g,'<bdi>($1)</bdi>');
 const CK='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',STAR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>',OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const DC=['#0071E3','#30B158','#FF9500','#AF52DE','#FF2D55','#00A6B4','#8E6E53'];
 const ALL=Object.keys(C);
-let st={r:'mine',d:null,cats:new Set(ALL),all:false,safe:false,q:'',cur:'USD',tab:'plan',src:'all',view:true,tpl:null,build:false};
+let st={r:'mine',d:null,cats:new Set(ALL),all:false,safe:false,q:'',cur:'USD',tab:'plan',src:'all',view:true,tpl:null,build:false,sort:'rec',price:''};
 let picks=new Set(),notes='',acts={},myRoute=null,me='',plans={};
 let firstVisit=true;try{const s=JSON.parse(localStorage.getItem(K+'')||'{}');firstVisit=!s.r;picks=new Set(s.picks||[]);notes=s.notes||'';acts=s.acts||{};myRoute=s.vote||null;me=s.me||'';plans=s.plans||{};st.tpl=s.tpl||null;
  if(s.r==='mine'||R.some(x=>x.id===s.r))st.r=s.r;
@@ -39,7 +39,7 @@ const save=()=>{try{localStorage.setItem(K+'',JSON.stringify({picks:[...picks],n
 /* ---------- durations and travel time ---------- */
 const HRS={thongsala:.5,maehaadpier:.5,bangrak:.5,zenbeach:1.5,orion:2,watpho:1.5,phaeng:2.5,thansadet:3,kohma:3,pantip:1.5,satmarket:1.5,phukhaonoi:.5,halfmoon:6,taoow:8,taofun:5,taoboat:7,sharkbay:2,mangobay:2,johnsuwan:2,sairee:2.5,taoclimb:4,jamahkiri:3,bkk_air:1,usm_air:.5,khaolak:13,seacanoe:9,phangnga:8,phiphi:8,angthong:8,kohtao:9,khaosok:24,gibbon:6,maetaeng:4,inthanon:8,ent:7,balloon:3,railay:4,tigercave:2,hanuman:3,wake:2,banyan:3,letsrelax:2,tamarind:3,haadrin:6,hong:4,racha:6,emerald:3,samuiatv:3,phiphidive:3,andamanda:4,crazyhorse:5,cookcm:4,muaythai:3,simon:2,bangla:3,ark:3,nimman:3,phiphiparty:4,sametnangshe:1.5,promthep:1,bigbuddha:1,oldtown:2,nightbazaar:2,sticky:2,doisuthep:2,bottle:3,namuang:2,tarnim:1.5,samuibuddha:1,fisherman:2,nangyuan:2,phranang:2,railayview:1.5,phiphiview:1,tigermt:2};
 const CATH={adv:3,nature:2,sight:1.5,kosher:1.5,veg:1,hotel:.5,spa:2,party:3};
-const dur=it=>it.h??HRS[it.id]??CATH[P[it.id]?.cat]??1.5;
+const dur=it=>it.h??stayH(it.id)??HRS[it.id]??CATH[P[it.id]?.cat]??1.5;
 const ISL=new Set(['phiphi','samui','phangan','tao','andaman']),ROADS=new Set(['samui','phangan','tao']);
 const hav=(a,b)=>{const r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,x=Math.sin(d1/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 function leg(a,b){const A=P[a],B=P[b],km=hav(A.ll,B.ll);let mode='car',min;
@@ -132,12 +132,12 @@ async function gInit(){if(!(CFG.supabaseUrl&&CFG.supabaseKey&&CFG.tripId))return
   G.sb.channel('trip-'+CFG.tripId).on('postgres_changes',{event:'*',schema:'public',table:'trip_votes',filter:'trip_id=eq.'+CFG.tripId},gLoad).subscribe();
   if(me)gPushMine();$('#livepill').hidden=false}catch(e){G.live=false;G.err=String(e?.message||e)}
  friends()}
-async function gLoad(){const{data,error}=await G.sb.from('trip_votes').select('member,kind,item,value').eq('trip_id',CFG.tripId);if(error){G.err=error.message;return}G.rows=data||[];friends();if(st.tab==='explore')explore();panel()}
-async function gPut(kind,item,value){if(!G.live||!me)return;const k={trip_id:CFG.tripId,member:me,kind,item};
- const{error}=value==null?await G.sb.from('trip_votes').delete().match(k):await G.sb.from('trip_votes').upsert({...k,value:String(value),updated_at:new Date().toISOString()});if(error)G.err=error.message}
+async function gLoad(){const{data,error}=await G.sb.from('trip_votes').select('member,kind,item,value,updated_at').eq('trip_id',CFG.tripId);if(error){G.err=error.message;return}G.rows=data||[];friends();priceChanged()}
+async function gPut(kind,item,value,at){if(!G.live||!me)return;const k={trip_id:CFG.tripId,member:me,kind,item};
+ const{error}=value==null?await G.sb.from('trip_votes').delete().match(k):await G.sb.from('trip_votes').upsert({...k,value:String(value),updated_at:at||new Date().toISOString()});if(error)G.err=error.message}
 let pushT;const pushPlan=()=>{clearTimeout(pushT);pushT=setTimeout(()=>gPut('plan',st.r,JSON.stringify(plans[st.r])),800)};
-function gPushMine(){picks.forEach(id=>gPut('place',id,'1'));if(myRoute)gPut('route','vote',myRoute);Object.keys(plans).forEach(r=>gPut('plan',r,JSON.stringify(plans[r])))}
-function gRows(){const who=me||T('You'),mine=[...picks].map(item=>({member:who,kind:'place',item})).concat(myRoute?[{member:who,kind:'route',item:'vote',value:myRoute}]:[]);
+function gPushMine(){picks.forEach(id=>gPut('place',id,'1'));if(myRoute)gPut('route','vote',myRoute);Object.entries(gp).forEach(([id,p])=>gPut('price',id,p.value,p.at));Object.keys(plans).forEach(r=>gPut('plan',r,JSON.stringify(plans[r])))}
+function gRows(){const who=me||T('You'),mine=[...picks].map(item=>({member:who,kind:'place',item})).concat(myRoute?[{member:who,kind:'route',item:'vote',value:myRoute}]:[],Object.entries(gp).map(([item,p])=>({member:who,kind:'price',item,value:p.value,updated_at:p.at})));
  return(G.live?G.rows.filter(r=>r.member!==me):[]).concat(mine)}
 const initials=n=>n.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const likers=id=>gRows().filter(r=>r.kind==='place'&&r.item===id).map(r=>r.member);
@@ -238,8 +238,8 @@ const lay=L.layerGroup().addTo(map),line=L.layerGroup().addTo(map),safe=L.layerG
 const LV=['','Calm','Normal care','Extra care','Avoid'],LC=['','#30B158','#FF9F0A','#FF6B2C','#FF3B30'],lv=i=>T(LV[i]);
 function safety(){safe.clearLayers();for(const[k,s]of Object.entries(S))L.circle(s.ll,{radius:k==='south'?90000:30000,color:LC[s.lv],weight:1.5,fillColor:LC[s.lv],fillOpacity:.14}).bindTooltip(`${esc(s.n)}: ${lv(s.lv)}`,{className:'sz',direction:'top'}).bindPopup(`<div class="pp" dir="auto"><div class="cat l${s.lv}">${lv(s.lv)}</div><h3>${esc(s.n)}</h3><p>${esc(s.r)}</p></div>`).addTo(safe)}
 const dayChips=id=>`<div class="dg">${plan().days.map((_,j)=>`<button type="button" data-addto="${id}" data-day="${j}" style="--dc:${dc(j)}">${j+1}</button>`).join('')}</div>`;
-function popup(id,rl){const p=P[id],c=C[p.cat];const where=(rl||[]).map(x=>`${T('Day {n}',{n:x.day})}${x.tr?' · '+tk(x.tr):''}`).join(', '),lk=likers(id);
- return `<div class="pp" dir="${lang==='he'?'rtl':'ltr'}" style="--c:${c.c}">${ppHTML(id)}<div class="cat">${catsOf(p).map(k=>esc(C[k].l)).join(' · ')}</div><h3>${nmh(p.n)}</h3>${where?`<div class="meta">${esc(where)}</div>`:''}<p>${esc(p.d)}</p>${p.pt?`<p><b>${esc(p.pt)}</b></p>`:''}${osmCredit(p)}<p class="meta">${T('About {h} there',{h:fmtD(Math.round(dur({id})*60))})}${S[p.z]?` · ${T('Area:')} <span class="l${S[p.z].lv}">${lv(S[p.z].lv)}</span>`:''}</p>${lk.length?`<p class="likes">★ ${esc(lk.join(', '))}</p>`:''}<div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><button class="btn alt" data-pick="${id}" type="button">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button></div>`}
+function popup(id,rl){const p=P[id],c=C[p.cat];const where=(rl||[]).map(x=>`${T('Day {n}',{n:x.day})}${x.tr?' · '+tk(x.tr):''}`).join(', '),lk=likers(id),pl=priceLine(priceOf(id)),hrs=hoursHTML(id,' · ');
+ return `<div class="pp" dir="${lang==='he'?'rtl':'ltr'}" style="--c:${c.c}">${ppHTML(id)}<div class="cat">${catsOf(p).map(k=>esc(C[k].l)).join(' · ')}</div><h3>${nmh(p.n)}</h3>${where?`<div class="meta">${esc(where)}</div>`:''}${pl?`<button type="button" class="pprice" data-info="${id}" data-edit>${pl}</button>`:''}<p class="meta">${T('About {h} there',{h:fmtD(Math.round(dur({id})*60))})}${S[p.z]?` · ${T('Area:')} <span class="l${S[p.z].lv}">${lv(S[p.z].lv)}</span>`:''}</p>${hrs?`<p class="meta">${hrs}</p>`:''}${osmCredit(p)}${lk.length?`<p class="likes">★ ${esc(lk.join(', '))}</p>`:''}<div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><div class="pbtns"><button class="btn" data-info="${id}" type="button">${T('Full info')}</button><button class="btn alt" data-pick="${id}" type="button">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button></div></div>`}
 const mk={};let shown=0;
 // popups open fully below the floating Search / Filters / Find bar
 const _adj=L.Popup.prototype._adjustPan,wrap=$('.mapwrap');L.Popup.prototype._adjustPan=function(){if(!wrap.classList.contains('pop')&&matchMedia('(max-width:860px)').matches){wrap.classList.add('pop');map.invalidateSize({animate:false})}const t=$('.mapwrap .top').getBoundingClientRect(),m=$('#map').getBoundingClientRect();this.options.autoPanPaddingTopLeft=[12,Math.max(12,t.bottom-m.top+10)];_adj.call(this)};
@@ -364,7 +364,7 @@ document.addEventListener('click',e=>{if(!e.target.isConnected)return;if(isOpen(
 const HM=$('#hmenu'),hOpen=o=>{reveal(HM,o,'translateY(-8px) scale(.96)');$('#morebtn').setAttribute('aria-expanded',o);if(o)HM.querySelector('a')?.focus()};
 $('#morebtn').onclick=()=>hOpen(!isOpen(HM));
 document.addEventListener('click',e=>{if(isOpen(HM)&&(e.target.closest('#hmenu a,#lang')||!e.target.closest('#hmenu,#morebtn')))hOpen(false)});
-$('#exopt').onclick=()=>{const o=!$('#osmbar').classList.contains('open');$('#osmbar').classList.toggle('open',o);$('#exopt').setAttribute('aria-expanded',o)};
+$('#exopt').onclick=()=>{const o=!$('#osmbar').classList.contains('open');$('#osmbar').classList.toggle('open',o);$('#exsort').classList.toggle('open',o);$('#exopt').setAttribute('aria-expanded',o)};
 $('#aboutbtn').onclick=e=>{const o=!$('#stylepick').classList.contains('about');$('#stylepick').classList.toggle('about',o);e.currentTarget.setAttribute('aria-expanded',o)};
 $('#srchb').onclick=()=>{setTab('explore');$('#exq').focus({preventScroll:true});$('#exq').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(isOpen(HM)){hOpen(false);$('#morebtn').focus();return}if(isOpen($('#dayadd'))){reveal($('#dayadd'),false);return}if(isOpen($('#sheet'))){openSheet(false);$('#fb').focus()}});
@@ -413,7 +413,7 @@ function dayHTML(r,d,i){const n=i+1,on=st.d===n,mine=st.r==='mine',main=d.items.
   const m=Math.round(dur(x.it)*60);rows+=stopHTML(x.it,i,x.k,`${hm(t)}–${hm(t+m)}`,1);t+=m});
  const end=t,late=main.length&&(end>22*60||end<toMin(d.start)),dt=r.days[i],empty=!d.items.length;
  const span=main.length?`<span class="span${late?' late':''}" dir="ltr">${hm(toMin(d.start))}–${hm(end)}${late?' ⚠':''}</span>`:'';
- return `<li class="day${on?' on':''}" style="--dc:${dc(i)}"><button class="dhd" type="button" data-day="${n}" aria-expanded="${on}"><span class="dnum">${n}</span><span><b>${esc(dt.t)}${dt.sh&&!/shabbat|שבת/i.test(dt.t)?`<span class="sabbath">${T('Shabbat')}</span>`:''}</b><small>${main.length?T(main.length===1?'{n} stop':'{n} stops',{n:main.length})+(tv?' · '+T('{t} travel',{t:fmtD(tv)}):''):T(mine?'No stops yet':'Free day')}${late?' · '+T('Long day – consider moving a stop'):''}</small></span><span class="dr"><span class="dcost"></span>${span}</span></button>
+ return `<li class="day${on?' on':''}" style="--dc:${dc(i)}"><button class="dhd" type="button" data-day="${n}" aria-expanded="${on}"><span class="dnum">${n}</span><span><b>${esc(dt.t)}${dt.sh&&!/shabbat|שבת/i.test(dt.t)?`<span class="sabbath">${T('Shabbat')}</span>`:''}</b><small>${tripDate(i)?esc(dayDate(i))+' · ':''}${main.length?T(main.length===1?'{n} stop':'{n} stops',{n:main.length})+(tv?' · '+T('{t} travel',{t:fmtD(tv)}):''):T(mine?'No stops yet':'Free day')}${late?' · '+T('Long day – consider moving a stop'):''}</small></span><span class="dr"><span class="dcost"></span>${span}</span></button>
  <div class="dwrap"><div><div class="dbody">${dt.x?`<p class="dmeta">${esc(dt.x)}</p>`:''}<p class="dmeta dbk"></p><div class="dmeta"><label>${T('Start')} <input type="time" value="${d.start}" data-start="${i}" aria-label="${T('Day {n} start time',{n})}"></label>${main.length>1?`<a href="https://www.google.com/maps/dir/${main.map(x=>P[x.it.id].ll.join(',')).join('/')}" target="_blank" rel="noopener">${T('Open day in Google Maps')}</a>`:''}</div>
  ${empty?`<p class="empty">${T('Nothing planned yet')}</p>`:''}
  ${main.length||trk.length?`<ol class="tl" data-tl="${i}">${rows}</ol>`:''}
@@ -422,7 +422,7 @@ function dayHTML(r,d,i){const n=i+1,on=st.d===n,mine=st.r==='mine',main=d.items.
  ${mine?`<div class="dtools"><button class="linkbtn" type="button" data-rename="${i}">${T('Rename day')}</button>${D>1?`<button class="linkbtn" type="button" data-rmday="${i}">${T('Remove day')}</button>`:''}</div>`:''}</div></div></div></li>`}
 function stopHTML(it,day,k,sub,isTime){const p=P[it.id],h=dur(it);
  return `<li class="stop${it.tr?' trk':''}${st.flash===it.id?' flash':''}" data-day="${day}" data-k="${k}" style="--c:${C[p.cat].c}"><span class="grip" aria-hidden="true" title="${T('Drag to reorder')}">⠿</span><span class="thumb" data-ph="${it.id}">${svg(p.cat)}${imgHTML(it.id)}</span>
- <span class="sinfo"><button type="button" class="go" data-go="${it.id}">${nmh(p.n)}</button><small>${isTime?`<span dir="ltr">${esc(sub)}</span>`:esc(sub)}${likers(it.id).length?' · ★'+likers(it.id).length:''}</small>
+ <span class="sinfo"><button type="button" class="go" data-info="${it.id}">${nmh(p.n)}</button><small>${isTime?`<span dir="ltr">${esc(sub)}</span>`:esc(sub)}${likers(it.id).length?' · ★'+likers(it.id).length:''}</small>
  <span class="sact"><select class="dur" data-dur="${day}:${k}" aria-label="${T('How long at {p}',{p:esc(p.n)})}">${[...new Set([...DURS,h])].sort((a,b)=>a-b).map(x=>`<option value="${x}"${x===h?' selected':''}>${x<1?x*60+T('m'):x+T('h')}</option>`).join('')}</select><select class="mv" data-mv="${day}:${k}" aria-label="${T('Move {p}',{p:esc(p.n)})}"><option value="">${T('Move to…')}</option>${plan().days.map((_,j)=>j===day?'':`<option value="${j}">${T('Day {n}',{n:j+1})}</option>`).join('')}</select></span></span><button class="x" type="button" data-rm="${day}:${k}" aria-label="${T('Remove {p}',{p:esc(p.n)})}">✕</button></li>`}
 function sortable(){if(!window.Sortable)return;document.querySelectorAll('#days .tl').forEach(el=>Sortable.create(el,{group:'day'+el.dataset.tl,handle:'.grip',draggable:'.stop',animation:150,ghostClass:'sortable-ghost',
  onEnd:e=>{const p=plan(),d=+e.to.dataset.tl,old=JSON.parse(JSON.stringify(p.days[d].items)),items=[];snap();
@@ -468,7 +468,7 @@ function osmOrder(){const k=lang+osmG;if(k===ordK)return ordIds;ordK=k;
  const o=Object.keys(P).filter(id=>P[id].src==='osm'),w=o.filter(id=>W[id]),nw=o.filter(id=>!W[id]),by=(a,b)=>coll.compare(P[a].n,P[b].n);return ordIds=w.sort(by).concat(nw.sort(by))}
 let exN=60,exSig='',exLast='';
 function explore(enter,quiet){
- $('#exhint').innerHTML=st.addDay!=null?`<b>${T('Adding to Day {n}',{n:st.addDay+1})}</b><button class="linkbtn" type="button" data-addchg>${T('Change')}</button>`:`<span class="tip">${T('Tap + on a place, then pick a day.')}</span>`;$('#exopt .dot').hidden=st.src==='all'&&st.view;
+ $('#exhint').innerHTML=st.addDay!=null?`<b>${T('Adding to Day {n}',{n:st.addDay+1})}</b><button class="linkbtn" type="button" data-addchg>${T('Change')}</button>`:`<span class="tip">${T('Tap + on a place, then pick a day.')}</span>`;$('#exopt .dot').hidden=st.src==='all'&&st.view&&st.sort==='rec'&&!st.price;
  const ex=st.cats.size<ALL.length?st.cats:new Set(),rl=roles(),q=st.q.toLowerCase(),cnt={};osmBar();
  /* "only what's on the map now" narrows everything except what you planned or liked; a search always looks everywhere */
  const vb=st.view&&PF&&!q&&map._loaded?map.getBounds():null,lc={};for(const r of gRows())if(r.kind==='place')lc[r.item]=(lc[r.item]||0)+1;
@@ -477,18 +477,18 @@ function explore(enter,quiet){
  $('#exviewrow').hidden=!PF;$('#exview').checked=st.view;
  $('#exchips').innerHTML=`<button type="button" data-exc="" aria-pressed="${!ex.size}">${T('All')} <small>${vis.length}</small></button>`+ALL.map(k=>`<button type="button" data-exc="${k}" aria-pressed="${ex.has(k)}" style="--c:${C[k].c}"><i></i>${esc(C[k].l)} <small>${cnt[k]||0}</small></button>`).join('');
  /* order: planned/liked, then curated, then OpenStreetMap places (with a Wikipedia page first, then A-Z). Only the first exN become cards. */
- const hit=id=>(!ex.size||catsOf(P[id]).some(c=>ex.has(c)))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q)),mine=[],cur=[],osm=[];
+ const prow=priceRows(),lvl=st.price?priceLevels(prow).lv:null,hit=id=>(!lvl||lvl[id]===st.price)&&(!ex.size||catsOf(P[id]).some(c=>ex.has(c)))&&(!q||(P[id].n+' '+P[id].d+' '+EN0.P[id].n+' '+EN0.P[id].d).toLowerCase().includes(q)),mine=[],cur=[],osm=[];
  for(const id of vis)if(hit(id))(lc[id]||rl[id]?mine:P[id].src==='osm'?osm:cur).push(id);
  const rank=(a,b)=>(lc[b]||0)-(lc[a]||0)||(!!rl[b])-(!!rl[a])||(P[b].pr||0)-(P[a].pr||0);mine.sort(rank);cur.sort(rank);
  let os=osm;if(osm.length){const ord=osmOrder(),at=new Set(osm);os=ord.filter(id=>at.has(id))}
  if(q){const pre=id=>P[id].n.toLowerCase().startsWith(q);os=os.filter(pre).concat(os.filter(id=>!pre(id)))}
- const all=mine.concat(cur,os),sig=[...ex]+'|'+q+'|'+st.src+'|'+!!vb+'|'+(vb?[vb.getSouth(),vb.getNorth(),vb.getWest(),vb.getEast()].map(x=>x.toFixed(1)):'');
+ const all=sortIds(mine.concat(cur,os),prow),sig=[...ex]+'|'+st.sort+st.price+q+'|'+st.src+'|'+!!vb+'|'+(vb?[vb.getSouth(),vb.getNorth(),vb.getWest(),vb.getEast()].map(x=>x.toFixed(1)):'');
  if(sig!==exSig){exSig=sig;exN=60}
  const ids=all.slice(0,exN),lsig=lang+exN+ids.join();if(quiet&&lsig===exLast)return;exLast=lsig;
  $('#exmore').hidden=all.length<=exN&&all.length<=60;$('#exmore').innerHTML=all.length>60||all.length>exN?`<span class="note">${T('Showing {a} of {b}',{a:ids.length,b:all.length})}</span>${all.length>exN?`<button class="btn alt" type="button" data-exmore>${T('Show more')}</button>`:''}`:'';
  $('#grid').innerHTML=ids.length?ids.map(id=>{const p=P[id],c=C[p.cat],r=rl[id],lk=likers(id);
-  return `<article class="card2" style="--c:${c.c}"><button class="ph" type="button" data-go="${id}" data-ph="${id}" aria-label="${T('Show {p} on the map',{p:esc(p.n)})}">${svg(p.cat)}${r?`<span class="inday">${T('Day {n}',{n:[...new Set(r.map(x=>x.day))].join(', ')})}</span>`:''}<span class="cr">${credHTML(id)}</span>${imgHTML(id)}</button>
-  <div class="body"><span class="cat">${catsOf(p).map(k=>esc(C[k].l)).join(' · ')}${p.src==='osm'?' <span class="osmtag" title="© OpenStreetMap contributors">OSM</span>':''}</span><h4>${nmh(p.n)}</h4><span class="meta">${p.pt?esc(p.pt.replace(/ \((est|הערכה)\.?\)/,''))+' · ':''}${fmtD(Math.round(dur({id})*60))}${S[p.z]?` · <span class="l${S[p.z].lv}">●</span> ${esc(S[p.z].n.split(' (')[0])}`:''}</span>${lk.length?`<span class="likes">★ ${esc(lk.slice(0,4).join(', '))}${lk.length>4?' +'+(lk.length-4):''}</span>`:''}
+  return `<article class="card2" style="--c:${c.c}"><button class="ph" type="button" data-info="${id}" data-ph="${id}" aria-label="${T('Full info: {p}',{p:esc(p.n)})}">${svg(p.cat)}${r?`<span class="inday">${T('Day {n}',{n:[...new Set(r.map(x=>x.day))].join(', ')})}</span>`:''}<span class="cr">${credHTML(id)}</span>${imgHTML(id)}</button>
+  <div class="body"><span class="cat">${catsOf(p).map(k=>esc(C[k].l)).join(' · ')}${p.src==='osm'?' <span class="osmtag" title="© OpenStreetMap contributors">OSM</span>':''}</span><h4><button type="button" class="cname" data-info="${id}">${nmh(p.n)}</button></h4>${(l=>l?`<span class="cpr">${l}</span>`:'')(priceLine(priceOf(id,prow)))}<span class="meta">${fmtD(Math.round(dur({id})*60))}${S[p.z]?` · <span class="l${S[p.z].lv}">●</span> ${esc(S[p.z].n.split(' (')[0])}`:''}</span>${lk.length?`<span class="likes">★ ${esc(lk.slice(0,4).join(', '))}${lk.length>4?' +'+(lk.length-4):''}</span>`:''}
   <div class="row"><button class="btn" type="button" data-pickday="${id}">+ ${st.addDay!=null?T('Day {n}',{n:st.addDay+1}):T('Add to day')}</button><button class="star liketxt" type="button" data-pick="${id}" aria-pressed="${picks.has(id)}" aria-label="${T('Like {p}',{p:esc(p.n)})}">${picks.has(id)?'★':'☆'}</button></div></div></article>`}).join(''):`<p class="note">${T('Nothing matches')}</p>`;
  watchPhotos($('#grid'));
  const g=$('#grid');g.classList.remove('stagger');if(enter&&!calm){g.querySelectorAll('.card2').forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)));void g.offsetWidth;g.classList.add('stagger')}
@@ -541,44 +541,59 @@ const v=id=>Math.max(0,+$(id).value||0),CI=()=>[...document.querySelectorAll('#c
 function saveCI(){try{const o={};CI().forEach(e=>o[e.id]=e.value);localStorage.setItem(K+'ci',JSON.stringify(o))}catch(e){}}
 try{const o=JSON.parse(localStorage.getItem(K+'ci')||'{}');CI().forEach(e=>{if(o[e.id]!=null)e.value=o[e.id]})}catch(e){}
 const fmt=x=>{const n=Math.round(x*({USD:1,THB:v('#r_thb'),ILS:v('#r_ils')})[st.cur]);return st.cur==='USD'?'$'+n.toLocaleString():(st.cur==='ILS'?'₪':'฿')+n.toLocaleString()};
-function actList(){const seen=new Set(),out=[];plan().days.forEach(d=>d.items.forEach(it=>{const p=P[it.id];if(!(p.pr||p.src==='osm')||seen.has(it.id))return;seen.add(it.id);out.push([it.id,!it.tr])}));return out}
-function calcRows(){const ppl=v('#c_ppl')||1;$('#c_rn').textContent=route().name;
- $('#c_acts').innerHTML=actList().map(([id,tg])=>{const s=acts[st.r+'|'+id]||{on:true,pr:P[id].pr??''},nn=Math.min(s.n??(tg?ppl:3),ppl);return `<tr data-a="${id}" data-tg="${+tg}"><td><input type="checkbox" aria-label="${T('Book {p}',{p:esc(P[id].n)})}" ${s.on?'checked':''}></td><td>${nmh(P[id].n)}<div class="note">${esc(P[id].pt||(P[id].src==='osm'?T('No price from OpenStreetMap – add yours'):''))}${tg?'':' · '+T('split track')}</div></td><td><input type="number" min="0" value="${s.pr}" aria-label="${T('Price per person')}"></td><td><input type="number" min="0" value="${nn}" aria-label="${T('People going')}"></td></tr>`}).join('')}
+function actList(){const seen=new Set(),out=[];plan().days.forEach(d=>d.items.forEach(it=>{const p=P[it.id];if(['hotel','pier','air'].includes(p.cat)||/* beds, boats and flights are not activities */!(p.pr||p.src==='osm'||priceOf(it.id)?.lo!=null)||seen.has(it.id))return;seen.add(it.id);out.push([it.id,!it.tr])}));return out}
+/* the default per-person price ($) of a planned activity. Meals and nights out already have their own budget lines,
+   so only a price the trip list or the group put there counts for those. */
+function actPrice(id,n,rows){const p=P[id],pr=priceOf(id,rows);if(!pr||pr.lo==null||pr.note||['kosher','veg','party'].includes(p.cat)&&pr.src!=='group')return{def:p.pr??'',pr};
+ return{def:Math.round(toUSD(perHead(pr,v('#c_ppr')||2,n||1),pr.cur)),pr}}
+function calcRows(){const ppl=v('#c_ppl')||1,rows=priceRows();$('#c_rn').textContent=route().name;
+ $('#c_acts').innerHTML=actList().map(([id,tg])=>{const s=acts[st.r+'|'+id]||{on:true},nn=Math.min(s.n??(tg?ppl:3),ppl),{def,pr}=actPrice(id,nn,rows);
+  if(s.o===undefined&&s.pr!==undefined&&s.pr!==''&&s.pr!==(P[id].pr??''))s.o=s.pr;/* a price typed before this version */
+  const note=pr&&!pr.note&&pr.lo!=null?`${priceLine(pr)}${pr.src==='curated'&&pr.conf!=='low'?' <small>'+srcTxt(pr)+'</small>':''}`:esc(P[id].pt||(P[id].src==='osm'?T('No price from OpenStreetMap – add yours'):''));
+  return `<tr data-a="${id}" data-tg="${+tg}" data-def="${def}" data-src="${pr?.src||''}"><td><input type="checkbox" aria-label="${T('Book {p}',{p:esc(P[id].n)})}" ${s.on?'checked':''}></td><td>${nmh(P[id].n)}<div class="note">${note}${tg?'':' · '+T('split track')}</div></td><td><input type="number" min="0" value="${s.o??def}" aria-label="${T('Price per person')}"></td><td><input type="number" min="0" value="${nn}" aria-label="${T('People going')}"></td></tr>`}).join('')}
 let lastD,dcs=[];
 function calc(){const D=plan().days.length;if(lastD!=null&&D!==lastD)$('#c_nts').value=Math.max(1,D-1);lastD=D;calcRows();sum()}
 function sum(){
  const ppl=v('#c_ppl')||1,p=plan(),D=p.days.length,nts=v('#c_nts'),vans=Math.ceil(ppl/6),rows={};
- $('#c_acts').querySelectorAll('tr').forEach(tr=>{const[c,pr,n]=tr.querySelectorAll('input'),d=tr.dataset.tg==='1'?ppl:3,a={on:c.checked,pr:pr.value===''?'':+pr.value||0};if(+n.value!==Math.min(d,ppl))a.n=+n.value;acts[st.r+'|'+tr.dataset.a]=a;rows[tr.dataset.a]={on:c.checked,pr:+pr.value||0,n:+n.value||0,unk:P[tr.dataset.a].src==='osm'&&!+pr.value}});save();saveCI();
- const kos=Math.min(v('#c_kos'),ppl),night=v('#c_rms')*v('#c_room')/ppl,food=(kos*v('#c_kfd')+(ppl-kos)*v('#c_ofd'))/ppl;let trk=0;
+ const prow=priceRows(),ppr=v('#c_ppr')||2;
+ $('#c_acts').querySelectorAll('tr').forEach(tr=>{const[c,pr,n]=tr.querySelectorAll('input'),d=tr.dataset.tg==='1'?ppl:3,id=tr.dataset.a,a={on:c.checked};
+  if(pr.value===tr.dataset.def){const def=String(actPrice(id,+n.value,prow).def);if(def!==tr.dataset.def)pr.value=tr.dataset.def=def}else a.o=pr.value===''?'':+pr.value||0;
+  if(+n.value!==Math.min(d,ppl))a.n=+n.value;acts[st.r+'|'+id]=a;rows[id]={on:c.checked,pr:+pr.value||0,n:+n.value||0,unk:P[id].src==='osm'&&pr.value==='',typ:tr.dataset.src==='typical'&&a.o===undefined}});save();saveCI();
+ const kos=Math.min(v('#c_kos'),ppl),
+ /* each night: that base's hotel price, else the chosen Stay level */
+ nights=nightHotels(nts).map(id=>{const pr=id&&priceOf(id,prow);if(!pr||pr.lo==null||pr.note)return{x:v('#c_rms')*v('#c_room')/ppl};
+  return{x:toUSD(pr.unit==='room'?mid(pr)*v('#c_rms')/ppl:perHead(pr,ppr,ppl),pr.cur),typ:pr.src==='typical'?1:0}}),food=(kos*v('#c_kfd')+(ppl-kos)*v('#c_ofd'))/ppl;let trk=0;
  // per person: together stops, a night's share of the room (the last day has no night) and food; split tracks are priced apart
- dcs=p.days.map((d,i)=>{const o={a:0,x:0,s:i<Math.min(nts,D-1)?night:0,f:food,unk:false};d.items.forEach(it=>{const r=rows[it.id];if(!r||!r.on)return;if(it.tr){o.x+=r.pr;trk+=r.pr*r.n/ppl}else o.a+=r.pr*r.n/ppl;if(r.unk)o.unk=true});return o});
+ dcs=p.days.map((d,i)=>{const o={a:0,x:0,s:i<Math.min(nts,D-1)?nights[i].x:0,f:food,unk:false,typ:i<Math.min(nts,D-1)&&nights[i].typ?nights[i].x:0};d.items.forEach(it=>{const r=rows[it.id];if(!r||!r.on)return;if(it.tr){o.x+=r.pr;trk+=r.pr*r.n/ppl;if(r.typ)o.typ+=r.pr*r.n/ppl}else o.a+=r.pr*r.n/ppl;if(r.typ)o.typ+=r.pr*r.n/ppl;if(r.unk)o.unk=true});return o});
+  const legs=fareLegs(),typSum=(dcs.reduce((a,o)=>a+o.typ,0)+nights.slice(Math.max(0,D-1)).reduce((a,o)=>a+(o.typ?o.x:0),0))*(1+v('#c_buf')/100),approx=typSum>0||legs.length?'≈ ':'';
  const sd=dcs.reduce((a,o)=>a+o.a+o.s+o.f,0),pp=x=>x*ppl,
-  parts=[['Stay',pp(dcs.reduce((a,o)=>a+o.s,0))+Math.max(0,nts-(D-1))*night*ppl],
+  parts=[['Stay',pp(dcs.reduce((a,o)=>a+o.s,0))+pp(nights.slice(Math.max(0,D-1)).reduce((a,o)=>a+o.x,0))],
   ['Food',pp(food)*D+kos*v('#c_sh')],
   ['Activities',pp(dcs.reduce((a,o)=>a+o.a,0)+trk)],
   ['Vans & transfers',vans*(v('#c_van')*v('#c_vd')+v('#c_xfer')*2)],
-  ['Boats & park fees',(v('#c_fer')+v('#c_park'))*ppl],
+  ...(legs.length?[...legs.map(l=>[`${ltr(esc(ZN[l.a]+' → '+ZN[l.b]))} <small>${en(l.f.mode)}</small>`,pp(toUSD(mid(l.f),PR.cur)),1]),['Park & marine fees',v('#c_park')*ppl]]:[['Boats & park fees',(v('#c_fer')+v('#c_park'))*ppl]]),
   ['Nights out',v('#c_pn')*Math.min(v('#c_pp'),ppl)*v('#c_pnp')],
   ['Insurance, SIM, tips',(v('#c_ins')+v('#c_sim')+(v('#c_tip')+v('#c_ldr'))*D)*ppl]];
  const sub=parts.reduce((a,x)=>a+x[1],0),buf=sub*v('#c_buf')/100;parts.push(['Buffer',buf]);
  const tot=sub+buf,max=Math.max(...parts.map(x=>x[1]),1),f=fmt;
- $('#t_pp').textContent=f(tot/ppl);$('#s_pp').textContent=f(tot/ppl);if(document.activeElement!==$('#s_ppl'))$('#s_ppl').value=ppl;$('#t_grp').textContent=T('per person · {t} for {n} people',{t:f(tot),n:ppl});$('#hpp').textContent=Math.round(tot/ppl).toLocaleString();
- $('#t_bk').innerHTML=parts.map(([k,x])=>`<div><span>${T(k)}</span><i style="--w:${x/max*100}%"></i><span>${f(x/ppl)}</span></div>`).join('')+`<p class="note">${T(vans>1?'Per person. {v} vans for {n} people.':'Per person. {v} van for {n} people.',{v:vans,n:ppl})}</p>`;
+ $('#t_pp').textContent=approx+f(tot/ppl);$('#s_pp').textContent=approx+f(tot/ppl);if(document.activeElement!==$('#s_ppl'))$('#s_ppl').value=ppl;$('#t_grp').textContent=T('per person · {t} for {n} people',{t:f(tot),n:ppl});$('#hpp').textContent=Math.round(tot/ppl).toLocaleString();
+ $('#t_bk').innerHTML=parts.map(([k,x,html])=>`<div${html?' class="fare"':''}><span>${html?k:T(k)}</span><i style="--w:${x/max*100}%"></i><span>${f(x/ppl)}</span></div>`).join('')+`<p class="note">${T(vans>1?'Per person. {v} vans for {n} people.':'Per person. {v} van for {n} people.',{v:vans,n:ppl})}</p>`+(typSum>0?`<p class="note est">${T('Estimate: {x} of this comes from typical prices, not these places’ own.',{x:fmt(typSum)})}</p>`:'')+(legs.length?`<p class="note">${T('Island moves use the middle of each fare range.')}</p>`:'');
+ waysSave();
  const rt=route();
  $('#t_days').innerHTML=`<h4>${T('Per day')}</h4>`+dcs.map((o,i)=>`<div><span>${esc(rt.days[i].t)}</span><span>${f(o.a+o.s+o.f)}</span></div>`).join('')+`<div class="rest"><span>${T('Everything else')}</span><span>${f(tot/ppl-sd)}</span></div><div class="sumrow"><span>${T('Week total')}</span><span>${f(tot/ppl)}</span></div><p class="note">${T('Week total = the days above plus split-track extras, vans, boats, nights out, insurance and the buffer.')}</p>`;
  $('#cur').innerHTML=['USD','ILS','THB'].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===st.cur}">${c}</button>`).join('');
  paintDays();
 }
 function paintDays(){document.querySelectorAll('#days .day').forEach((li,i)=>{const o=dcs[i],el=li.querySelector('.dcost'),bk=li.querySelector('.dbk');if(!el)return;if(!o||dcs.length!==document.querySelectorAll('#days .day').length){el.textContent=bk.textContent='';return}
- const t=[`${T('Activities')} ${fmt(o.a)}`,`${T('Stay')} ${fmt(o.s)}`,`${T('Food')} ${fmt(o.f)}`];if(o.x)t.push(T('+ {x} if you join the extras',{x:fmt(o.x)}));if(o.unk)t.push(T('Some prices unknown'));
+ const t=[`${T('Activities')} ${fmt(o.a)}`,`${T('Stay')} ${fmt(o.s)}`,`${T('Food')} ${fmt(o.f)}`];if(o.x)t.push(T('+ {x} if you join the extras',{x:fmt(o.x)}));if(o.typ)t.push(T('Includes typical prices'));if(o.unk)t.push(T('Some prices unknown'));
  el.textContent=T('≈ {x} pp',{x:fmt(o.a+o.s+o.f)});el.title=bk.textContent=t.join(' · ')})}
 $('#c_tier').onchange=e=>{if(e.target.value)$('#c_room').value=e.target.value;sum()};
-document.querySelector('#costs').addEventListener('input',e=>{const id=e.target.id;if(id==='c_room')$('#c_tier').value='';if(id==='c_ppl'){$('#c_rms').value=Math.ceil((v('#c_ppl')||1)/2);calcRows()}sum()});
+document.querySelector('#costs').addEventListener('input',e=>{const id=e.target.id;if(id==='c_room')$('#c_tier').value='';if(id==='c_ppl'||id==='c_ppr'){$('#c_rms').value=Math.ceil((v('#c_ppl')||1)/(v('#c_ppr')||2));calcRows()}sum();if(id==='c_start')panel()});
 const setPpl=(n,typed)=>{n=Math.max(1,Math.min(40,Math.round(n)||1));$('#c_ppl').value=n;$('#c_ppl').dispatchEvent(new Event('input',{bubbles:true}));if(!typed)$('#s_ppl').value=n};
 $('#strip').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(b)setPpl(v('#c_ppl')+ +b.dataset.pp)});
 $('#s_ppl').addEventListener('input',e=>{if(+e.target.value>=1)setPpl(+e.target.value,true)});
 $('#s_ppl').addEventListener('blur',e=>{e.target.value=v('#c_ppl')});
-$('#cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.cur=b.dataset.c;sum()}});
+$('#cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.cur=b.dataset.c;calcRows();sum();if(st.tab==='explore')explore();renderFull()}});
 
 /* ---------- theme: the new colour spills out from the button ---------- */
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
@@ -631,13 +646,13 @@ let CURL;const curated=()=>CURL??=Object.values(P).filter(p=>p.src!=='osm');
 function nearZone(ll){let best=1e9,z='';for(const p of curated()){if(!p.z||Math.abs(p.ll[0]-ll[0])>.6)continue;const d=hav(ll,p.ll);if(d<best){best=d;z=p.z}}return best<60?z:''}
 function osmDesc(t){const dom=(t.website||t['contact:website']||'').replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],kind=[t.tourism,t.historic,t.natural,t.leisure,t.amenity,t.shop].find(x=>x&&x!=='yes')||'';
  const d=[(t.cuisine||'').replace(/[;_]/g,', ').replace(/_/g,' '),(t.opening_hours||'').slice(0,40),dom,t.stars?t.stars+'★':''].filter(Boolean).join(' · ');return d||kind.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())}
-const knownList=()=>Object.keys(P).filter(id=>P[id].src!=='osm').map(id=>({a:nrm(EN0.P[id].n),t:toks(EN0.P[id].n),ll:P[id].ll}));
+const knownList=()=>Object.keys(P).filter(id=>P[id].src!=='osm').map(id=>({id,a:nrm(EN0.P[id].n),t:toks(EN0.P[id].n),ll:P[id].ll}));
 function osmParse(els){const known=knownList(),out={};
  for(const e of els){const t=e.tags||{},ll=e.center?[e.center.lat,e.center.lon]:[e.lat,e.lon],n=String(t['name:en']||t.name||'').trim(),cat=n&&osmCat(t);
   if(!cat||!ll.every(Number.isFinite)||!/^(node|way|relation)$/.test(e.type))continue;
   const a=nrm(n),tk=toks(n);if(known.some(x=>sameAs(x,a,tk,ll)))continue;
   const id='osm_'+e.type[0]+e.id,p={n,cat,z:nearZone(ll),ll,d:osmDesc(t),src:'osm',url:`https://www.openstreetmap.org/${e.type}/${e.id}`},wp=/^en:(.+)/.exec(t.wikipedia||'');
-  if(t.website||t['contact:website'])p.web=t.website||t['contact:website'];if(wp)p.w=wp[1].replace(/ /g,'_');
+  p.x=xTags({h:t.opening_hours,fee:t.fee,charge:t.charge,ph:t.phone||t['contact:phone']});if(t.website||t['contact:website'])p.web=t.website||t['contact:website'];if(wp)p.w=wp[1].replace(/ /g,'_');
   out[id]=p;known.push({a,t:tk,ll})}
  return out}
 /* places.json: everything OpenStreetMap knows, rebuilt weekly by a GitHub Action and shipped next to this page. Rows are registered in
@@ -658,22 +673,22 @@ async function loadPlaces(){
   for(;i<end;i++){const r=rows[i];if(!Array.isArray(r)||!/^[nwr]\d+$/.test(r[0])||!C[r[3]]||!r[1])continue;
    const id='osm_'+r[0],lat=+r[4],lon=+r[5],ll=[lat,lon],d=String(r[6]||''),hn=r[2]?String(r[2]):'',wp=/^en:(.+)/.exec(r[7]||''),web=r[8]?'https://'+String(r[8]).replace(/^https?:\/\//,''):'',wd=/^Q\d+$/.test(r[9])?r[9]:'',ph=/^(File:|https:\/\/upload\.wikimedia\.org\/)/.test(r[10]||'')?r[10]:'';
    if(!isFinite(lat)||!isFinite(lon))continue;n++;
-   const e=P[id];if(e){/* already here from "Find places here" or a saved plan: just fill in what it lacks */
+   const e=P[id],x=xTags(r[11]);if(e){if(x&&!e.x)e.x=x;/* already here from "Find places here" or a saved plan: just fill in what it lacks */
     if(e.src==='osm'){if(!e.d&&d)e.d=EN0.P[id].d=d;if(wd&&!e.wd)e.wd=wd;if(ph&&!e.ph)e.ph=ph;if(hn&&!e.hn){e.hn=hn;if(lang==='he')e.n=hn}if(web&&!e.web)e.web=web;if(wp&&!e.w)W[id]=e.w=wp[1].replace(/ /g,'_')}continue}
    const nm=String(r[1]),a=nrm(nm),tk=toks(nm),dk=a+'|'+r[3],dl=dup[dk]??=[];
    if(dl.some(q=>Math.abs(q[0]-lat)<.0027&&Math.abs(q[1]-lon)<.0027)){n--;continue}dl.push(ll);
    {const tw=(byName[a]??=[]).find(q=>Math.abs(q.ll[0]-lat)<.0027&&Math.abs(q.ll[1]-lon)<.0027);
     if(tw){const q=P[tw.id];if(q&&q.cat!==r[3]&&!(q.also||[]).includes(r[3]))(q.also??=[]).push(r[3]);n--;continue}}
-   if(known.some(x=>Math.abs(x.ll[0]-lat)<.012&&Math.abs(x.ll[1]-lon)<.012&&sameAs(x,a,tk,ll))){n--;continue}
+   {const k=known.find(k=>Math.abs(k.ll[0]-lat)<.012&&Math.abs(k.ll[1]-lon)<.012&&sameAs(k,a,tk,ll));if(k){n--;if(x&&k.id&&P[k.id].cat===r[3])P[k.id].x??=x;continue}}
    const p={n:nm,cat:r[3]==='adv'&&SEA_RE.test(nm+' '+d)?'sea':r[3],z:nearZone(ll),ll,d,src:'osm',url:`https://www.openstreetmap.org/${KIND[r[0][0]]}/${r[0].slice(1)}`};
    if(hn)p.hn=hn;if(web)p.web=web;if(wd)p.wd=wd;if(ph)p.ph=ph;if(wp)p.w=wp[1].replace(/ /g,'_');
-   regOsm(id,p);byName[a].push({id,ll});if(lang==='he'&&hn)p.n=hn}
+   p.x=x;regOsm(id,p);byName[a].push({id,ll});if(lang==='he'&&hn)p.n=hn}
   if(i<rows.length)idle(chunk);else{PF={n,at:o.at,attr:o.attr};osmChanged()}};
  idle(chunk)}
 let osmBusy=false;
 function findBtn(){const b=$('#findb'),z=map.getZoom()>=11;b.disabled=osmBusy||!z;b.classList.toggle('busy',osmBusy);b.querySelector('span').textContent=osmBusy?T('Searching…'):z?T('Find places here'):T('Zoom in to a city')}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4)),f=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});return m<60?f.format(-m,'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')}
-function osmBar(msg){const el=$('#osmbar'),k=OS.areas.length,n=PF?PF.n:Object.values(P).filter(p=>p.src==='osm').length;el.hidden=!n&&!k;$('#exopt').hidden=el.hidden;if(el.hidden)return;
+function osmBar(msg){const el=$('#osmbar'),k=OS.areas.length,n=PF?PF.n:Object.values(P).filter(p=>p.src==='osm').length;el.hidden=!n&&!k;if(el.hidden)return;
  $('#exsrc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===st.src));
  const loc=lang==='he'?'he-IL':'en-GB',dt=PF&&new Date(PF.at);
  const pers=msg||(k?T('Updated {t}',{t:ago(Math.max(...OS.areas.map(a=>a.at)))})+' · '+T(k===1?'{n} area':'{n} areas',{n:k}):'');
@@ -702,11 +717,193 @@ let exT;map.on('moveend',()=>{if(st.tab==='explore'&&st.view&&PF&&!st.q){clearTi
 $('#exsrc').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){st.src=b.dataset.src;osmChanged()}});
 map.on('zoomend',findBtn);
 
+/* ---------- prices: group price > curated > OpenStreetMap charge/fee tag > typical range. Units are never mixed. ---------- */
+let PR={at:'',cur:'THB',typical:[],fares:[],places:{},deals:[]},PV=0;
+let gp={};try{gp=JSON.parse(localStorage.getItem(K+'gp')||'{}')||{}}catch(e){}
+const saveGP=()=>{try{localStorage.setItem(K+'gp',JSON.stringify(gp))}catch(e){}};
+const CURS=['USD','ILS','THB'],UNITS=['pp','room','group','entry','free'];
+const amount=x=>typeof x==='number'&&x>=0&&x<=1e7;
+const okPrice=e=>!!e&&UNITS.includes(e.unit)&&(e.unit==='free'||amount(e.lo)&&amount(e.hi)&&e.hi>=e.lo);
+function parseGroup(value){try{const o=JSON.parse(value);if(amount(o.a)&&CURS.includes(o.c)&&['pp','room','group'].includes(o.u))return o}catch(e){}return null}
+// the newest valid price anyone in the group set
+function groupPrice(rows,id){let best=null;for(const r of rows){if(r.kind!=='price'||r.item!==id)continue;const o=parseGroup(r.value);if(!o)continue;const at=Date.parse(r.updated_at)||0;
+ if(!best||at>best.at)best={lo:o.a,hi:o.a,unit:o.u,cur:o.c,src:'group',by:String(r.member),at}}return best}
+function tagPrice(x,cat){if(!x)return null;const got={};
+ for(const m of String(x.charge||'').matchAll(/(฿|thb|usd|\$)\s*(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s*(฿|thb|baht|usd)/gi)){const c=/usd|\$/i.test(m[1]||m[4])?'USD':'THB';(got[c]??=[]).push(+(m[2]||m[3]).replace(/,/g,''))}
+ const cur=got.THB?'THB':got.USD?'USD':'';if(cur)return{lo:Math.min(...got[cur]),hi:Math.max(...got[cur]),unit:'entry',cur,src:'tag'};
+ return !x.charge&&x.fee==='no'&&['sight','nature','adv','sea'].includes(cat)?{lo:0,hi:0,unit:'free',cur:'THB',src:'tag'}:null}
+// most specific typical row: cat+kind+zone > cat+kind > cat+stars > cat+zone > cat
+function typicalFor(list,cat,kind,zone,stars){let best=null,bs=-1;for(const t of list){if(t.cat!==cat||t.kind&&t.kind!==kind||t.zone&&t.zone!==zone||t.stars&&+t.stars!==stars)continue;
+ const s=(t.kind?8:0)+(t.stars?4:0)+(t.zone?2:0);if(s>bs){best=t;bs=s}}return best}
+function resolvePrice(id,p,{rows=[],data,kind='',stars=0}){
+ const g=groupPrice(rows,id);if(g)return g;
+ const c=data.places[id];if(okPrice(c))return{lo:c.lo||0,hi:c.hi||0,unit:c.unit,cur:data.cur,src:'curated',at:c.checked,conf:c.conf};
+ if(p.src!=='osm'&&(p.pr||p.pt))return{lo:p.pr??null,hi:p.pr??null,unit:'pp',cur:'USD',src:'curated',note:p.pt};
+ const tg=tagPrice(p.x,p.cat);if(tg)return tg;
+ const t=typicalFor(data.typical,p.cat,kind,p.z,stars);return t?{lo:t.lo||0,hi:t.hi||0,unit:t.unit,cur:data.cur,src:'typical',conf:t.conf}:null}
+const mid=pr=>pr.unit==='free'?0:(pr.lo+pr.hi)/2;
+// per person, in the price's own currency: a room is split by people per room, a group price by the people going
+const perHead=(pr,ppr,n)=>mid(pr)/(pr.unit==='room'?ppr:pr.unit==='group'?n:1);
+
+const kindOf=id=>String(EN0.P[id].d||'').split(' · ')[0].toLowerCase(),starsOf=id=>+(/([1-5])★/.exec(EN0.P[id].d||'')||[0,0])[1];
+const priceRows=()=>gRows().filter(r=>r.kind==='price');
+const priceOf=(id,rows=priceRows())=>resolvePrice(id,P[id],{rows,data:PR,kind:kindOf(id),stars:starsOf(id)});
+window.wcPrice={resolvePrice,groupPrice,tagPrice,typicalFor,perHead,priceOf:id=>priceOf(id),hoursText:h=>hoursText(h),set data(d){setPrices(d)}};
+const info=id=>PR.places[id]||{},typ=id=>typicalFor(PR.typical,P[id].cat,kindOf(id),P[id].z,starsOf(id));
+// hours spent there, when the price file knows better than the built-in guess
+function stayH(id){if(!PR.at||!P[id])return;const s=info(id).stay??(HRS[id]?0:typ(id)?.stay);return s>0?Math.round(s/15)/4:undefined}
+
+const rate=c=>c==='USD'?1:v(c==='THB'?'#r_thb':'#r_ils')||1,toUSD=(x,c)=>x/rate(c);
+const ltr=s=>`<bdi dir="ltr">${s}</bdi>`,en=(s,tag='span')=>`<${tag} lang="en" dir="ltr" class="en">${esc(s)}</${tag}>`;
+const money=(x,c)=>fmt(toUSD(x,c));
+const rng=pr=>pr.unit==='free'||!pr.hi?T('Free'):ltr(pr.lo===pr.hi?money(pr.lo,pr.cur):`${money(pr.lo,pr.cur)}–${money(pr.hi,pr.cur)}`);
+const unitTxt=pr=>pr.unit==='free'||!pr.hi?'':T(pr.unit==='room'?'per room, per night':pr.unit==='group'?'per group':'per person');
+const monthTxt=s=>{const d=new Date(String(s).slice(0,7)+'-15');return isNaN(d)?'':d.toLocaleDateString(lang==='he'?'he-IL':'en-GB',{month:'short',year:'numeric'})};
+const srcTxt=pr=>(pr.src==='group'?T('set by {m}',{m:esc(pr.by)}):pr.src==='tag'?T('from OpenStreetMap'):pr.src==='typical'?T('typical'):pr.at&&monthTxt(pr.at)?T('checked {d}',{d:monthTxt(pr.at)}):T('our estimate'))+(pr.conf==='low'?' · '+T('rough estimate'):'');
+const noteTxt=s=>esc(String(s).replace(/ \((est|הערכה)\.?\)/,''));
+/* the amount as shown: the trip list's own price note keeps its range ("$65–90 pp") */
+const amtTxt=pr=>pr.note?`<bdi>${noteTxt(pr.note)}</bdi>`:pr.lo==null?'':rng(pr);
+// one short line for cards and the popup; a typical range always says so
+function priceLine(pr){if(!pr||!amtTxt(pr))return'';const u=pr.note?'':pr.unit==='room'?' '+T('/ room'):pr.unit==='group'?' '+T('/ group'):'';
+ const tail=pr.src==='group'?` <small>${srcTxt(pr)}</small>`:pr.conf==='low'?` <small>${T('rough estimate')}</small>`:'';
+ return(pr.src==='typical'?`<small>${T('Typical')}</small> `:'')+`<b>${amtTxt(pr)}</b>${u}${tail}`}
+
+/* ---------- opening hours: the simple OpenStreetMap forms become words, anything else is shown as written ---------- */
+const OHD=['Mo','Tu','We','Th','Fr','Sa','Su'];
+function hoursText(h){h=String(h).trim();if(h==='24/7')return[T('Open 24 hours')];
+ const day=d=>d==='PH'?T('Holidays'):new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2027,1,1+OHD.indexOf(d)))),out=[];
+ for(const r of h.split(';').map(s=>s.trim()).filter(Boolean)){
+  const m=/^(?:((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su|PH))*)\s+)?(off|closed|24\/7|\d\d?:\d\d\s*-\s*\d\d?:\d\d(?:\s*,\s*\d\d?:\d\d\s*-\s*\d\d?:\d\d)*)$/.exec(r);if(!m)return null;
+  const days=m[1]?m[1].replace(/\s/g,'').replace(/Mo|Tu|We|Th|Fr|Sa|Su|PH/g,day).replace(/-/g,'–').replace(/,/g,', '):m[2]==='off'||m[2]==='closed'?'':T('Every day');
+  const time=/off|closed/.test(m[2])?T('Closed'):m[2]==='24/7'?T('Open 24 hours'):`\u2066${m[2].replace(/\s/g,'').replace(/-/g,'–').replace(/,/g,', ')}\u2069`;
+  out.push((days+' '+time).trim())}
+ return out.length?out:null}
+const hoursHTML=(id,sep)=>{const h=P[id].x?.h;if(!h)return'';const l=hoursText(h);return l?l.map(esc).join(sep):`<bdi dir="ltr">${esc(h)}</bdi>`};
+const xTags=o=>{if(!o||typeof o!=='object')return;const x={};for(const k of['h','fee','charge','ph'])if(typeof o[k]==='string'&&o[k])x[k]=o[k].slice(0,200);return Object.keys(x).length?x:undefined};
+
+/* ---------- trip dates, nights and island legs ---------- */
+const tripDate=i=>{const s=$('#c_start').value;if(!/^\d{4}-\d\d-\d\d$/.test(s))return null;const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d};
+const dayDate=i=>{const d=tripDate(i);return d?d.toLocaleDateString(lang==='he'?'he-IL':'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}):''};
+// the hotel for each night: the one in that day's plan, else the previous night's
+function nightHotels(nts){let cur=null;const days=plan().days;return Array.from({length:nts},(_,i)=>{const h=days[i]?.items.filter(x=>!x.tr&&P[x.id].cat==='hotel').pop();if(h)cur=h.id;return cur})}
+const ZRE=[['phangan',/phangan|thong ?sala|haad rin/i],['tao',/\btao\b|mae haad/i],['samui',/samui|\bUSM\b|bangrak/i],['phiphi',/phi ?phi/i],['krabi',/krabi|ao nang|\bKBV\b/i],['phuket',/phuket|\bHKT\b/i],['cm',/chiang ?mai|\bCNX\b/i],['bkk',/bangkok|\bBKK\b|\bDMK\b|suvarnabhumi/i]];
+const zoneOfName=s=>ZRE.find(x=>x[1].test(s))?.[0]||'';
+// cheapest public fare per person between two areas, either direction
+const fareFor=(a,b)=>PR.fares.filter(f=>f.unit==='pp'&&!/taxi|scooter|flight/i.test(f.mode)&&amount(f.lo)&&amount(f.hi)&&[zoneOfName(f.from),zoneOfName(f.to)].sort().join()===[a,b].sort().join()).sort((x,y)=>mid(x)-mid(y))[0];
+/* the areas the plan moves through, in order. Hotels, piers and airports show a real move; a there-and-back with none of
+   them is a day trip. Bangkok is left out: flights are not part of these totals. */
+function zoneRuns(){const runs=[];for(const d of plan().days)for(const it of d.items){const p=P[it.id];if(it.tr||!p.z||p.z==='bkk')continue;const real=['hotel','pier','air'].includes(p.cat),last=runs[runs.length-1];
+  if(last?.z===p.z)last.real||=real;else runs.push({z:p.z,real})}
+ for(let i=1;i<runs.length-1;i++){const a=runs[i-1],b=runs[i],c=runs[i+1];if(!b.real&&a.z===c.z){a.real||=c.real;runs.splice(i,2);i--}}
+ return runs.map(r=>r.z)}
+/* fare lines replace the flat "Boats between bases" number only when every island move has a fare, so nothing is counted twice */
+function fareLegs(){const z=zoneRuns(),legs=[];for(let i=1;i<z.length;i++){const a=z[i-1],b=z[i];if(a===b)continue;const f=fareFor(a,b);if(f)legs.push({a,b,f});else if(ISL.has(a)||ISL.has(b))return[]}return legs}
+const ZN={phuket:'Phuket',krabi:'Krabi',phiphi:'Koh Phi Phi',samui:'Koh Samui',phangan:'Koh Phangan',tao:'Koh Tao',cm:'Chiang Mai',bkk:'Bangkok',khaosok:'Khao Sok',andaman:'Khao Lak'};
+
+/* ---------- Spend less, same trip ---------- */
+function planZones(){return new Set(plan().days.flatMap(d=>d.items.map(it=>P[it.id].z)).filter(Boolean))}
+/* computed saving: three to a room, only when nightly room prices for the planned hotels say by how much */
+function tripleDeal(){const ppl=v('#c_ppl')||1,rms=v('#c_rms'),few=Math.ceil(ppl/3);if((v('#c_ppr')||2)>=3||few>=rms)return null;
+ let save=0,n=0,typical=false;const rows=priceRows();for(const id of nightHotels(Math.min(v('#c_nts'),plan().days.length-1))){const pr=id&&priceOf(id,rows);if(pr&&pr.unit==='room'&&pr.lo!=null){save+=toUSD(mid(pr),pr.cur)*(rms-few)/ppl;n++;typical||=pr.src==='typical'}}
+ return save>0?{kind:'swap',title:T('Three to a room'),saves:T('about {x} per person over {n} nights',{x:fmt(save),n}),how:T('{a} rooms instead of {b}.',{a:few,b:rms}),tradeoff:T('Less space. Check that the room takes three and what an extra bed costs.'),conf:typical?'low':'med',own:1}:null}
+function deals(){const z=planZones();if(!z.size)return[];const l=PR.deals.filter(d=>d&&d.title&&(!d.where?.length||d.where.some(w=>z.has(w)))),t=tripleDeal();return t?l.concat(t):l}
+function waysSave(){const l=deals(),same=l.filter(d=>d.kind==='same'),swap=l.filter(d=>d.kind!=='same');
+ const txt=(d,s,tag)=>d.own?`<${tag||'span'}>${esc(s)}</${tag||'span'}>`:en(s,tag);
+ const item=d=>`<li>${txt(d,d.title,'b')}<p class="sv">${d.saves?`${T('Saves')} ${txt(d,d.saves)}`:''}${d.conf==='low'?` <small>${T('rough estimate')}</small>`:''}</p>${d.how?txt(d,d.how,'p'):''}<p class="wc"><span>${T('What changes:')}</span> ${d.tradeoff?txt(d,d.tradeoff):T('nothing')}</p></li>`;
+ for(const el of[$('#ways1'),$('#ways2')]){const was=[...el.querySelectorAll('details')].map(d=>d.open);el.hidden=!l.length;if(!l.length){el.innerHTML='';continue}
+  el.innerHTML=`<details class="ways"${was[0]??el.id==='ways2'?' open':''}><summary><b>${T(el.id==='ways2'?'Spend less, same trip':'Ways to save')}</b><small>${same.length||''}</small></summary>${same.length?`<ul>${same.map(item).join('')}</ul>`:`<p class="note">${T('Nothing yet that costs less without changing the trip.')}</p>`}${swap.length?`<details class="swaps"${was[1]?' open':''}><summary>${T('Cheaper, but different')}<small>${swap.length}</small></summary><ul>${swap.map(item).join('')}</ul></details>`:''}</details>`}}
+
+/* ---------- full info sheet ---------- */
+let FS=null,fsBack=null,fsEdit=false;const fs=$('#full'),PHONE=matchMedia('(max-width:860px)');
+function fromStop(id){const days=plan().days,sel=st.addDay??(st.d?st.d-1:days.findIndex(d=>d.items.some(i=>i.id===id&&!i.tr)));if(sel==null||sel<0||!days[sel])return null;
+ const main=days[sel].items.filter(x=>!x.tr).map(x=>x.id),k=main.indexOf(id);if(k>0)return main[k-1];if(k<0&&main.length)return main[main.length-1];
+ for(let j=sel-1;j>=0;j--){const h=days[j].items.filter(x=>!x.tr&&P[x.id].cat==='hotel').pop();if(h)return h.id===id?null:h.id}return null}
+function nearby(id){const ll=P[id].ll,cur=[],osm=[];for(const k in P){if(k===id||P[k].cat==='air')continue;(P[k].src==='osm'?osm:cur).push([hav(ll,P[k].ll),k])}
+ return[cur,osm].flatMap(a=>a.sort((x,y)=>x[0]-y[0]).slice(0,3))}
+const kmTxt=km=>ltr(km<1?Math.round(km*1000)+' m':km<10?km.toFixed(1)+' km':Math.round(km)+' km');
+const gsearch=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+p.ll.join(','));
+function bookingURL(id){const p=P[id],q=new URLSearchParams({ss:[EN0.P[id].n,ZN[p.z],'Thailand'].filter(Boolean).join(', '),group_adults:v('#c_ppl')||1,no_rooms:v('#c_rms')||1});
+ const nights=nightHotels(Math.max(1,v('#c_nts'))),a=nights.indexOf(id);let from=Math.max(0,a),to=a<0?nights.length:a+1;while(a>=0&&nights[to]===id)to++;
+ if(tripDate(0)){q.set('checkin',tripDate(from).toISOString().slice(0,10));q.set('checkout',tripDate(to).toISOString().slice(0,10))}
+ return'https://www.booking.com/searchresults.html?'+q}
+function editorHTML(id){const mine=parseGroup(gp[id]?.value),pr=priceOf(id),c=mine?.c||'THB',u=mine?.u||(pr&&['room','group'].includes(pr.unit)?pr.unit:P[id].cat==='hotel'?'room':'pp');
+ const opt=(x,l,s)=>`<option value="${x}"${x===s?' selected':''}>${l}</option>`;
+ return `<form class="pedit" novalidate><label>${T('Amount')}<input name="a" type="number" inputmode="decimal" min="0" step="any" value="${mine?mine.a:''}" required></label><label>${T('Currency')}<select name="c">${['THB','USD','ILS'].map(x=>opt(x,x,c)).join('')}</select></label><label>${T('For')}<select name="u">${opt('pp',T('per person'),u)}${opt('room',T('per room, per night'),u)}${opt('group',T('per group'),u)}</select></label>
+ <p class="err" role="alert" hidden>${T('Enter a price between 0 and 10,000,000.')}</p><div class="btns"><button class="btn" type="submit">${T('Save price')}</button><button class="btn alt" type="button" data-fs="cancel">${T('Cancel')}</button>${gp[id]?`<button class="linkbtn" type="button" data-fs="clear">${T('Clear my price')}</button>`:''}</div><p class="note">${T('Everyone in the group sees it. The newest price wins.')}</p></form>`}
+function fullHTML(id){const p=P[id],c=C[p.cat],i=info(id),t=typ(id),x=p.x||{},pr=priceOf(id),rl=roles()[id],lk=likers(id),ppl=v('#c_ppl')||1,hotel=p.cat==='hotel';
+ const tagT=`<small class="src">${T('typical')}</small>`,row=(k,val)=>val?`<div class="frow"><h4>${k}</h4><div>${val}</div></div>`:'';
+ const own=(a,b)=>a?en(a):b?en(b)+' '+tagT:'';
+ let price='';if(pr&&amtTxt(pr)){const split=!pr.note&&pr.lo!=null&&pr.hi>0&&pr.unit==='group'?T('about {x} per person for {n}',{x:money(mid(pr)/ppl,pr.cur),n:ppl}):!pr.note&&pr.lo!=null&&pr.hi>0&&pr.unit==='room'?T('about {x} per person at {n} to a room',{x:money(mid(pr)/(v('#c_ppr')||2),pr.cur),n:v('#c_ppr')||2}):'';
+  price=`<div class="amt">${amtTxt(pr)}</div><div class="sub">${[pr.note?'':unitTxt(pr),srcTxt(pr)].filter(Boolean).join(' · ')}${!pr.note&&pr.cur==='THB'&&st.cur!=='THB'&&pr.hi>0?' · '+ltr([...new Set([pr.lo,pr.hi])].map(x=>'฿'+x.toLocaleString()).join('–')):''}</div>${split?`<div class="sub">${split}</div>`:''}${pr.src==='typical'?`<div class="sub">${T('A usual range for this kind of place, not this place’s own price.')}</div>`:''}`}
+ const mins=i.stay??(HRS[id]?HRS[id]*60:t?.stay),time=hotel?'':mins>0?ltr(fmtD(Math.round(mins)))+(i.stay==null&&!HRS[id]?' '+tagT:''):'';
+ const size=[i.min&&i.max?T('{a}–{b} people',{a:+i.min,b:+i.max}):i.min?T('at least {a} people',{a:+i.min}):i.max?T('up to {b} people',{b:+i.max}):'',hotel?T('{r} rooms for {n} people',{r:v('#c_rms')||1,n:ppl}):'',t?.group?en(t.group)+' '+tagT:''].filter(Boolean).join('<br>');
+ const o=fromStop(id);let way='';if(o&&P[o]){const l=leg(o,id);way=`<span aria-hidden="true">${LEGI[l.mode]}</span> ${T('about {t}',{t:fmtD(l.min)})} · ${kmTxt(l.km)} ${T('from {p}',{p:nmh(P[o].n)})}<div class="sub">${T('Estimate from straight-line distance.')}${l.mode==='car'||l.mode==='walk'?` <a href="${gmaps(o,id,l.mode)}" target="_blank" rel="noopener">${T('Directions')}</a>`:''}</div>`}
+ const near=nearby(id).map(([km,k])=>`<li><button type="button" data-info="${k}" style="--c:${C[P[k].cat].c}"><i></i><span>${nmh(P[k].n)}</span><small>${kmTxt(km)}</small></button></li>`).join('');
+ const a=(u,l)=>`<a class="flink" href="${u}" target="_blank" rel="noopener">${l}</a>`,tel=String(x.ph||'').split(';')[0].replace(/[^\d+]/g,'');
+ const links=[hotel?a(esc(bookingURL(id)),T('Check live price on Booking.com')):'',a(esc(gsearch(p)),T('Reviews on Google Maps')),safeUrl(i.book)?a(safeUrl(i.book),T('Official or booking page')):'',safeUrl(p.web)?a(safeUrl(p.web),T('Website')):'',tel.length>5?`<a class="flink" href="tel:${tel}">${T('Call')} ${ltr(esc(x.ph.split(';')[0]))}</a>`:'',p.url&&safeUrl(p.url)?a(safeUrl(p.url),T('View on OpenStreetMap')):''].join('');
+ const hrs=hoursHTML(id,'<br>');
+ return `<div class="fbar"><span class="grab" aria-hidden="true"></span><button type="button" class="fx" data-fs="close" aria-label="${T('Close')}">✕</button></div><div class="fbody" style="--c:${c.c}">${ppHTML(id)}
+ <h3 id="fname" tabindex="-1">${nmh(p.n)}</h3><p class="fcat">${catsOf(p).map(k=>esc(C[k].l)).join(', ')}${S[p.z]?` · <span class="l${S[p.z].lv}">${T('Area:')} ${lv(S[p.z].lv)}</span>`:''}${rl?` · ${rl.map(r=>T('Day {n}',{n:r.day})).join(', ')}`:''}</p>${p.d?`<p class="fdesc" dir="auto">${esc(p.d)}</p>`:''}
+ <div class="fprice">${price}${fsEdit?editorHTML(id):`<button type="button" class="linkbtn" data-fs="edit">${pr?.src==='group'?T('Edit price'):T('Set the group’s price')}</button>`}</div>
+ ${row(T('Time needed'),time)}${row(T('Group size'),size)}${row(T('Opening hours'),hrs)}${row(T('Best time'),own(i.best,t?.best))}${row(T('Good to know'),i.know?en(i.know):'')}${row(T('How to pay less'),own(i.save,t?.save))}${row(T('Getting there'),way)}${row(T('Nearby'),near?`<ul class="near">${near}</ul>`:'')}${row(T('Liked by'),lk.length?'★ '+esc(lk.join(', ')):'')}
+ <div class="ppadd"><b>${T('Add to day')}</b>${dayChips(id)}</div><div class="btns"><button class="btn alt" type="button" data-fs="like" aria-pressed="${picks.has(id)}">${picks.has(id)?'★ '+T('Liked'):'☆ '+T('Like')}</button><button class="btn alt" type="button" data-fs="map">${T('Show on map')}</button></div>
+ <div class="flinks">${links}</div>${p.src==='osm'?`<p class="note">© OpenStreetMap contributors</p>`:''}</div>`}
+const focKey=e=>e&&fs.contains(e)?['data-fs','data-day','data-info','name','href'].filter(a=>e.hasAttribute(a)).map(a=>`[${a}="${CSS.escape(e.getAttribute(a))}"]`)[0]:'';
+function renderFull(){if(!FS||!P[FS])return;if(fsEdit&&fs.querySelector('form')?.contains(document.activeElement))return;const k=focKey(document.activeElement),y=fs.querySelector('.fbody')?.scrollTop||0;
+ fs.innerHTML=fullHTML(FS);fs.querySelector('.fbody').scrollTop=y;if(k)fs.querySelector(k)?.focus({preventScroll:true});popPhoto({getElement:()=>fs,update(){}})}
+const sheetFrom=()=>PHONE.matches?'translateY(40px)':lang==='he'?'translateX(24px)':'translateX(-24px)';
+function openFull(id,edit){if(!P[id])return;const was=!!FS;FS=id;fsEdit=!!edit;
+ if(!was){fsBack=document.activeElement;history.pushState({wcFull:1},'')}
+ fs.innerHTML='';renderFull();reveal(fs,true,sheetFrom());$('#fscrim').hidden=false;reveal($('#dayadd'),false);
+ (edit?fs.querySelector('[name=a]'):fs.querySelector('#fname'))?.focus({preventScroll:true})}
+function hideFull(){if(!FS)return;FS=null;fsEdit=false;reveal(fs,false,sheetFrom());$('#fscrim').hidden=true;if(fsBack?.isConnected)fsBack.focus({preventScroll:true})}
+function closeFull(){hideFull();if(history.state?.wcFull)history.back()}
+addEventListener('popstate',()=>{if(!history.state?.wcFull)hideFull()});
+$('#fscrim').onclick=closeFull;
+addEventListener('keydown',e=>{if(!FS)return;
+ if(e.key==='Escape'){e.stopImmediatePropagation();if(fsEdit){fsEdit=false;renderFull();fs.querySelector('[data-fs=edit]')?.focus()}else closeFull()}
+ if(e.key==='Tab'){const f=[...fs.querySelectorAll('a[href],button,input,select')].filter(x=>!x.disabled&&x.offsetParent),first=f[0],last=f[f.length-1],at=document.activeElement;
+  if(e.shiftKey&&(at===first||!f.includes(at))){e.preventDefault();last?.focus()}else if(!e.shiftKey&&(at===last||!fs.contains(at))){e.preventDefault();first?.focus()}}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;const id=b.dataset.info,edit='edit'in b.dataset;
+ if(b.closest('.leaflet-popup'))map.closePopup();openFull(id,edit);
+ // on a wide screen the map stays visible beside the sheet, so bring the stop into view
+ if(!PHONE.matches&&b.closest('.stop')){st.focus=id;draw();calm?map.panTo(P[id].ll,{animate:false}):map.flyTo(P[id].ll,Math.max(map.getZoom(),11),{duration:.7})}});
+function setPrice(id,o){if(o){const at=new Date().toISOString();gp[id]={value:JSON.stringify(o),at};gPut('price',id,gp[id].value,at)}else{delete gp[id];gPut('price',id,null)}saveGP();fsEdit=false;priceChanged();fs.querySelector('[data-fs=edit]')?.focus()}
+fs.addEventListener('submit',e=>{e.preventDefault();const f=e.target,raw=f.elements.a.value.trim(),o={a:+raw,c:f.elements.c.value,u:f.elements.u.value};
+ if(!raw||!parseGroup(JSON.stringify(o))){f.querySelector('.err').hidden=false;f.elements.a.focus();return}document.activeElement.blur();setPrice(FS,o)});
+fs.addEventListener('click',e=>{const add=e.target.closest('[data-addto]');if(add){addTo(add.dataset.addto,+add.dataset.day);return}
+ const b=e.target.closest('[data-fs]');if(!b)return;const k=b.dataset.fs,id=FS;
+ if(k==='close')closeFull();
+ if(k==='edit'){fsEdit=true;renderFull();fs.querySelector('[name=a]').focus()}
+ if(k==='cancel'){fsEdit=false;renderFull();fs.querySelector('[data-fs=edit]').focus()}
+ if(k==='clear'){document.activeElement.blur();setPrice(id,null)}
+ if(k==='like'){like(id);renderFull()}
+ if(k==='map'){closeFull();goTo(id)}});
+
+/* ---------- Explore sort and price filter ---------- */
+let lvK='',LVL={};
+// price level inside its own category: thirds of the different prices seen there
+function priceLevels(rows){const k=[PV,osmG,v('#c_ppr'),v('#c_ppl'),JSON.stringify(rows)].join();if(k===lvK)return LVL;lvK=k;const by={},val={},ppr=v('#c_ppr')||2,ppl=v('#c_ppl')||1;LVL={val,lv:{}};
+ for(const id in P){const pr=priceOf(id,rows);if(!pr||pr.lo==null)continue;const x=toUSD(perHead(pr,ppr,ppl),pr.cur);val[id]=x;if(x>0)(by[P[id].cat]??=new Set()).add(x)}
+ const cut={};for(const c in by){const a=[...by[c]].sort((m,n)=>m-n);cut[c]=[a[Math.floor((a.length-1)/3)],a[Math.floor((a.length-1)*2/3)]]}
+ for(const id in val){const x=val[id],c=cut[P[id].cat];LVL.lv[id]=x===0?'free':x<=c[0]?'1':x<=c[1]?'2':'3'}return LVL}
+function nearFrom(){const d=st.addDay??(st.d?st.d-1:null),main=d!=null?plan().days[d]?.items.filter(x=>!x.tr):null,last=main?.[main.length-1];if(last)return P[last.id].ll;const c=map._loaded?map.getCenter():{lat:8,lng:99};return[c.lat,c.lng]}
+function sortIds(ids,rows){if(st.sort==='price'){const{val}=priceLevels(rows);return[...ids].sort((a,b)=>(val[a]??Infinity)-(val[b]??Infinity))}
+ if(st.sort==='near'){const o=nearFrom(),d={};for(const id of ids)d[id]=hav(o,P[id].ll);return[...ids].sort((a,b)=>d[a]-d[b])}return ids}
+$('#exsortby').onchange=e=>{st.sort=e.target.value;explore()};$('#exprice').onchange=e=>{st.price=e.target.value;explore()};
+
+/* ---------- price file: optional, and checked row by row ---------- */
+function setPrices(o){if(!o||o.v!==1||!CURS.includes(o.cur||'THB'))return false;const arr=x=>Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[];
+ PR={at:String(o.at||'1'),cur:o.cur||'THB',typical:arr(o.typical).filter(okPrice),fares:arr(o.fares),places:Object.fromEntries(Object.entries(o.places&&typeof o.places==='object'?o.places:{}).filter(([,r])=>r&&typeof r==='object')),deals:arr(o.deals)};
+ PV++;priceChanged();return true}
+async function loadPrices(){try{const r=await fetch('prices.json');if(r.ok)setPrices(await r.json())}catch(e){}}
+function priceChanged(){$('#c_acts').contains(document.activeElement)?sum():calc();panel();if(st.tab==='explore')explore();renderFull();if(map._popup?.isOpen())map._popup.update()}
+
 /* ---------- boot ---------- */
-function refreshAll(){panel();draw();calc();if(st.tab==='explore')explore();if(st.tab==='friends')friends();if(!$('#sheet').hidden)sheet()}
+function refreshAll(){panel();draw();calc();if(st.tab==='explore')explore();if(st.tab==='friends')friends();if(!$('#sheet').hidden)sheet();renderFull()}
 function render(){requestAnimationFrame(pills);overlay();i18nStatic();themeLabel();findBtn();labels();safety();levels();map.closePopup();refreshAll()}
 $('#lang').onclick=()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('wc-lang',lang)}catch(e){}render()};
-render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();loadIslands();requestAnimationFrame(pills);
+render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();loadIslands();loadPrices();requestAnimationFrame(pills);
 window.addEventListener('resize',()=>map.invalidateSize());
 /* redraw after a zoom (debounced) or when a pan leaves the area that was drawn (padded half a screen each side, so fast scrolling rarely outruns it) */
 let drawT=0;map.on('move zoomend',()=>{if(drawn&&drawn.z===map.getZoom()&&drawn.b.contains(map.getBounds()))return;
