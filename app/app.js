@@ -254,10 +254,21 @@ map.getContainer().addEventListener('wheel',e=>{if(e.target.closest('.leaflet-po
 function wzStep(){const z=map.getZoom(),dz=wz.to-z;
  if(Math.abs(dz)<.004){map.setZoomAround(wz.pt,wz.to,{animate:false});wz.raf=0;wz.to=null;return}
  map.setZoomAround(wz.pt,z+dz*.28,{animate:false});wz.raf=requestAnimationFrame(wzStep)}
-L.geoJSON(GEO,{style:f=>({className:f.properties.n==='Thailand'?'th':'nb',weight:1,fillOpacity:1}),interactive:false}).addTo(map);
+/* land lives in its own pane under everything: shallow-water rings, a sand edge, then green land. Leaflet projects each Thai outline
+   once; the ring paths just copy its "d", and all colours and widths are CSS, so the theme switch never redraws */
+map.createPane('land').style.zIndex=350;map.createPane('roads').style.zIndex=360;for(const p of['land','roads'])map.getPane(p).style.pointerEvents='none';
+const SVGp=L.SVG.prototype,LandSVG=L.SVG.extend({
+ _initContainer(){SVGp._initContainer.call(this);this._g=['w1','w2','w3','sand'].map(c=>{const g=L.SVG.create('g');g.setAttribute('class',c);return this._container.insertBefore(g,this._rootGroup)})},
+ _initPath(l){SVGp._initPath.call(this,l);if(l.options.coast)l._more=this._g.map(g=>g.appendChild(L.SVG.create('path')))},
+ _removePath(l){l._more?.forEach(e=>e.remove());SVGp._removePath.call(this,l)},
+ _setPath(l,d){SVGp._setPath.call(this,l,d);l._more?.forEach(e=>e.setAttribute('d',d))}});
+const landR=new LandSVG({pane:'land',padding:.5}),roadR=L.svg({pane:'roads',padding:.5}),roads=L.layerGroup();
+const landLayer=(g,th)=>L.geoJSON(g,{renderer:landR,coast:th,smoothFactor:th?2:1,style:{className:th?'th':'nb',weight:1,fillOpacity:1},interactive:false}).addTo(map);
+const isTH=f=>f.properties.n==='Thailand';
+landLayer(GEO.features.filter(f=>!isTH(f)));let thLand=landLayer(GEO.features.filter(isTH),true);
 map.createPane('names').style.zIndex=450;map.getPane('names').style.pointerEvents='none';
 const lbl=L.layerGroup().addTo(map);
-/* place names: [English, Hebrew, lat, lon, tier, kind]. Tier 1 shows at country zoom, 2 from z7.5, 3 from z9.5. */
+/* place names: [English, Hebrew, lat, lon, tier, kind]. Tier 1 shows at country zoom, 2 from z7.5, 3 from z10.3. */
 const PLACES=[
 ['Bangkok','בנגקוק',13.756,100.502,1,'c'],['Chiang Mai',"צ'יאנג מאי",18.788,98.985,1,'c'],['Phuket','פוקט',7.884,98.391,1,'c'],['Ko Samui','קו סמוי',9.51,100.0,1,'i'],
 ['Krabi','קראבי',8.086,98.906,1,'c'],['Pattaya','פטאיה',12.927,100.877,1,'c'],['Hat Yai','האט יאי',7.009,100.475,1,'c'],
@@ -273,11 +284,39 @@ const PLACES=[
 ['Thong Sala','תונג סאלה',9.710,99.990,3,'c'],['Sairee','סאירי',10.100,99.825,3,'c'],['Ang Thong','אנג תונג',9.62,99.68,3,'i'],['Ko Samet','קו סמט',12.56,101.45,3,'i'],
 ['Doi Inthanon','דוי אינתנון',18.588,98.487,3,'p']];
 function labels(){lbl.clearLayers();[['Andaman Sea',[8.6,97.2],'sealbl'],['Gulf of Thailand',[10.6,100.6],'sealbl'],['Myanmar',[17.2,97.4],'ctlbl'],['Laos',[19.6,102.3],'ctlbl'],['Cambodia',[12.9,104.4],'ctlbl'],['Malaysia',[5.6,101.8],'ctlbl']].forEach(([t,ll,c])=>L.marker(ll,{icon:L.divIcon({className:c,html:esc(T(t)),iconSize:null}),interactive:false}).addTo(lbl));
- for(const[en,he,la,lo,t,k]of PLACES)L.marker([la,lo],{icon:L.divIcon({className:`plbl t${t} k${k}`,html:esc(lang==='he'?he:en),iconSize:null}),interactive:false,keyboard:false,pane:'names'}).addTo(lbl);
- zoomTier()}
+ for(const[en,he,la,lo,t,k]of PLACES)if(!ISLES.has(en))L.marker([la,lo],{icon:L.divIcon({className:`plbl t${t} k${k}${DUP.has(en)?' adup':''}`,html:esc(lang==='he'?he:en),iconSize:null}),interactive:false,keyboard:false,pane:'names'}).addTo(lbl);
+ areaNames();zoomTier()}
 /* which name tiers show at this zoom: a class on the map, so zooming never rebuilds the labels */
-function zoomTier(){const z=map.getZoom(),c=map.getContainer().classList;c.toggle('zt2',z>=7.5);c.toggle('zt3',z>=9.5)}
+function zoomTier(){const z=map.getZoom(),c=map.getContainer().classList;c.toggle('zt2',z>=7.5);c.toggle('zt3',z>=10.3);if(z===undefined)return;
+ /* ring and road widths follow the zoom: 1 at about zoom 10 */
+ const clamp=(a,v,b)=>Math.max(a,Math.min(b,v)).toFixed(2),lp=map.getPane('land').style,rp=map.getPane('roads');
+ lp.setProperty('--k',clamp(.25,2**((z-10)*.63),2.4));rp.style.setProperty('--rk',clamp(.4,.62*2**((z-10)*.5),1.6));rp.classList.toggle('far',z<10.5);
+ z>=9?roads.addTo(map):roads.remove()}
 map.on('zoomend',zoomTier);
+/* Names on the map. Each is put in free space near its point: never on a pin, a control or another name; no room = hidden (an area first
+   drops its note). Order: the islands of the week (until zoom 11.4), area names with a one-line note (AREAS in data.js, from 11.4), then every
+   other place name. Recomputed only when the map stops; a spot that is still free is kept */
+const ISLES=new Map([['Ko Tao',['קו טאו',10.093,99.838]],['Ko Phangan',['קו פנגן',9.737,100.02]],['Ko Samui',['קו סמוי',9.50,99.99]]]),DUP=new Set(AREAS.map(a=>a[0]));/* area names replace these place names when close */
+const albl=[...[...ISLES].map(([n,[he,la,lo]])=>({a:[n,'',la,lo],he,from:n==='Ko Samui'?0:7.5,to:11.4})),...AREAS.map(a=>({a,from:11.4,to:99}))]
+ .map(x=>({...x,m:L.marker([x.a[2],x.a[3]],{icon:L.divIcon({className:x.he?'albl ai':'albl',html:'',iconSize:[0,0]}),interactive:false,keyboard:false,pane:'names'})}));
+function areaNames(){for(const x of albl){const h=lang!=='he'?x.a:x.he?[x.he,'']:HE.areas?.[x.a[0]]||x.a;x.m.options.icon.options.html=`<span dir="auto"><b>${esc(h[0])}</b><small>${esc(h[1])}</small></span>`;x.at=null;if(map.hasLayer(x.m))x.m.setIcon(x.m.options.icon)}placeSoon()}
+let areaT=0;function placeSoon(){clearTimeout(areaT);areaT=setTimeout(placeAreas,120)}
+function placeAreas(){if(!map._loaded)return;const z=map.getZoom(),box=map.getContainer();box.classList.toggle('zta',z>=11.4);
+ const size=map.getSize(),m0=box.getBoundingClientRect(),taken=[],free=b=>b[0]>=4&&b[1]>=4&&b[2]<=size.x-4&&b[3]<=size.y-4&&!taken.some(t=>b[0]<t[2]&&b[2]>t[0]&&b[1]<t[3]&&b[3]>t[1]),
+  rect=e=>{const r=e.getBoundingClientRect();return r.width&&[r.left-m0.left,r.top-m0.top,r.right-m0.left,r.bottom-m0.top]},
+  /* a free w×h box centred at (cx,cy)+offset: the offset used last time, else the nearest one in ovals up to "reach" px */
+  find=(cx,cy,w,h,reach,old)=>{const at=(dx,dy)=>{const b=[cx+dx-w/2,cy+dy-h/2,cx+dx+w/2,cy+dy+h/2];return free(b)&&{dx,dy,z,b}};let s=old&&old.z===z&&at(old.dx,old.dy);
+   for(let r=0;r<=reach&&!s;r+=6)for(let q=0;q<(r?16:1)&&!s;q++){const t=Math.PI/2+q*Math.PI/8;s=at(Math.round(r*1.6*Math.cos(t)),Math.round(r*Math.sin(t)))}/* sideways first: names are wide */return s};
+ for(const m of mcache.values()){const p=map.latLngToContainerPoint(m.getLatLng()),o=m.options.icon.options,x=p.x-o.iconAnchor[0],y=p.y-o.iconAnchor[1];taken.push([x-3,y-9,x+o.iconSize[0]+11,y+o.iconSize[1]+3])}/* room for the day badge */
+ for(const e of document.querySelectorAll('.mapwrap .top>*,.mapwrap .leaflet-control,#osmattr,#pinnote')){const b=rect(e);b&&taken.push(b)}
+ for(const x of albl){const p=z>=x.from&&z<x.to&&map.latLngToContainerPoint(x.m.getLatLng());
+  if(!p||p.x<0||p.y<0||p.x>size.x||p.y>size.y){x.m.remove();continue}
+  x.m.addTo(map);const el=x.m.getElement().firstChild;let spot=null;
+  for(const short of[false,true]){el.classList.toggle('short',short);spot=find(p.x,p.y,el.offsetWidth+10,el.offsetHeight+2,48,x.at?.short===short&&x.at);if(spot){spot.short=short;break}}
+  el.style.visibility=spot?'visible':'hidden';if(spot){x.at=spot;taken.push(spot.b);el.style.translate=`calc(${spot.dx}px - 50%) calc(${spot.dy}px - 50%)`}}
+ for(const e of box.querySelectorAll('.plbl,.sealbl,.ctlbl')){e.style.visibility=e.style.translate='';const b=rect(e);if(!b||b[2]<0||b[3]<0||b[0]>size.x||b[1]>size.y)continue;
+  const s=find((b[0]+b[2])/2,(b[1]+b[3])/2,b[2]-b[0],b[3]-b[1],24,e._at);if(s){e._at=s;taken.push(s.b);e.style.translate=`${s.dx}px ${s.dy}px`}else e.style.visibility='hidden'}}
+map.on('moveend zoomend resize',placeSoon);
 const lay=L.layerGroup().addTo(map),line=L.layerGroup().addTo(map),safe=L.layerGroup();
 const LV=['','Calm','Normal care','Extra care','Avoid'],LC=['','#30B158','#FF9F0A','#FF6B2C','#FF3B30'],lv=i=>T(LV[i]);
 function safety(){safe.clearLayers();for(const[k,s]of Object.entries(S))L.circle(s.ll,{radius:k==='south'?90000:30000,color:LC[s.lv],weight:1.5,fillColor:LC[s.lv],fillOpacity:.14}).bindTooltip(`${esc(s.n)}: ${lv(s.lv)}`,{className:'sz',direction:'top'}).bindPopup(`<div class="pp" dir="auto"><div class="cat l${s.lv}">${lv(s.lv)}</div><h3>${esc(s.n)}</h3><p>${esc(s.r)}</p></div>`).addTo(safe)}
@@ -353,7 +392,7 @@ function draw(){
   let cls=r?(r.every(y=>y.tr)?'track':'stop'):'extra';if(st.d&&!inDay)cls+=' dim';if(picks.has(id))cls+=' picked';
   const fd=r?.[0]?.day,col=fd?dc(fd-1):C[p.cat].c,dd=r?[...new Set(r.map(y=>y.day))]:[],num=r&&!st.d?dd.slice(0,2).join(',')+(dd.length>2?'+':''):(inDay?st.d:''),
    sz=cls.startsWith('stop')?(PHQ.matches?26:32):cls.startsWith('extra')?18:26;
-  mk[id]=id===openId?mkey('open|'+id,()=>opened):mkey(`p|${PHQ.matches}|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>Object.assign(L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}${dropNext?' drop':''}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:p.cat==='air'?700:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}),{wcId:id}));
+  mk[id]=id===openId?mkey('open|'+id,()=>opened):mkey(`p|${PHQ.matches}|${lang}|${id}|${cls}|${col}|${num}|${off}`,()=>Object.assign(L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}${dropNext?' drop':''}" style="--c:${C[p.cat].c};--pd:${Math.min(shown*22,500)}ms">${svg(p.cat)}${num?`<b style="background:${col};color:${/FF9500|30B158/i.test(col)?'#1D1D1F':'#fff'}">${num}</b>`:''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2-off[0],sz/2-off[1]]}),zIndexOffset:inDay?1000:p.cat==='air'?700:r?500:0,title:p.n,keyboard:true}).bindPopup(()=>popup(id,roles()[id]),{maxWidth:300}),{wcId:id}));
   shown++;if(p.src==='osm')nosm=true};
  /* planned stops that would pile up (3+ within ~30px) merge into one bubble ringed with their day colours;
     stops of the day you picked, and the place you searched, always stay separate. Tap the bubble to zoom in. */
@@ -386,11 +425,11 @@ function draw(){
  mcache=next;
 
  // one coloured line per day, through that day's main stops in order
- rt.days.forEach((d,i)=>{if(st.d&&st.d!==i+1)return;const s=d.tg.map(id=>P[id].ll);if(s.length>1)L.polyline(s,{color:dc(i),weight:3,opacity:.85,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(line)});
- filterBadge();dropNext=false;$('#osmattr').hidden=!nosm;
+ rt.days.forEach((d,i)=>{if(st.d&&st.d!==i+1)return;const s=d.tg.map(id=>P[id].ll);if(s.length<2)return;L.polyline(s,{className:'halo',weight:5.5,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(line);L.polyline(s,{color:dc(i),weight:3,opacity:.85,dashArray:'1 7',lineCap:'round',interactive:false}).addTo(line)});
+ filterBadge();dropNext=false;$('#osmattr').hidden=!(nosm||osmBase);placeSoon();
  return pts;
 }
-let dropNext=false;
+let dropNext=false,osmBase=false;/* OSM coast or roads are on the map: keep the credit up */
 function fit(first){dropNext=!calm;const pts=draw();if(!pts.length){if(!map._loaded)map.setView([9.5,100],6);return}const b=L.latLngBounds(pts).pad(.2),o={maxZoom:st.d?14:12,paddingTopLeft:[10,60],paddingBottomRight:[10,60]};first||calm?map.fitBounds(b,o):map.flyToBounds(b,{...o,duration:.9,easeLinearity:.15})}
 map.getContainer().addEventListener('click',e=>{const a=e.target.closest('[data-addto]');if(a){map.closePopup();/* first: an open popup keeps its old pin */addTo(a.dataset.addto,+a.dataset.day);return}const b=e.target.closest('.leaflet-popup [data-pick]');if(b){like(b.dataset.pick);b.textContent=picks.has(b.dataset.pick)?'★ '+T('Liked'):'☆ '+T('Like')}});
 
@@ -684,7 +723,7 @@ function themeLabel(){$('#theme').setAttribute('aria-label',isDark()?T('Switch t
 $('#theme').addEventListener('click',e=>{const next=isDark()?'light':'dark',apply=()=>{document.documentElement.dataset.theme=next;try{localStorage.setItem('wc-theme',next)}catch(_){}themeLabel()};
  if(!document.startViewTransition||calm){apply();return}
  const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
- document.startViewTransition(apply).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}))});
+ document.startViewTransition(apply).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})/* a second tap skips the first */});
 
 /* ---------- OpenStreetMap places: "Find places here" asks Overpass about the map view and keeps the answer on this device ---------- */
 let OS={areas:[],places:{}};try{const o=JSON.parse(localStorage.getItem(K+'osm')||'null');if(o&&Array.isArray(o.areas)&&o.places)OS=o}catch(e){}
@@ -746,8 +785,23 @@ const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):se
 /* one place can carry several tags, e.g. a tower that is a hotel and a sight */
 const catsOf=p=>p.also?[p.cat,...p.also]:[p.cat];
 const SEA_RE=/div(e|ing)|scuba|snorkel|reef|surf|kayak|canoe|freediv/i;
-async function loadIslands(){try{const r=await fetch('islands.json');if(!r.ok)return;const g=await r.json();
- L.geoJSON(g,{style:()=>({className:'th',weight:1,fillOpacity:1}),interactive:false}).addTo(map).bringToBack()}catch(e){}}
+/* [x,y,dx,dy,...] in 1/10000 degree -> [[lat,lon],...]; roads.json and inland.json */
+const unpack=a=>{let x=0,y=0;const l=[];for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];l.push([y/1e4,x/1e4])}return l};
+const osmShown=()=>{osmBase=true;$('#osmattr').hidden=false};
+async function getJSON(f){try{const r=await fetch(f);return r.ok?await r.json():null}catch(e){return null}}
+/* small islands from OpenStreetMap; the coarse Natural Earth copy of an island they cover is then dropped. inland.json: darker interiors (decoration) */
+async function loadIslands(){const g=await getJSON('islands.json');if(!g)return;
+ try{const isl=landLayer(g,true),boxes=[];isl.eachLayer(l=>l.getLatLngs().forEach(p=>boxes.push(L.latLngBounds(p[0]||p))));
+  const covered=ring=>{const b=L.latLngBounds(ring.map(([x,y])=>[y,x])),A=b=>(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest());return boxes.some(o=>b.contains(o.getCenter())&&A(o)>A(b)/2&&A(o)<A(b)*2)};
+  thLand.remove();thLand=landLayer(GEO.features.filter(isTH).map(f=>({...f,geometry:{type:'MultiPolygon',coordinates:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).filter(p=>!covered(p[0]))}})),true);
+  osmShown()}catch(e){return}
+ const d=await getJSON('inland.json');
+ try{for(const[k,c]of[['a','in1'],['b','in2']])L.polygon(d[k].map(r=>[unpack(r)]),{renderer:landR,className:c,stroke:false,fillOpacity:1,interactive:false}).addTo(map)}catch(e){}}
+/* main roads (tools/fetch_roads.py); a missing or broken file just means no roads */
+async function loadRoads(){const o=await getJSON('roads.json');
+ try{const cls=[...'utsp'].map(c=>[c,(o.r[c]||[]).map(unpack)]).filter(x=>x[1].length),ls=[];
+  for(const k of['cas','fill'])for(const[c,l]of cls)ls.push(L.polyline(l,{renderer:roadR,className:`road ${k} r${c}`,interactive:false}));
+  if(!ls.length)return;ls.forEach(l=>roads.addLayer(l));zoomTier();osmShown()}catch(e){}}
 async function loadPlaces(){
  let o;try{const r=await fetch('places.json');if(!r.ok)return;o=await r.json()}catch(e){return}
  if(!o||o.v!==1||!Array.isArray(o.p))return;
@@ -1005,7 +1059,7 @@ addEventListener('storage',e=>{if(![K+'',K+'ci',K+'gp'].includes(e.key))return;l
 function refreshAll(){panel();draw();calc();if(st.tab==='explore')explore();if(st.tab==='friends')friends();if(!$('#sheet').hidden)sheet();renderFull()}
 function render(){requestAnimationFrame(pills);overlay();i18nStatic();$('#copy').textContent=copyLbl();themeLabel();findBtn();labels();safety();levels();map.closePopup();refreshAll()}
 $('#lang').onclick=()=>{lang=lang==='he'?'en':'he';try{localStorage.setItem('wc-lang',lang)}catch(e){}render()};
-render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();loadIslands();loadPrices();requestAnimationFrame(pills);
+render();if(firstVisit)$('#stylepick').open=true;fit(true);gInit();loadPlaces();loadIslands();loadRoads();loadPrices();requestAnimationFrame(pills);
 window.addEventListener('resize',()=>map.invalidateSize());
 /* redraw after a zoom (debounced) or when a pan leaves the area that was drawn (padded half a screen each side, so fast scrolling rarely outruns it) */
 let drawT=0;map.on('move zoomend',()=>{if(drawn&&drawn.z===map.getZoom()&&drawn.b.contains(map.getBounds()))return;

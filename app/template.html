@@ -12,7 +12,7 @@
 <script>window.TRIP_SLUG={{SLUG}}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5F5F7,#000);--card:light-dark(#FFF,#1C1C1E);--card2:light-dark(#F5F5F7,#2C2C2E);--ink:light-dark(#1D1D1F,#F5F5F7);--mute:light-dark(#6E6E73,#98989D);--line:light-dark(#E5E5EA,#38383A);--blue:light-dark(#0071E3,#2997FF);--sea:light-dark(#A8D3F0,#1B2B3A);--land:light-dark(#F7F6F2,#2C2C2E);--land2:light-dark(#ECEBE6,#232325);--edge:light-dark(#D3D1C9,#48484A);--glass:light-dark(#ffffffd9,#1c1c1ed9);--sh:0 1px 2px #0000000f,0 4px 16px #00000014}
+:root{color-scheme:light dark;--bg:light-dark(#F5F5F7,#000);--card:light-dark(#FFF,#1C1C1E);--card2:light-dark(#F5F5F7,#2C2C2E);--ink:light-dark(#1D1D1F,#F5F5F7);--mute:light-dark(#6E6E73,#98989D);--line:light-dark(#E5E5EA,#38383A);--blue:light-dark(#0071E3,#2997FF);--sea:light-dark(#8CCBE6,#0E2A38);--w1:light-dark(#9BD4EA,#113241);--w2:light-dark(#B0DFEE,#153B4B);--w3:light-dark(#CBEBF1,#1B4757);--sand:light-dark(#F7E3B5,#8A7A55);--land:light-dark(#E4EFCF,#24382D);--in1:light-dark(#D3E6B9,#294233);--in2:light-dark(#C0DAA4,#2F4D3A);--land2:light-dark(#E8EADF,#1E2A2B);--edge:light-dark(#CDD1C0,#3A4A48);--casing:light-dark(#A9C78E,#1B2C22);--road:light-dark(#FFF,#5E7566);--halo:light-dark(#fff,#10191E);--glass:light-dark(#ffffffd9,#1c1c1ed9);--sh:0 1px 2px #0000000f,0 4px 16px #00000014}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -107,6 +107,12 @@ details.more summary svg{transition:transform .34s var(--ease)}
 .plbl.kp{color:light-dark(#2E6B3F,#8FCB9B)}
 .leaflet-container .plbl.t2,.leaflet-container .plbl.t3{display:none}
 .leaflet-container.zt2 .plbl.t2,.leaflet-container.zt3 .plbl.t3{display:block}
+.leaflet-container.zta .plbl.adup{display:none}
+.albl.ai b{font-size:14px}
+/* area name + note: app.js finds each a free spot */
+.albl span{position:absolute;top:0;left:0;visibility:hidden;width:max-content;max-width:200px;text-align:center;pointer-events:none;color:light-dark(#2B3A42,#E9EEF0);
+ text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 2px var(--halo),0 0 5px var(--halo)}
+.albl b{display:block;font:700 13.5px/1.2 -apple-system,Inter,Heebo,sans-serif}.albl small{display:block;font:500 11.5px/1.25 -apple-system,Inter,Heebo,sans-serif;color:light-dark(#46545B,#C3CFD4)}.albl .short small{display:none}
 @media (max-width:860px){.plbl{font-size:11px}.plbl.t1{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.slide-r,.slide-l,.stagger .card2,.pin.drop,.stop.flash,.livepill i::after,.gstat b::after{animation:none!important}.dwrap,.ind,.card2,.day{transition:none!important}}
 </style>
@@ -379,7 +385,14 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
 .mapwrap{position:relative;background:var(--sea);overflow:hidden}
 #map{position:absolute;inset:0;background:var(--sea);font-family:inherit}
 .leaflet-container{background:var(--sea);font-family:inherit}
-path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var(--edge)}
+path.th{fill:var(--land);stroke:none}path.nb{fill:var(--land2);stroke:var(--edge)}path.in1{fill:var(--in1)}path.in2{fill:var(--in2)}
+/* coast: three shallow-water rings and a sand edge, strokes of the land outline; --k follows the zoom */
+.leaflet-land-pane .w1 path,.leaflet-land-pane .w2 path,.leaflet-land-pane .w3 path,.leaflet-land-pane .sand path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.leaflet-land-pane .w1 path{stroke:var(--w1);stroke-width:calc(30px*var(--k,1))}.leaflet-land-pane .w2 path{stroke:var(--w2);stroke-width:calc(18px*var(--k,1))}
+.leaflet-land-pane .w3 path{stroke:var(--w3);stroke-width:calc(8px*var(--k,1))}.leaflet-land-pane .sand path{stroke:var(--sand);stroke-width:calc(1.3px + 1.3px*var(--k,1))}
+path.road{stroke-linecap:round}path.road.cas{stroke:var(--casing);stroke-width:calc((var(--w) + 1.6px)*var(--rk,1))}path.road.fill{stroke:var(--road);stroke-width:calc(var(--w)*var(--rk,1))}
+.road.rp{--w:3.4px}.road.rs{--w:2.8px}.road.rt{--w:2.4px}.road.ru{--w:1.6px}.far .road.ru{display:none}
+path.halo{stroke:var(--halo);stroke-opacity:.75}
 .top{position:absolute;z-index:500;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;pointer-events:none}
 .top>*{pointer-events:auto}
 .srch{position:relative;flex:0 1 300px}

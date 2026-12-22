@@ -2,6 +2,7 @@ name: Update islands
 
 # Downloads small-island outlines (place=island and coastline rings) from OpenStreetMap into
 # trips/<slug>/islands.json, and prints which named islands are still missing from the map.
+# Also downloads the main roads into trips/<slug>/roads.json.
 # Runs every Wednesday, and on demand from the Actions tab ("Run workflow").
 on:
   schedule:
@@ -30,13 +31,19 @@ jobs:
           for cfg in trips/*/places.config.json; do
             python3 tools/fetch_islands.py "$(dirname "$cfg")" || echo "Islands failed; keeping the old file"
           done
+      - name: Download main roads
+        continue-on-error: true
+        run: |
+          for cfg in trips/*/places.config.json; do
+            python3 tools/fetch_roads.py "$(dirname "$cfg")" || echo "Roads failed; keeping the old file"
+          done
       - name: Commit if anything changed
         run: |
           git add -A trips/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "wandercrew-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update islands from OpenStreetMap"
+          git commit -m "Update islands and roads from OpenStreetMap"
           git pull --rebase -q && git push
       - name: Rebuild the site (pushes made by this job don't always trigger it)
         if: success()

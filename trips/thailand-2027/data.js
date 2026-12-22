@@ -217,6 +217,15 @@ const S = {
  south:{n:'Deep south (Yala, Pattani, Narathiwat, Songkhla)',lv:4,ll:[6.4,101.3],r:'Israel’s National Security Council keeps a Level 4 (do not travel) warning here. Not on any route.'},
 };
 
+/* areas named on the map when zoomed in: [name, one-line note, lat, lon]; Hebrew in content.he.json "areas" */
+const AREAS=[
+['Srithanu','Chabad, sunsets',9.757,99.975],['Thong Sala','Ferries, night market',9.713,99.990],['Ban Tai','Half Moon Party',9.712,100.030],['Haad Rin','Full Moon Party',9.680,100.062],
+['Koh Ma','Snorkelling',9.790,99.970],['Chaloklum','Fishing village',9.785,100.008],['Bottle Beach','Hike or boat in',9.788,100.045],['Than Sadet','Waterfall, quiet bays',9.750,100.075],['Jungle','Phaeng waterfall, viewpoint',9.745,100.022],
+['Sairee','Sunset, dive shops',10.103,99.828],['Mae Haad','Ferry pier',10.083,99.829],['Chalok','John-Suwan, calm bay',10.063,99.828],['East bays','Snorkelling',10.092,99.848],
+['Chaweng','Chabad, beach party',9.529,100.063],['Bophut','Fisherman’s Village',9.560,100.027],['Bang Rak','Pier to Phangan',9.565,100.062],
+['Patong','Chabad, Bangla Road',7.894,98.297],['Old Town','Street art, cafés',7.885,98.387],['Chalong','Muay Thai gym',7.846,98.337],['Laguna','Splurge spa',8.001,98.296],['Phang Nga Bay','Sea caves, lagoons',8.275,98.501],
+['Ao Nang','Boats to Railay',8.032,98.822],['Railay','Climbing, boat access only',8.011,98.838],['Loh Dalum','Beach bars, fire shows',7.745,98.771],
+['Cheow Lan Lake','Floating bungalows',8.970,98.820],['Nimman','Bars, small clubs',18.800,98.968],['Mae Rim','Jungle zipline',18.915,98.822]];
 // Wikipedia article per place: the page loads its lead photo (with author + licence) at runtime.
 const W = {
  bigbuddha:'Phuket_Big_Buddha',promthep:'Laem_Phromthep',phangnga:'Phang_Nga_Bay',seacanoe:'Phang_Nga_Bay',sametnangshe:'Ao_Phang_Nga_National_Park',
