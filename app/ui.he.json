@@ -380,5 +380,19 @@
 "{x} pp": "{x} לאדם",
 "Any stars": "כל דירוג",
 "Share plan": "שיתוף התוכנית",
-"general tip": "טיפ כללי"
+"general tip": "טיפ כללי",
+"Couldn't save on this device: storage is full.": "לא הצלחנו לשמור במכשיר הזה: האחסון מלא.",
+"Undone": "בוטל",
+"Can't check that name right now. Try again when you're online.": "אי אפשר לבדוק את השם כרגע. נסו שוב כשיש חיבור לרשת.",
+"Using your saved plan": "משתמשים בתוכנית השמורה שלך",
+"Kept the plan on this device": "התוכנית שבמכשיר הזה נשמרה",
+"That plan can't be opened.": "לא ניתן לפתוח את התוכנית הזאת.",
+"Your saved plan and the plan on this device are different. Which one do you want?": "התוכנית השמורה שלך שונה מהתוכנית שבמכשיר הזה. איזו מהן להשאיר?",
+"{n} is already in this group. Is that you?": "{n} כבר בקבוצה. זה אתם?",
+"Use my saved plan": "התוכנית השמורה שלי",
+"Keep the plan on this device": "התוכנית שבמכשיר הזה",
+"Yes, it's me": "כן, זה אני",
+"Use another name": "בחירת שם אחר",
+"Your plan has its own hotels, so this only applies to nights without one.": "בתוכנית כבר יש מלונות, ולכן זה חל רק על לילות בלי מלון.",
+"Itinerary": "מסלול הטיול"
 }

@@ -342,6 +342,7 @@ header .livepill{margin-inline-start:auto}header .livepill:not([hidden])+.lang{m
    <div id="ways1" hidden></div>
    <div class="label">Notes for the group</div>
    <textarea id="notes" class="notes" aria-label="Notes" placeholder="Notes for the group"></textarea>
+   <textarea id="copyout" class="notes" rows="10" readonly hidden aria-label="Itinerary"></textarea>
    <div class="btns planend"><button class="btn" id="copy" type="button">Copy itinerary</button><button class="linkbtn" id="resetplan" type="button" hidden>Undo my edits</button></div>
   </div>
   <div id="tab-explore" role="tabpanel" hidden>
@@ -470,6 +471,7 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
 [dir=rtl] .ty+.ty::before{left:0;right:46px}[dir=rtl] .drawer li+li::before{left:0;right:30px}
 .drawer .seg{margin:10px 0}
 .gname{display:flex;gap:8px;margin:10px 0}.gname input{flex:1;height:40px;border:0;border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+.gask{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}.gask p{margin:0}.gask .btns{flex-wrap:wrap}
 .gstat{font-size:13px;color:var(--mute);margin:2px 0 8px}.gstat b{color:light-dark(#248A3D,#30D158)}
 .gsec{font-size:13px;color:var(--mute);font-weight:500;margin:14px 2px 6px}
 .gbar{display:grid;grid-template-columns:minmax(0,1fr) 70px 22px;gap:8px;align-items:center;font-size:14px;padding:6px 12px}
@@ -490,6 +492,9 @@ path.th{fill:var(--land);stroke:var(--edge)}path.nb{fill:var(--land2);stroke:var
  .coststrip{order:98;position:static;margin:14px 0 0;padding:10px 14px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--hl),var(--sh1)}
  .sheet{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:72vh;transform-origin:bottom center}
  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}body:has(#full:not([hidden])) .toast{bottom:auto;top:10px}}
+/* phone held sideways: the map must not eat the screen */
+@media(max-height:499px){.app{min-height:0}}
+@media(max-width:860px) and (max-height:499px){.mapwrap{position:relative;height:62vh}.day,.labelrow,.stop,.srch.ex{scroll-margin-top:12px}}
 @media(pointer:coarse){.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}.pin.extra::before{content:"";position:absolute;inset:-12px}}
 </style>
  <section class="mapwrap" aria-label="Map">
@@ -517,7 +522,7 @@ main>section{padding:72px 0 8px;scroll-margin-top:12px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 label.f{display:grid;grid-template-rows:1fr auto;align-items:end;gap:6px;font-size:13px;color:var(--mute);font-weight:500}
 label.f input,label.f select{font-size:16px;color:var(--ink);background:var(--card2);border:0;border-radius:10px;padding:0 12px;height:44px;width:100%}
-.fields.main{grid-template-columns:repeat(3,minmax(0,1fr))}.fields.main .fw{grid-column:1/-1}
+.fields.main{grid-template-columns:repeat(3,minmax(0,1fr))}.fields.main .fw{grid-column:1/-1}.fields .hnote{margin:-6px 0 0}
 details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 details.more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:500;color:var(--blue)}
 details.more summary::-webkit-details-marker{display:none}
@@ -560,6 +565,7 @@ tr:last-child td{border-bottom:0}
     <label class="f">Nights<input id="c_nts" type="number" min="1" value="6"></label>
     <label class="f">Kosher eaters<input id="c_kos" type="number" min="0" value="4"></label>
     <label class="f fw">Stay<select id="c_tier"><option value="35">Budget guesthouse</option><option value="80" selected>Comfortable hotel</option><option value="300">Pool villa</option><option value="425">Luxury resort</option><option value="">Custom</option></select></label>
+    <p class="note fw hnote" hidden>Your plan has its own hotels, so this only applies to nights without one.</p>
     <label class="f fw">Trip start (optional)<input id="c_start" type="date"></label>
    </div>
    <details class="more"><summary>More settings – rooms, food, transport, fees<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></summary>
@@ -584,6 +590,7 @@ tr:last-child td{border-bottom:0}
      <label class="f">Shabbat donation, pp ($)<input id="c_sh" type="number" min="0" value="0"></label>
      <label class="f">Buffer (%)<input id="c_buf" type="number" min="0" value="10"></label>
     </div>
+    <p class="note hnote" hidden>Your plan has its own hotels, so this only applies to nights without one.</p>
     <p class="note">A night uses that hotel’s price when there is one, otherwise “Per room per night”.</p>
     <p class="note">Vans seat 6, so 8 people need two. Shabbat meals at Chabad are usually free; a donation is voluntary.</p>
    </details>
